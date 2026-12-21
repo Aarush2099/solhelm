@@ -63,3 +63,17 @@ smoke_test:
   e_sweep_max_vkm: 15.0
   e_sweep_step_vkm: 0.1
   e_report_vkm: 12.0
+
+splits:
+  # Option B catalog-only cutoffs (v1.0.1, Dst <= -100 nT, +/-24 h padded windows clipped at overlap midpoints).
+  train:
+    onset_before: "2003-01-01T00:00:00Z"
+  calibration:
+    onset_start: "2003-01-01T00:00:00Z"
+    onset_before: "2017-01-01T00:00:00Z"
+  test_primary:
+    onset_start: "2017-01-01T00:00:00Z"
+    onset_before: "2026-01-01T00:00:00Z"
+  test_provisional:
+    onset_start: "2026-01-01T00:00:00Z"
+    held_out: true
