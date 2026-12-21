@@ -79,3 +79,8 @@ splits:
   test_provisional:
     onset_start: "2025-12-21T19:18:05Z"
     held_out: true
+
+l1_gating:
+  # docs/STORM_PROTOCOL.md Section 3 (v1.0.3): both conditions required for Wind fallback.
+  wind_min_date_utc: "2004-07-01T00:00:00Z"
+  wind_min_x_gse_re: 150.0
