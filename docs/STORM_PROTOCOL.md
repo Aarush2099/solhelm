@@ -15,6 +15,7 @@
 - **Causal resampling:** Native cadences (e.g., 16 s, 64 s) are binned onto a 1-minute UTC grid using right-closed bins `(t - 60 s, t]`, taking the mean of valid samples in each bin. Empty bins are masked (`NaN`), never interpolated. No centered windows.
 - **ACE status flags:** Samples flagged as degraded by the instrument's quality indicators are treated as invalid and counted explicitly in the completeness table.
 - **Completeness floors (§3.1, core window `onset - 6 h` to `end`):** `B_z >= 90%`, `v_sw >= 85%`.
+- **Wind `X_GSE` gate status (§3.1):** The Wind `X_GSE >= 150 R_E` gate is unverified against real position data until a Wind position file is read; the gate is currently date-only in practice.
 
 ## 5. Locked Chronological Splits (Option B, Pending Approval)
 
