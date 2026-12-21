@@ -65,7 +65,9 @@ smoke_test:
   e_report_vkm: 12.0
 
 splits:
-  # Option B catalog-only cutoffs (v1.0.1, Dst <= -100 nT, +/-24 h padded windows clipped at overlap midpoints).
+  # Option B catalog-only cutoffs (v1.0.1, Dst <= -100 nT, +/-24 h padded windows with midpoint boundary rule).
+  # Single holdout rule: onset >= 2025-12-21T19:18:05Z (12 months before retrieval timestamp 2026-12-21T19:18:05Z).
+  retrieval_timestamp_utc: "2026-12-21T19:18:05Z"
   train:
     onset_before: "2003-01-01T00:00:00Z"
   calibration:
@@ -73,7 +75,7 @@ splits:
     onset_before: "2017-01-01T00:00:00Z"
   test_primary:
     onset_start: "2017-01-01T00:00:00Z"
-    onset_before: "2026-01-01T00:00:00Z"
+    onset_before: "2025-12-21T19:18:05Z"
   test_provisional:
-    onset_start: "2026-01-01T00:00:00Z"
+    onset_start: "2025-12-21T19:18:05Z"
     held_out: true

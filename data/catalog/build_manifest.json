@@ -1,0 +1,10 @@
+{
+  "input_path": "data\\catalog\\dst_hourly_with_quality.csv",
+  "input_sha256": "33c02d82c3fe678125ec58e3d498fffa8a81c7198ee7157a7a5298f5b2096e09",
+  "retrieval_timestamp_utc": "2026-12-21T19:18:05Z",
+  "provisional_cutoff_utc": "2025-12-21T19:18:05Z",
+  "script_git_commit": "810f1fcbd506c87c991c44ffaffc08e7c10d82d2",
+  "event_count": 447,
+  "output_path": "data\\catalog\\events_dst_le_m100.csv",
+  "output_sha256": "0fc9cb066293a82cb4e1c658af3213eeae79cafb80766b961c830e14ed4edab7"
+}
