@@ -132,3 +132,5 @@ The coefficient $k_{\text{ref}} \in \{0.66, 0.92, 1.18\}\text{ MVAR/A}$ and the 
 - All `906` solves in the consistent sweep converged. Earlier non-convergence at `9.5`, `12.1`, and `13.9 V/km` occurred under `pandapower`'s default `max_iteration = 10` and is not a physical limit.
 - `pandapower 3.3.3` has no continuation power flow module. The warm-start procedure follows the operating branch and does not locate the voltage-collapse point. The reported crossings are the first thresholds reached on that branch.
 
+The primary result is the 0.92 p.u. crossing; the 0.90 p.u. crossing is reported as a sensitivity range.
+

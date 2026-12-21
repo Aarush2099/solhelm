@@ -61,5 +61,7 @@ Running `pytest -v` on `pandapower 3.3.3` with the built-in `case24_ieee_rts` ne
 
 Both warnings trigger solely because the built-in `case24_ieee_rts` DataFrame does not include the `tap_dependency_table` column introduced in `pandapower 3.0`. Neither site affects this network because no transformer uses spline characteristics: `net["characteristic"]` is empty (`shape=(0, 1)`), `net.trafo3w` has 0 rows, and `net.trafo` contains no characteristic or spline columns. Both sites therefore fall back directly to the fixed `vk_percent` / `vkr_percent` values.
 
+## Sensitivity results
+
 Sensitivity of storm-range voltage crossings: see `docs/MATH_SPEC.md`.
 
