@@ -84,3 +84,27 @@ def test_swe_bin_all_invalid_is_masked_nan() -> None:
     row = out.loc[pd.Timestamp("1998-02-18T00:14:00Z")]
     assert np.isnan(float(row["np_cm3"]))
     assert np.isnan(float(row["v_sw_kms"]))
+
+
+def test_mfi_keeps_minus_100_in_bz_and_bx() -> None:
+    df = pd.DataFrame(
+        {
+            "timestamp_utc": [
+                "1998-02-18T00:13:10Z",
+                "1998-02-18T00:13:20Z",
+            ],
+            "bx_gsm": [-100.0, -1.0e31],
+            "bz_gsm": [-100.0, -1.0e31],
+        }
+    )
+    out = resample_l1_causal_1min(
+        df,
+        value_cols=["bx_gsm", "bz_gsm"],
+        grid_start="1998-02-18T00:14:00Z",
+        grid_end="1998-02-18T00:14:00Z",
+    )
+    row = out.loc[pd.Timestamp("1998-02-18T00:14:00Z")]
+    assert int(out["bx_gsm"].notna().sum()) == 1
+    assert int(out["bz_gsm"].notna().sum()) == 1
+    assert float(row["bx_gsm"]) == -100.0
+    assert float(row["bz_gsm"]) == -100.0
