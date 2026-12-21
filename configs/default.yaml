@@ -1,0 +1,65 @@
+# Solhelm Default Physical, Grid, Control & Experiment Configuration
+# All physical constants live here; do not hardcode constants in source modules.
+
+project:
+  name: solhelm
+  version: "0.1.0"
+
+grid:
+  network_name: case24_ieee_rts
+  # Reference magnetizing reactive loss coefficient at 500 kV (MVAR/A).
+  # docs/MATH_SPEC.md Section 4.3 specifies 0.66 to 1.18 MVAR/A;
+  # midpoint 0.92 MVAR/A is selected as the default.
+  k_ref_500kv: 0.92
+  v_ref_kv: 500.0
+  # Voltage thresholds (p.u.)
+  v_warn_pu: 0.95
+  v_policy_pu: 0.92
+  v_crit_pu: 0.90
+  # DC physics value: blocking resistor / capacitive blocker equivalent DC resistance (ohm).
+  r_block_ohm: 1.0e6
+  # Solver-only numerical regularization floor (S) for DC open-neutral blocked substations.
+  # Kept separate from r_block_ohm so physics assumptions and numerical conditioning stay distinct.
+  y_floor_S: 1.0e-9
+  # Unblocked substation grounding resistance (ohm)
+  r_ground_ohm: 0.2
+  # Effective parallel DC resistance per km for HV transmission lines (ohm/km)
+  line_r_ohm_per_km: 0.025
+  # Condition number guardrail for (Y_g + Y_net) solve
+  cond_number_limit: 1.0e12
+  # Historical severe storm geoelectric field range (V/km)
+  storm_E_range_Vkm: [2.0, 12.0]
+  # Uniform E-field azimuth for 1D smoke-test sweep (degrees clockwise from North)
+  sweep_field_azimuth_deg: 0.0
+  # Deterministic synthetic geographic footprint for case24_ieee_rts buses (km)
+  geo_layout:
+    span_north_km: 400.0
+    span_east_km: 400.0
+    layout_seed: 42
+
+impedance:
+  # Vacuum permeability (H/m)
+  mu_0_H_per_m: 1.2566370614359173e-6
+  # Homogeneous resistive-shield proxy conductivity (S/m)
+  earth_conductivity_S_per_m: 1.0e-4
+  # Base sampling cadence (seconds, 1 minute)
+  dt_seconds: 60.0
+  # Causal FIR filter length (taps at lags k = 0..N-1)
+  fir_num_taps: 64
+  # Unit conversions
+  nt_to_tesla: 1.0e-9
+  v_per_m_to_v_per_km: 1.0e3
+
+forecast_control:
+  horizon_min: 30
+  alpha: 0.10
+  dwell_min: 15
+  cost_switch: 10.0
+  cost_hold_per_min: 0.2
+  cost_collapse_per_min: 5000.0
+
+smoke_test:
+  e_sweep_min_vkm: 0.0
+  e_sweep_max_vkm: 15.0
+  e_sweep_step_vkm: 0.1
+  e_report_vkm: 12.0
