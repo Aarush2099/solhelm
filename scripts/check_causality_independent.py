@@ -108,8 +108,9 @@ def main() -> None:
     stored = _load_stored(stored_path)
 
     all_keys = sorted(stored.keys())
-    # Identify exact :00.000Z SWE hits (if any) and 64 s SWE cadence-boundary bins
-    # (bins containing a raw SWE sample at second == 1 or second == 59, i.e., closest to bin edge)
+    # Identify bins with raw SWE samples closest to minute boundaries under right-closed
+    # (t - 60 s, t] binning: exact upper edge (0 s) and closest lower/upper neighbors
+    # present in the 64 s cadence phase set (1 s past open edge, 57 s / 59 s before closed edge).
     exact_00_bins: list[str] = []
     near_edge_bins: list[str] = []
     for ts, _, _ in swe_rows:
@@ -117,7 +118,7 @@ def main() -> None:
             key = ts.strftime("%Y-%m-%dT%H:%M:%SZ")
             if key in stored and key not in exact_00_bins:
                 exact_00_bins.append(key)
-        elif ts.second in (1, 59):
+        elif ts.second in (1, 57, 59):
             # Right-edge minute covering ts
             edge = ts.replace(second=0, microsecond=0) + timedelta(minutes=1)
             key = edge.strftime("%Y-%m-%dT%H:%M:%SZ")
