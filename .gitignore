@@ -9,6 +9,8 @@ __pycache__/
 data/*
 !data/catalog/
 !data/catalog/**
-data/raw/
+!data/raw/
+data/raw/*
+!data/raw/MANIFEST.json
 data/cache/
 data/catalog/dst_hourly*.csv
