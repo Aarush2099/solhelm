@@ -65,3 +65,33 @@ Both warnings trigger solely because the built-in `case24_ieee_rts` DataFrame do
 
 Sensitivity of storm-range voltage crossings: see `docs/MATH_SPEC.md`.
 
+## Data sources & how to reproduce
+
+Raw SuperMAG and ACE/DSCOVR data are **not redistributed** in this repository. Both providers attach attribution and redistribution terms, so `data/raw/` is git-ignored and the repository documents the inputs instead: `data/raw/MANIFEST.json` records each raw file's provenance (source dataset, request URL with the SuperMAG logon redacted, retrieval time) and its SHA-256 hash.
+
+To reproduce the raw inputs, pull them yourself:
+
+1. **SuperMAG magnetometer data.** Create a free SuperMAG account, copy `.env.example` to `.env` (git-ignored), and set `SUPERMAG_USER_ID=<your SuperMAG user id>`. `src/solhelm/data/supermag.py` reads the id from the environment or `.env` and never prints it. Then fetch the DST0319 Ottawa (OTT) record and record its provenance in the manifest with:
+
+   ```powershell
+   python scripts/dst0319_ott_report.py --pull
+   ```
+
+   Without `--pull`, the same script reports completeness from the cached file.
+
+2. **ACE/DSCOVR solar-wind data.** Download the ACE Level 2 MFI (`AC_H0_MFI`, BGSM) and SWE (`AC_H0_SWE`, Np, Vp) data from NASA CDAWeb, for example through its HAPI endpoint (`https://cdaweb.gsfc.nasa.gov/hapi/data?...&format=csv`), and save the CSVs under `data/raw/` at the paths listed in `data/raw/MANIFEST.json` (for DST0319, `data/raw/ace_pilot/`). `scripts/report_l1_completeness.py` then reports L1 completeness.
+
+3. **Storm catalog.** The hourly Dst catalog under `data/catalog/` is tracked; rebuild the storm event list with `python scripts/build_catalog.py`.
+
+4. **Verify downloads.** Compare the SHA-256 of each downloaded file with the hash recorded in `data/raw/MANIFEST.json`.
+
+5. **Run the analysis scripts** on the cached data:
+
+   ```powershell
+   python scripts/dst0319_ott_report.py
+   python scripts/dst0319_vertical_slice.py
+   python scripts/dst0321_gate.py
+   python scripts/report_l1_completeness.py
+   ```
+
+**Citation.** If you use SuperMAG data, acknowledge SuperMAG and cite Gjerloev, J. W. (2012), The SuperMAG data processing technique, *J. Geophys. Res.*, 117, A09213, doi:10.1029/2012JA017683, following SuperMAG's acknowledgement rules. Also cite NASA CDAWeb and the ACE mission (ACE MAG and SWEPAM instrument teams) for the solar-wind data.
