@@ -11,3 +11,4 @@ data/*
 !data/catalog/**
 data/raw/
 data/cache/
+data/catalog/dst_hourly*.csv

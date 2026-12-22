@@ -95,3 +95,11 @@ To reproduce the raw inputs, pull them yourself:
    ```
 
 **Citation.** If you use SuperMAG data, acknowledge SuperMAG and cite Gjerloev, J. W. (2012), The SuperMAG data processing technique, *J. Geophys. Res.*, 117, A09213, doi:10.1029/2012JA017683, following SuperMAG's acknowledgement rules. Also cite NASA CDAWeb and the ACE mission (ACE MAG and SWEPAM instrument teams) for the solar-wind data.
+
+## WDC Kyoto + observatory acknowledgment
+
+The Dst index data used in this project are provided by the World Data Center for Geomagnetism, Kyoto. Please cite: Nose, M., Iyemori, T., Sugiura, M., Kamei, T. (2015), *Geomagnetic Dst index*, doi:10.17593/14515-74000.
+
+We thank the observatories that contribute to the Dst index (Hermanus, Kakioka, Honolulu, and San Juan) and the institutes that operate them.
+
+The raw hourly Dst files are not redistributed in this repository because of WDC Kyoto's terms of use. To reproduce the catalog, download the hourly Dst data from https://wdc.kugi.kyoto-u.ac.jp/, place it at `data/catalog/dst_hourly_with_quality.csv` as described in `docs/STORM_PROTOCOL.md`, and run `python scripts/build_catalog.py`.
