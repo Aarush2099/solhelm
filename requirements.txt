@@ -4,3 +4,5 @@ pandas
 pandapower
 pyyaml
 pytest
+supermag-api==0.0.6
+certifi==2026.11.20
