@@ -105,3 +105,29 @@ def append_manifest(entries: list[dict[str, Any]], key: str = "raw_files") -> No
         if (entry.get("file_path"), entry.get("sha256")) not in known:
             existing.append(entry)
     MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+
+
+SUPERMAG_SENTINEL_ABS = 99999.0  # SuperMAG missing-data marker is 999999; mask |value| >= 99999
+
+
+def mask_supermag_sentinels(
+    b_n: "np.ndarray",
+    b_e: "np.ndarray",
+    threshold: float = SUPERMAG_SENTINEL_ABS,
+) -> tuple["np.ndarray", "np.ndarray"]:
+    """Return copies of ``b_n``/``b_e`` with SuperMAG missing sentinels set to ``NaN``.
+
+    A minute is masked in BOTH components if either component is missing
+    (``|value| >= threshold`` or already ``NaN``), so ``|E|`` is never computed
+    from a sentinel. Call this before ``impedance.b_to_e_causal``.
+    """
+    import numpy as np
+
+    n = np.array(b_n, dtype=np.float64, copy=True)
+    e = np.array(b_e, dtype=np.float64, copy=True)
+    if n.shape != e.shape:
+        raise ValueError("b_n and b_e must have the same shape")
+    bad = ~np.isfinite(n) | ~np.isfinite(e) | (np.abs(n) >= threshold) | (np.abs(e) >= threshold)
+    n[bad] = np.nan
+    e[bad] = np.nan
+    return n, e

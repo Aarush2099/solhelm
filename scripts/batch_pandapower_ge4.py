@@ -18,13 +18,13 @@ sys.path.insert(0, str(REPO_ROOT / "src"))
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
 from solhelm.config import load_config
+from solhelm.data.supermag import mask_supermag_sentinels
 from solhelm.sim.gic_solver import solve_gic
 from solhelm.sim.grid_env import GridEnv
 from solhelm.sim.impedance import b_to_e_causal
 import solhelm.sim.grid_env as grid_env_mod
 from dst0319_vertical_slice import WarmStartRunner
 
-SUPERMAG_MISSING = 99999.0
 
 
 def grid_between(a: pd.Timestamp, b: pd.Timestamp) -> pd.DatetimeIndex:
@@ -46,8 +46,10 @@ def run_one(ev: str, cfg: dict, cat_row, ott_path: Path) -> dict:
 
     e_grid = pd.date_range(min(ott_df.index.min(), full_grid[0]), max(ott_df.index.max(), full_grid[-1]), freq="1min", tz="UTC")
     p_ott = ott_df.reindex(e_grid)
-    bn = p_ott["bn_nez_nt"].where(p_ott["bn_nez_nt"].abs() < SUPERMAG_MISSING, np.nan).to_numpy(dtype=float)
-    be = p_ott["be_nez_nt"].where(p_ott["be_nez_nt"].abs() < SUPERMAG_MISSING, np.nan).to_numpy(dtype=float)
+    bn, be = mask_supermag_sentinels(
+        p_ott["bn_nez_nt"].to_numpy(dtype=float),
+        p_ott["be_nez_nt"].to_numpy(dtype=float),
+    )
     e_n, e_e = b_to_e_causal(bn, be, cfg)
     e_mag = np.hypot(e_n, e_e)
     pos = {t: i for i, t in enumerate(e_grid)}

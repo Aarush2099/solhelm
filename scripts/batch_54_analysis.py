@@ -16,10 +16,10 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO_ROOT / "src"))
 
 from solhelm.config import load_config
+from solhelm.data.supermag import mask_supermag_sentinels
 from solhelm.sim.impedance import b_to_e_causal
 
 FILL = -1.0e30
-SUPERMAG_MISSING = 99999.0
 P_DYN_COEFF = 1.6726e-6
 
 
@@ -160,7 +160,11 @@ def main() -> None:
 
         def ott_comp(g: pd.DatetimeIndex):
             p = ott_df.reindex(g)
-            valid = p["bn_nez_nt"].notna() & p["be_nez_nt"].notna() & (p["bn_nez_nt"].abs() < SUPERMAG_MISSING) & (p["be_nez_nt"].abs() < SUPERMAG_MISSING)
+            bn_m, be_m = mask_supermag_sentinels(
+                p["bn_nez_nt"].to_numpy(dtype=float),
+                p["be_nez_nt"].to_numpy(dtype=float),
+            )
+            valid = np.isfinite(bn_m) & np.isfinite(be_m)
             return 100.0 * float(valid.mean()), int(valid.sum()), len(g)
 
         ott_full_pct, ott_full_v, ott_full_n = ott_comp(full_grid)
@@ -171,6 +175,8 @@ def main() -> None:
             reasons.append(f"B_z={bz_st['valid_pct']:.2f}%<90%")
         if vp_st["valid_pct"] < 85.0:
             reasons.append(f"v_sw={vp_st['valid_pct']:.2f}%<85%")
+        if ott_full_pct < 90.0:
+            reasons.append(f"OTT_full={ott_full_pct:.2f}%<90%")
         l1_pass = len(reasons) == 0
 
         # Compute |E(t)| for passing storms (using strict 1-min grid from pull_start to wend, no interpolation)
@@ -180,8 +186,10 @@ def main() -> None:
             t1_pull = max(ott_df.index.max(), full_grid[-1])
             e_grid = pd.date_range(t0_pull, t1_pull, freq="1min", tz="UTC")
             p_ott = ott_df.reindex(e_grid)
-            bn = p_ott["bn_nez_nt"].where(p_ott["bn_nez_nt"].abs() < SUPERMAG_MISSING, np.nan).to_numpy(dtype=float)
-            be = p_ott["be_nez_nt"].where(p_ott["be_nez_nt"].abs() < SUPERMAG_MISSING, np.nan).to_numpy(dtype=float)
+            bn, be = mask_supermag_sentinels(
+                p_ott["bn_nez_nt"].to_numpy(dtype=float),
+                p_ott["be_nez_nt"].to_numpy(dtype=float),
+            )
             e_n, e_e = b_to_e_causal(bn, be, cfg)
             e_mag = np.hypot(e_n, e_e)
             sel_full = e_grid.isin(full_grid)
