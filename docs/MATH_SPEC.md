@@ -134,3 +134,23 @@ The coefficient $k_{\text{ref}} \in \{0.66, 0.92, 1.18\}\text{ MVAR/A}$ and the 
 
 The primary result is the 0.92 p.u. crossing; the 0.90 p.u. crossing is reported as a sensitivity range.
 
+### 8.1 Negative Finding: ACTIVSg200 (Illinois 200-Bus) Real-WGS84 GIC Sweep
+
+We evaluated `case_illinois200` (Texas A&M ACTIVSg200) as a candidate bulk-grid benchmark alongside `case24_ieee_rts`. An initial comparison using `case24`'s synthetic `400 × 400 km` layout (`layout_seed = 42`, `34,595 km` total line length, median `186.6 km`) produced an apparent `0.92 p.u.` crossing at `4.0 V/km` (`k_ref = 0.92`, `split = True`).
+
+Replacing those synthetic coordinates with the official Texas A&M ACTIVSg200 WGS84 substation coordinates (111 substations mapped to all 200 buses; 156 inter-substation DC branches; total line length `2,560 km`, median `13.4 km`, ~`13.5×` shorter; `r_ground_ohm = 0.2 ohm`) makes ACTIVSg200 **stiffer** than `case24_ieee_rts`:
+
+| `k_ref` (MVAR/A) | `split` | `V_min` @ `E = 0` | `0.95 p.u.` (V/km) | `0.92 p.u.` (V/km) | `0.90 p.u.` (V/km) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 0.66 | True | 0.985523 | 9.1 | 14.8 | > 15.0 |
+| 0.66 | False | 0.985523 | 5.2 | 9.5 | 12.1 |
+| 0.92 | True | 0.985523 | 6.5 | **10.6** | 12.9 |
+| 0.92 | False | 0.985523 | 3.7 | 6.8 | 8.7 |
+| 1.18 | True | 0.985523 | 5.1 | 8.3 | 10.1 |
+| 1.18 | False | 0.985523 | 2.9 | 5.3 | 6.8 |
+
+At `k_ref = 0.92`, `split = True`, the `0.92 p.u.` crossing is **`10.6 V/km`** (vs. `6.9 V/km` on `case24_ieee_rts`). **Conclusion:** ACTIVSg200 is dropped as a benchmark; `case24_ieee_rts` remains the locked benchmark grid.
+
+*Provenance (Texas A&M ACTIVSg200 mirror via ARPA-E DR POWER / `egriddata.org`; no public `.gic` file available):*
+- PowerWorld AUX (111 substations, 200 buses): `https://egriddata.org/sites/default/files/ACTIVSg200_0` — SHA-256 `f4c73106e7d7c058ddb9e7f3b7e89f861ddd941218d5eae7b306a54a56fda128`
+- MATPOWER case: `https://egriddata.org/sites/default/files/case_ACTIVSg200` — SHA-256 `4297298382b735157b8789cb4ae464cf97e97d799e963d8cf7fb3b358161db54`

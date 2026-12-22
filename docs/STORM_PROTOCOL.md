@@ -1,4 +1,6 @@
-# Solhelm — Storm Catalog & Split Protocol
+# Solhelm — Storm Catalog & Split Protocol (v1.1.1)
+
+> **Pre-registration notice (v1.1, 2026-12-22):** Pre-registered prior to any model fitting, hyperparameter tuning, or Calibration (2003–2016) / Test (2017+) data pull.
 
 ## 2. Storm Event Identification & Midpoint Boundary Rule
 
@@ -21,6 +23,16 @@
 - **Fill-value exclusion rule (§3.1, v1.0.4):** A raw row value is treated as fill/invalid if `v <= -1.0e30` for any variable (covering the documented `AC_H0_MFI` / `AC_H0_SWE` fill value `-1.0e31`), or if `Np <= 0` or `Vp <= 0`. Invalid values are excluded from all valid sample counts and bin means, and are reported separately as fill-row counts.
 - **Wind `X_GSE` gate status (§3.1):** The Wind `X_GSE >= 150 R_E` gate is unverified against real position data until a Wind position file is read; the gate is currently date-only in practice.
 
+
+### 3.2 SuperMAG Ground Magnetometer Completeness Floor (v1.1)
+
+- **Sentinel masking:** SuperMAG missing-data sentinels (`999999`, masked for any `|value| >= 99999.0` in either `B_N` or `B_E`) must be converted to `NaN` in **both** components via `solhelm.data.supermag.mask_supermag_sentinels()` prior to running `solhelm.sim.impedance.b_to_e_causal()`. Missing samples are never interpolated.
+- **OTT completeness floor (§3.2):** Require `>= 90%` valid 1-minute OTT samples over the full padded `±24 h` event window (`[window_start_utc, window_end_utc]`), measured **after** sentinel masking.
+- **Locked ACE-era training partition (1998–2002, 54 catalog events):** Applying §3.1 (`B_z >= 90%`, `v_sw >= 85%` over core window) and §3.2 (`OTT >= 90%` over full padded window) locks the training set at **48 PASS / 6 FAIL**:
+  - **Excluded under §3.1 (`v_sw < 85%`, 5 events):** `DST0337` (59.95%), `DST0349` (76.48%), `DST0352` (6.39%), `DST0357` (33.60%), `DST0358` (54.57%).
+  - **Excluded under §3.2 (`OTT < 90%`, 1 event):** `DST0370` (88.55% over full window, 82.35% over main phase; 450 sentinel minutes + 64-tap FIR spread = 514 masked `|E|` minutes).
+  - Note: `DST0322` has 96.53% OTT completeness (100 sentinel minutes + 64-tap FIR spread = 164 masked `|E|` minutes; 100.00% over main phase) and **PASSES** §3.2.
+
 ## 5. Locked Chronological Splits (Option B, Pending Approval)
 
 Defined strictly by event `onset_utc` from the Dst catalog (no L1, SuperMAG, or model data used). The single holdout rule uses `onset_utc >= 2025-12-21T19:18:05Z` (12 months before retrieval timestamp `2026-12-21T19:18:05Z`) for both `provisional = yes` and the held-out split:
@@ -35,6 +47,26 @@ Defined strictly by event `onset_utc` from the Dst catalog (no L1, SuperMAG, or 
 
 The held-out set is provisional. All held-out Dst values carry `dst_quality = 10` at retrieval. Results on this set will be recomputed when the Dst record is finalized, and the finalized values will be reported alongside.
 
+
+## 6. Three-Tier Operational Alert Thresholds (v1.1.1)
+
+Locked benchmark grid: `case24_ieee_rts` (`k_ref_500kv = 0.92 MVAR/A`, `r_ground_ohm = 0.2 ohm`, `line_r_ohm_per_km = 0.025 ohm/km`, `earth_conductivity_S_per_m = 1e-4 S/m`, `sweep_field_azimuth_deg = 0.0°`). All per-phase current thresholds use true 3-phase physics (`I_neutral = 3 × I_phase`; never label `75 A` neutral as `75 A/phase`).
+
+- **Tier 0 — Operational Advisory (`25 A/phase` = `75 A` neutral):**
+  - `split_shared_hv_bus = True`: **`2.086 V/km`** (14 storms / 1,365 valid `H = 30 min` training rows — provides dense positive events for statistical false-alarm benchmarking).
+  - `split_shared_hv_bus = False`: **`1.283 V/km`**.
+- **Tier 1 — NERC TPL-007-4 Thermal (`75 A/phase` = `225 A` neutral):**
+  - `split_shared_hv_bus = True`: **`6.258 V/km`** (`6.3 V/km` on 0.1 V/km grid; limiting unit: trafo 0 at HV bus 23, `35.9530 A_neutral / (V/km)`).
+  - `split_shared_hv_bus = False`: **`3.848 V/km`** (`3.9 V/km` on 0.1 V/km grid; limiting unit: trafo 1 at HV bus 10, `58.4767 A_neutral / (V/km)`).
+- **Tier 2 — Bulk Voltage (`V_min < 0.92 p.u.` primary / `0.90 p.u.` sensitivity):**
+  - `split_shared_hv_bus = True`: **`6.9 / 11.1 V/km`** (at `k_ref = 0.92`).
+  - `split_shared_hv_bus = False`: **`5.4 / 8.8 V/km`** (at `k_ref = 0.92`).
+
+## 7. Alert Evaluation & Forecasting Protocol (v1.1.1)
+
+- Forecasters are trained on continuous peak geoelectric field targets `Y_t = max_{tau in (t, t+H]} |E(tau)|` (primary horizon `H = 30 min`, parameterized for `H = 60 min`) across the 48 passing Training storms (1998–2002).
+- Because the forecaster outputs a continuous upper prediction bound `U_hat_t(alpha)` in V/km, **all three tiers (Tier 0, Tier 1, Tier 2) are scored from one unified model without retraining**, using the locked chronological splits in §5.
+
 ## 9. Reporting
 
 Raw file integrity is verified against the manifest; source-to-raw fidelity is not independently verified for the pilot.
@@ -45,3 +77,5 @@ Raw file integrity is verified against the manifest; source-to-raw fidelity is n
 - **v1.0.2 (2026-12-22):** committed §5 provisional holdout handling note; recorded Kyoto WDC `hour_dst` Best Available version (`0`/`10`/`20`), retrieval timestamp (`2026-12-21T19:18:05Z`), and SHA-256 hashes of both `dst_hourly.csv` and `dst_hourly_with_quality.csv` directly in §2; clarified that midpoint-adjusted padded windows affect quiet-time minutes used for false-alarm counting while leaving all core periods intact; corrected the record on `DST0447`: both `37bd904` and `HEAD` have `447` rows ending at `DST0447`, and the earlier "ends at DST0446" statement misread the merged-events list.
 - **v1.0.3 (2026-12-22):** added §3 rules for Wind fallback gating (GSE X `>= 150 R_E` and date `>= 2004-07-01`; disabled if position file unavailable), causal right-closed `(t - 60 s, t]` 1-minute resampling (empty bins masked, never interpolated, no centered windows), ACE degraded-flag invalidation counted in completeness tables, and §3.1 completeness floors (`B_z >= 90%`, `v_sw >= 85%` over `onset - 6 h` to `end`).
 - **v1.0.4 (`6264718`, committed `2026-12-21T20:02:03Z` / original IST `2026-12-22T01:32:03+05:30`, prospective; pre-registered before any second event):** kept `v_sw >= 85%` unchanged and documented its relationship to the `64 s` SWE cadence ceiling (`60 s / Δt_native = 93.75%`, `85% ≈ 0.907 × 93.75%`); defined the post-onset audit period as `[onset_utc, window_end_utc]` prospectively for events committed on or after `2026-12-22` (with `DST0319` reported under both definitions); documented fill/invalid exclusion (`v <= -1.0e30` for any variable, covering documented `-1.0e31`, or `Np <= 0` or `Vp <= 0`). DST0319 was analyzed under v1.0.3 and reported under both definitions in v1.0.4; it is not a v1.0.4 result.
+- **v1.1 (2026-12-22, pre-registered before any modeling or Calibration/Test pull):** formally added §3.2 SuperMAG OTT `>= 90%` completeness floor over the full `±24 h` padded window after `|·| >= 99999` sentinel masking (locking ACE-era training set at 48 PASS / 6 FAIL: `DST0370` excluded on OTT 88.55%, plus 5 `v_sw < 85%` exclusions under §3.1); added §6–§7 two-tier alert thresholds combining Tier 1 NERC TPL-007-4 (`|I_eff| >= 75 A/phase` = `225 A` neutral; exact `case24_ieee_rts` `E_75A = 6.258 V/km` for `split = True`, `3.848 V/km` for `split = False`) with locked Tier 2 voltage thresholds (`V_min < 0.92 / 0.90 p.u.`).
+- **v1.1.1 (2026-12-22, pre-registered clarification before Phase 3A training):** refined §6–§7 into three accurately named per-phase tiers — Tier 0 Operational Advisory (`25 A/phase` = `75 A` neutral: `2.086 / 1.283 V/km`), Tier 1 NERC TPL-007-4 Thermal (`75 A/phase` = `225 A` neutral: `6.258 / 3.848 V/km`), and Tier 2 Bulk Voltage (`V_min < 0.92 / 0.90 p.u.`: `6.9 / 11.1 V/km` split=True, `5.4 / 8.8 V/km` split=False) — and noted that one unified continuous `U_hat_t(alpha)` forecaster scores all three tiers without retraining.
