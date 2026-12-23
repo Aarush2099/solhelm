@@ -46,7 +46,7 @@ Defined strictly by event `onset_utc` from the Dst catalog (no L1, SuperMAG, or 
 | `test` (provisional, held out) | `>= 2025-12-21T19:18:05Z` | 3 |
 | **Total** | `1957–2026` | **447** |
 
-- **Test first opened (UTC):** `<TO_BE_FILLED_ON_FIRST_TEST_DOWNLOAD>`
+- **Test first opened (UTC):** `2026-12-23T13:12:15Z` (after commit `2b6f0bb`, `2026-12-23T13:11:15Z` / `2026-12-23T18:41:15+05:30`)
 
 The held-out set is provisional. All held-out Dst values carry `dst_quality = 10` at retrieval. Results on this set will be recomputed when the Dst record is finalized, and the finalized values will be reported alongside.
 
