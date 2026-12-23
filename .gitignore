@@ -12,5 +12,8 @@ data/*
 !data/raw/
 data/raw/*
 !data/raw/MANIFEST.json
+!data/raw/ncei/
+data/raw/ncei/*
+!data/raw/ncei/MANIFEST_ncei.json
 data/cache/
 data/catalog/dst_hourly*.csv

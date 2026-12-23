@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.2.0",
+  "ncei_base_url": "https://archive.data.noaa.gov/satellite-spaceweather",
+  "fc_1m_prefix": "DSCOVR/DSCOVR/FC/f1m/",
+  "mag_1m_prefix": "DSCOVR/DSCOVR/MAG/m1m/",
+  "prereg_pushed_utc": null,
+  "schema_check_files": [
+    {
+      "file_path": "data/raw/ncei/schema_check/oe_f1m_dscovr_s20161013000000_e20161013235959_p20161014022622_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20161013000000_e20161013235959_p20161014022622_pub.nc.gz",
+      "dataset": "DSCOVR_f1m",
+      "event_id": "DST0416",
+      "partition": "calibration_schema_check",
+      "pre_prereg_calibration_only": true,
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2016/10/oe_f1m_dscovr_s20161013000000_e20161013235959_p20161014022622_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:31:26Z",
+      "bytes": 52856,
+      "sha256": "af86e6e9aebd414d7c077c911b2413c6ad20c3055fad4ce34a68d33f4d7d2c15"
+    },
+    {
+      "file_path": "data/raw/ncei/schema_check/oe_m1m_dscovr_s20161013000000_e20161013235959_p20161014022316_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20161013000000_e20161013235959_p20161014022316_pub.nc.gz",
+      "dataset": "DSCOVR_m1m",
+      "event_id": "DST0416",
+      "partition": "calibration_schema_check",
+      "pre_prereg_calibration_only": true,
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2016/10/oe_m1m_dscovr_s20161013000000_e20161013235959_p20161014022316_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:31:26Z",
+      "bytes": 54001,
+      "sha256": "eb9845528e4d853fdb46c0324b30d47f4706d3320babbb60d84606f4739e27a7"
+    }
+  ],
+  "bridge_files": [],
+  "secondary_files": [],
+  "derived_artifacts": [],
+  "holdout_existence_check": {}
+}
