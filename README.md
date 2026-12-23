@@ -65,6 +65,23 @@ Both warnings trigger solely because the built-in `case24_ieee_rts` DataFrame do
 
 Sensitivity of storm-range voltage crossings: see `docs/MATH_SPEC.md`.
 
+## Running the Storm Replay Dashboard
+
+The Phase 5B Storm Replay Dashboard (`app/dashboard.py`) is strictly **read-only**: it performs zero model inference, zero power-flow re-solving, and zero writes to locked artifacts. All local `data/raw/` artifacts (verified by SHA-256 against `data/raw/MANIFEST.json`) must exist locally, since raw/derived telemetry and replay CSVs are git-ignored.
+
+```powershell
+# Activate the Python 3.12 virtual environment
+.venv\Scripts\Activate.ps1
+
+# Install pinned dependencies (includes streamlit and plotly)
+pip install -r requirements.txt
+
+# Launch locally on http://127.0.0.1:8501
+streamlit run app/dashboard.py
+```
+
+The app exposes four preset storm stories, availability-constrained manual selectors, synchronized playback, the schematic `case24_ieee_rts` network map (per-bus states available for `DST0429` `01:30–03:00 UTC` only), the full `summary_nh5.json` results table, and a SHA-256 provenance drawer. Provisional holdout events are sealed and never referenced or loaded.
+
 ## Data sources & how to reproduce
 
 Raw SuperMAG and ACE/DSCOVR data are **not redistributed** in this repository. Both providers attach attribution and redistribution terms, so `data/raw/` is git-ignored and the repository documents the inputs instead: `data/raw/MANIFEST.json` records each raw file's provenance (source dataset, request URL with the SuperMAG logon redacted, retrieval time) and its SHA-256 hash.
