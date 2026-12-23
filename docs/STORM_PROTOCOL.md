@@ -1,4 +1,4 @@
-# Solhelm — Storm Catalog & Split Protocol (v1.1.2)
+# Solhelm — Storm Catalog & Split Protocol (v1.1.3)
 
 > **Pre-registration notice (v1.1, 2026-12-22):** Pre-registered prior to any model fitting, hyperparameter tuning, or Calibration (2003–2016) / Test (2017+) data pull.
 
@@ -21,7 +21,8 @@
 - **Completeness floors (§3.1, core window `onset - 6 h` to `end`):** `B_z >= 90%`, `v_sw >= 85%`. The `85%` `v_sw` floor corresponds to approximately `0.907 ×` the `93.75%` cadence ceiling for `64 s` SWE sampled onto `1-minute` bins (where the ceiling is computed as `60 s / Δt_native`).
 - **Post-onset audit period (§3.1, v1.0.4, prospective only):** `[onset_utc, window_end_utc]`. This definition applies to events whose rules are committed on or after the `v1.0.4` commit date (`2026-12-22`). `DST0319` is reported under both definitions (`[onset, core_end]`: `0` masked `v_sw` bins since `onset == core_end`; `[onset, window_end]`: `152` masked `v_sw` bins).
 - **Fill-value exclusion rule (§3.1, v1.0.4):** A raw row value is treated as fill/invalid if `v <= -1.0e30` for any variable (covering the documented `AC_H0_MFI` / `AC_H0_SWE` fill value `-1.0e31`), or if `Np <= 0` or `Vp <= 0`. Invalid values are excluded from all valid sample counts and bin means, and are reported separately as fill-row counts.
-- **Wind `X_GSE` gate status (§3.1, verified in Phase 3B):** Verified against real CDAWeb Wind ephemeris (`WI_OR_PRE`, `X_GSE_RE = GSE_POS[0] / 6371.2`) across all 36 post-2004-07-01 Calibration events (`DST0381`–`DST0416`); observed `X_GSE` spans `194.08–261.33 R_E` (100% `>= 150 R_E`), while all 8 pre-2004-07-01 events (`DST0373`–`DST0380`) remain strictly ACE-only.
+- **Wind `X_GSE` gate status (§3.1, verified in Phase 3B):** Verified against real CDAWeb Wind ephemeris (`WI_OR_PRE`, `X_GSE_RE = GSE_POS[0] / 6371.2`) across all 36 post-2004-07-01 Calibration events (`DST0381`–`DST0416`); observed `X_GSE` spans `194.08–261.33 R_E` (rounded minimum `194.1 R_E` in `cal_44_summary.json`; 100% `>= 150 R_E`), while all 8 pre-2004-07-01 events (`DST0373`–`DST0380`) remain strictly ACE-only.
+- **ACE `AC_H0_MFI` `Q_FLAG` status (§3.1, documented in v1.1.3):** CDAWeb HAPI `AC_H0_MFI` does not expose `Q_FLAG`, so fill-value (`-1e31`) masking was used. Audited against all 54 daily CDF flag files in `data/raw/ace_flags/`: `0` extra non-fill rows/bins were flagged by `Q_FLAG` across the Training partition.
 
 
 ### 3.2 SuperMAG Ground Magnetometer Completeness Floor (v1.1)
@@ -94,6 +95,35 @@ Both variants calibrate the raw LightGBM upper quantile heads `qhat_{1-alpha}(X_
   5. `Log-Space Split CQR` (`U_hat_t^{log}(alpha)` vs. tier threshold)
 - All policies are evaluated across Tier 0 (`2.086 V/km`), Tier 1 (`6.258 / 3.848 V/km`), and Tier 2 (`6.9 / 5.4 V/km`) at `k_ref = 0.92` (plus sensitivity bracket) by counting **missed crossings** and **false-alarm episodes**.
 
+### 8.3 Phase 3C: Storm-Regime (Mondrian) Log-Space CQR & Online ACI (v1.1.3)
+
+Pre-registered prior to computing any Calibration Mondrian or ACI offsets, using the **same frozen 48-storm LightGBM models** (`lgbm_train48_h{30,60}_q{05,50,90,95}.txt`; no refitting; `H = 30` primary, `H = 60` ablation). Marginal Log-Space Split CQR (§8.1) is retained in the comparison as an explicit ablation.
+
+1. **Storm-Regime (Mondrian) Log-Space CQR:**
+   - Regimes are assigned causally from the frozen model's own monotonic upper quantile `qhat_0.95(X_t)` (never `Y_t`):
+     - `R0 Quiet`: `qhat_0.95 < 0.5 V/km`
+     - `R1 Elevated`: `0.5 <= qhat_0.95 < 1.5 V/km`
+     - `R2 Storm`: `qhat_0.95 >= 1.5 V/km`
+   - **Pre-Calibration Training-OOF bin-count check** (5-fold event-grouped CV on the 48 passing Training storms, `seed = 42`; rule: lower the upper cutoff using Training OOF only if `R2` has `< 600` rows or `< 20` stride-30 blocks):
+     - `H = 30` (`140,204` rows): `R0 = 110,967` (`s30 = 3,723`), `R1 = 25,115` (`s30 = 834`), `R2 = 4,122` (`s30 = 142`, `25` storms, `1,154` rows with `Y >= 2.086`).
+     - `H = 60` (`138,992` rows): `R0 = 100,364` (`s60 = 1,699`), `R1 = 33,281` (`s60 = 557`), `R2 = 5,347` (`s60 = 86`, `27` storms, `1,779` rows with `Y >= 2.086`).
+     - Both horizons clear the minimum thresholds; **final locked cutoffs remain `(0.5, 1.5) V/km`**.
+   - Log-space nonconformity scores per quantile head `qhat_{1-alpha}(X_i)` (`alpha in {0.10, 0.05}`): `s_tilde_i = log(1 + max(Y_i, 0)) - log(1 + max(qhat_{1-alpha}(X_i), 0))`.
+   - Separate one-sided offset `delta_{log,r}(alpha)` per regime `r in {0, 1, 2}` using exact finite-sample quantile `ceil((n_r + 1)(1 - alpha)) / n_r` (`-> +inf` if `> 1`).
+   - Calibrated upper bound: `U_hat_t(alpha) = max((1 + max(qhat_{1-alpha}(X_t), 0)) * exp(delta_{log,r_t}(alpha)) - 1, 0)`.
+
+2. **Mondrian + Online Adaptive Conformal Inference (ACI):**
+   - `alpha_t` is initialized to nominal `alpha` at the start of each storm.
+   - At each step `t`, `alpha_t` is mapped to the empirical finite-sample `(1 - alpha_t)`-quantile (`ceil((n_r + 1)(1 - alpha_t)) / n_r`, `-> +inf` if `> 1`) of the matching regime `r_t`'s calibration log-space scores.
+   - Update strictly **after** the `H`-minute target resolves (strict `H`-step feedback delay; no target inside `(t - H, t]` may be used):
+     `err_{t-H} = 1[Y_{t-H} > U_{t-H}]`, `alpha_{t+1} = clip(alpha_t + gamma * (alpha - err_{t-H}), 0.005, 0.30)`.
+   - Primary step size: `gamma = 0.02`. Sensitivity runs at `gamma in {0.01, 0.05}` are reported as Calibration-only sensitivity (not selected on results).
+
+3. **Out-of-Storm Evaluation & Locking Protocol:**
+   - 5-fold event-grouped cross-calibration (`seed = 42`) on the 40 PASS Calibration storms: each storm is scored using offsets/score pools fit only on the other 32 storms.
+   - Final full-40-storm locked offsets `delta_{log,r}` at `stride = 1` and diagnostic `stride = 30` (with `n_r`) are saved to gitignored artifacts with SHA-256 recorded in `data/raw/MANIFEST.json`, ready to freeze before Test (2017–2025).
+   - Alert controller remains `D_min = 15 min` dwell (`src/solhelm/control/alert_controller.py`).
+
 ## 9. Reporting
 
 Raw file integrity is verified against the manifest; source-to-raw fidelity is not independently verified for the pilot.
@@ -107,3 +137,4 @@ Raw file integrity is verified against the manifest; source-to-raw fidelity is n
 - **v1.1 (2026-12-22, pre-registered before any modeling or Calibration/Test pull):** formally added §3.2 SuperMAG OTT `>= 90%` completeness floor over the full `±24 h` padded window after `|·| >= 99999` sentinel masking (locking ACE-era training set at 48 PASS / 6 FAIL: `DST0370` excluded on OTT 88.55%, plus 5 `v_sw < 85%` exclusions under §3.1); added §6–§7 two-tier alert thresholds combining Tier 1 NERC TPL-007-4 (`|I_eff| >= 75 A/phase` = `225 A` neutral; exact `case24_ieee_rts` `E_75A = 6.258 V/km` for `split = True`, `3.848 V/km` for `split = False`) with locked Tier 2 voltage thresholds (`V_min < 0.92 / 0.90 p.u.`).
 - **v1.1.1 (2026-12-22, pre-registered clarification before Phase 3A training):** refined §6–§7 into three accurately named per-phase tiers — Tier 0 Operational Advisory (`25 A/phase` = `75 A` neutral: `2.086 / 1.283 V/km`), Tier 1 NERC TPL-007-4 Thermal (`75 A/phase` = `225 A` neutral: `6.258 / 3.848 V/km`), and Tier 2 Bulk Voltage (`V_min < 0.92 / 0.90 p.u.`: `6.9 / 11.1 V/km` split=True, `5.4 / 8.8 V/km` split=False) — and noted that one unified continuous `U_hat_t(alpha)` forecaster scores all three tiers without retraining.
 - **v1.1.2 (2026-12-23, pre-registered prior to Calibration pull):** added §8 pre-registering one-sided Additive Split CQR and primary Log-Space (Multiplicative) Split CQR at `alpha in {0.10, 0.05}` (`stride = 1` and diagnostic `stride = H`), plus the causal alert controller (`D_min = 15 min` dwell) and five Calibration baselines (`Do Nothing`, `Naive Threshold` Pareto sweep on `|E(t)|` and `q50`, `Uncalibrated q90/q95`, `Additive CQR`, `Log-Space CQR`).
+- **v1.1.3 (2026-12-23, pre-registered prior to Calibration Mondrian/ACI evaluation):** updated §3.1 with live Wind `WI_OR_PRE` ephemeris verification (`194.1 R_E` min in `cal_44_summary.json`) and `AC_H0_MFI` missing `Q_FLAG` documentation (`0` extra non-fill bins flagged across 54 Training CDF flag files); added §8.3 pre-registering Storm-Regime (Mondrian) Log-Space CQR (`qhat_0.95` causal cutoffs locked at `(0.5, 1.5) V/km` after Training-OOF bin check) and Mondrian + Online ACI (strict `H`-step delay, `alpha_t in [0.005, 0.30]`, primary `gamma = 0.02`, sensitivity `gamma in {0.01, 0.05}`), retaining Marginal Log-Space CQR as an explicit ablation, evaluated via 5-fold event-grouped cross-calibration (`seed = 42`) across the 40 PASS Calibration storms.
