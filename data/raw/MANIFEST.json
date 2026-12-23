@@ -8190,5 +8190,26 @@
         "bytes": 70841
       }
     ]
+  },
+  "phase7b_artifacts": {
+    "phase": "7B",
+    "generated_at_utc": "2026-12-23T21:54:36Z",
+    "files": [
+      {
+        "file_path": "data/raw/physics_realism_layered_earth.json",
+        "sha256": "d3ed5424acad6b608b3c83464a0973c14eb82581e1d36edc5b1d4d44cb13d051",
+        "bytes": 5391
+      },
+      {
+        "file_path": "data/raw/physics_realism_thermal.json",
+        "sha256": "7a10cd306d234af6416a4cf03796599eac4778e419b8ae73546531f52f2feaf2",
+        "bytes": 29063
+      },
+      {
+        "file_path": "data/raw/dst0432_tail_diagnostic.json",
+        "sha256": "ccac5bbd79d156b6f0fba59b416ef671aabf4360f36bbbc4cd1bcb848a2f7231",
+        "bytes": 1986
+      }
+    ]
   }
 }
