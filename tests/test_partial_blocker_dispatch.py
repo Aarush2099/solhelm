@@ -15,10 +15,12 @@ if str(SRC_DIR) not in sys.path:
 
 from solhelm.config import load_config
 from solhelm.control.dispatcher import (
+    apply_hysteresis_dwell_with_nan_hold,
     compute_alert_lead_time_v2,
     dispatch_partial_blockers,
     per_trafo_ieff_a_per_phase,
     select_topology_fleet,
+    select_transformer_blocker_fleet,
 )
 from solhelm.sim.gic_solver import solve_gic
 from solhelm.sim.grid_env import GridEnv
@@ -111,3 +113,69 @@ def test_lead_time_v2_never_chains_to_earlier_false_alarm() -> None:
     r_act = compute_alert_lead_time_v2(ts, on, cr, horizon_min=30)
     assert r_act["lead_min"] == 10.0
     assert r_act["relation"] == "active_at_crossing"
+
+
+def test_nan_hold_single_nan_inside_alert_gives_one_switch() -> None:
+    # Alert ON [5..25], 1-min NaN at t=22 (after dwell expired at t=19)
+    alert = np.zeros(35, dtype=np.float64)
+    alert[5:26] = 1.0
+    alert[22] = np.nan
+
+    # With nan_hold_min=0: NaN de-arms at 22, alert=1 re-arms at 23 -> 2 switches
+    r0 = dispatch_partial_blockers(alert, d_min=15, nan_hold_min=0)
+    assert r0.ledger.rising_edge_engagements == 2
+
+    # With nan_hold_min=5: NaN at 22 is held -> 1 switch, held[22]=True
+    r5 = dispatch_partial_blockers(alert, d_min=15, nan_hold_min=5)
+    assert r5.ledger.rising_edge_engagements == 1
+    assert r5.blocker_state[5:26].all()
+    assert bool(r5.nan_hold_active[22])
+    assert int(r5.nan_hold_active.sum()) == 1
+
+
+def test_nan_hold_six_min_gap_dearms_after_dwell() -> None:
+    # Alert ON [0..19] (dwell expired), then 6 consecutive NaNs [20..25], then 0s
+    alert = np.zeros(35, dtype=np.float64)
+    alert[:20] = 1.0
+    alert[20:26] = np.nan
+
+    state, held = apply_hysteresis_dwell_with_nan_hold(alert, d_min=15, nan_hold_min=5)
+    assert state[:25].all()          # held through 5th consecutive NaN (t=24)
+    assert held[20:25].all()
+    assert not state[25]             # 6th consecutive NaN (t=25) treated as 0 -> de-arms
+    assert not held[25]
+
+
+def test_nan_hold_strict_causality_and_never_arms_disarmed() -> None:
+    n = 40
+    alert = np.full(n, np.nan, dtype=np.float64)
+    # Leading NaNs must never arm a disarmed blocker
+    r_all_nan = dispatch_partial_blockers(alert, d_min=15, nan_hold_min=5)
+    assert not r_all_nan.blocker_state.any()
+    assert r_all_nan.ledger.rising_edge_engagements == 0
+
+    alert[10:26] = 1.0
+    alert[26:29] = np.nan
+    alert[29:] = 0.0
+    y_base = np.zeros(n, dtype=np.float64)
+    rb = dispatch_partial_blockers(alert, d_min=15, y_target=y_base, tier_threshold_vkm=2.086, nan_hold_min=5)
+
+    # Perturb everything > t=27 (both alert and Y) -> state[:28] & held[:28] unchanged
+    alert_p = alert.copy()
+    alert_p[28:] = 1.0
+    rp = dispatch_partial_blockers(alert_p, d_min=15, y_target=np.full(n, 99.0), tier_threshold_vkm=2.086, nan_hold_min=5)
+    assert np.array_equal(rb.blocker_state[:28], rp.blocker_state[:28])
+    assert np.array_equal(rb.nan_hold_active[:28], rp.nan_hold_active[:28])
+
+
+def test_transformer_blocker_fleet_restricts_to_hv_trafo_buses() -> None:
+    cfg = load_config()
+    env = GridEnv(cfg)
+    trafo_buses = set(env.trafo_hv_bus_idx.tolist())
+    t2 = select_transformer_blocker_fleet(env, cfg, k=2)
+    t3 = select_transformer_blocker_fleet(env, cfg, k=3)
+    assert len(t2.fleet_bus_indices) == 2
+    assert len(t3.fleet_bus_indices) == 3
+    assert set(t2.fleet_bus_indices).issubset(trafo_buses)
+    assert set(t3.fleet_bus_indices) == trafo_buses
+    assert not t3.blocked_mask.all()
