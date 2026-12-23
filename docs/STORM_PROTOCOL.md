@@ -21,7 +21,7 @@
 - **Completeness floors (§3.1, core window `onset - 6 h` to `end`):** `B_z >= 90%`, `v_sw >= 85%`. The `85%` `v_sw` floor corresponds to approximately `0.907 ×` the `93.75%` cadence ceiling for `64 s` SWE sampled onto `1-minute` bins (where the ceiling is computed as `60 s / Δt_native`).
 - **Post-onset audit period (§3.1, v1.0.4, prospective only):** `[onset_utc, window_end_utc]`. This definition applies to events whose rules are committed on or after the `v1.0.4` commit date (`2026-12-22`). `DST0319` is reported under both definitions (`[onset, core_end]`: `0` masked `v_sw` bins since `onset == core_end`; `[onset, window_end]`: `152` masked `v_sw` bins).
 - **Fill-value exclusion rule (§3.1, v1.0.4):** A raw row value is treated as fill/invalid if `v <= -1.0e30` for any variable (covering the documented `AC_H0_MFI` / `AC_H0_SWE` fill value `-1.0e31`), or if `Np <= 0` or `Vp <= 0`. Invalid values are excluded from all valid sample counts and bin means, and are reported separately as fill-row counts.
-- **Wind `X_GSE` gate status (§3.1):** The Wind `X_GSE >= 150 R_E` gate is unverified against real position data until a Wind position file is read; the gate is currently date-only in practice.
+- **Wind `X_GSE` gate status (§3.1, verified in Phase 3B):** Verified against real CDAWeb Wind ephemeris (`WI_OR_PRE`, `X_GSE_RE = GSE_POS[0] / 6371.2`) across all 36 post-2004-07-01 Calibration events (`DST0381`–`DST0416`); observed `X_GSE` spans `194.08–261.33 R_E` (100% `>= 150 R_E`), while all 8 pre-2004-07-01 events (`DST0373`–`DST0380`) remain strictly ACE-only.
 
 
 ### 3.2 SuperMAG Ground Magnetometer Completeness Floor (v1.1)
