@@ -25,11 +25,16 @@ from solhelm.app_data import (
     build_grid_map_figure,
     build_voltage_gic_figure,
     compute_ledger_from_df,
+    format_map_title_and_pill,
+    format_regime_label,
+    format_utc_clock,
     get_case24_topology,
     load_peak_bus_maps,
     load_replay_df,
     load_summary_nh5,
     load_target_y,
+    naive_utc_to_index,
+    timestamp_to_naive_utc,
     verify_manifest_artifacts,
     window_bounds,
 )
@@ -184,3 +189,70 @@ def test_figures_render_headlessly_at_gannon_peak() -> None:
         )
         parsed = json.loads(fig_map.to_json())
         assert len(parsed["data"]) >= 4
+
+
+def test_regime_label_mapping_float_int_and_nan() -> None:
+    assert format_regime_label(0)[0] == "R0 Quiet"
+    assert format_regime_label(0.0)[0] == "R0 Quiet"
+    assert format_regime_label(1)[0] == "R1 Elevated"
+    assert format_regime_label(1.0)[0] == "R1 Elevated"
+    assert format_regime_label(2)[0] == "R2 Storm"
+    assert format_regime_label(2.0)[0] == "R2 Storm"
+    assert format_regime_label(np.nan)[0] == "Gap / NaN"
+    assert format_regime_label(None)[0] == "Gap / NaN"
+    # Distinct colors for R0/R1/R2
+    assert format_regime_label(0)[1] == "#10B981"
+    assert format_regime_label(1)[1] == "#F59E0B"
+    assert format_regime_label(2)[1] == "#EF4444"
+
+
+def test_naive_utc_slider_helpers_have_zero_timezone_drift() -> None:
+    ts_utc = pd.Timestamp("2024-05-11T02:06:00Z")
+    # Also simulate an IST timestamp pointing to the exact same instant
+    ts_ist = ts_utc.tz_convert("Asia/Kolkata")
+    dt_from_utc = timestamp_to_naive_utc(ts_utc)
+    dt_from_ist = timestamp_to_naive_utc(ts_ist)
+    assert dt_from_utc.tzinfo is None
+    assert dt_from_ist.tzinfo is None
+    assert dt_from_utc == dt_from_ist
+    assert (dt_from_utc.hour, dt_from_utc.minute) == (2, 6)
+    assert format_utc_clock(ts_utc) == "2024-05-11 02:06 UTC"
+    assert format_utc_clock(ts_ist) == "2024-05-11 02:06 UTC"
+
+    # Round-trip on a full 5460-minute window
+    grid = pd.Series(pd.date_range("2024-05-09T19:30:00Z", periods=5460, freq="1min", tz="UTC"))
+    idx_target = 3276  # 2024-05-11 02:06 UTC
+    dt = timestamp_to_naive_utc(grid.iloc[idx_target])
+    assert naive_utc_to_index(dt, grid, 0, len(grid) - 1) == idx_target
+
+
+def test_map_title_and_pill_consistency_and_neutral_legend() -> None:
+    # Do Nothing view NEVER says SOLHELM ARMED even when Solhelm is armed at t
+    dn_when_armed = format_map_title_and_pill("T3", "Do Nothing", True)
+    dn_when_disarmed = format_map_title_and_pill("T3", "Do Nothing", False)
+    assert dn_when_armed == dn_when_disarmed
+    assert dn_when_armed["use_armed"] is False
+    assert dn_when_armed["title"] == "case24_ieee_rts • Do Nothing — Unblocked counterfactual"
+    assert "SOLHELM" not in dn_when_armed["pill_text"]
+
+    # Solhelm view reflects armed/disarmed identically in title and pill
+    sol_on = format_map_title_and_pill("T3", "Solhelm armed", True)
+    assert sol_on["use_armed"] is True
+    assert sol_on["title"] == "case24_ieee_rts • Solhelm policy — Fleet T3 ARMED"
+    assert sol_on["pill_text"] == "SOLHELM ARMED"
+
+    sol_off = format_map_title_and_pill("T3", "Solhelm armed", False)
+    assert sol_off["use_armed"] is False
+    assert sol_off["title"] == "case24_ieee_rts • Solhelm policy — Fleet T3 DISARMED"
+    assert sol_off["pill_text"] == "SOLHELM DISARMED"
+
+    # Legend shape swatch for HV Trafo Bus must remain neutral #94A3B8 regardless of stress color
+    topo = get_case24_topology()
+    vdf, gdf = load_peak_bus_maps()
+    ts_target = "2024-05-11T02:06:00Z"
+    bv = vdf[(vdf["k_ref"] == 1.18) & (vdf["split"] == 0) & (vdf["fleet_id"] == "T3") & (vdf["armed"] == 0) & (vdf["timestamp_utc"] == ts_target)].drop_duplicates("bus_id")
+    bg = gdf[(gdf["k_ref"] == 1.18) & (gdf["split"] == 0) & (gdf["fleet_id"] == "T3") & (gdf["armed"] == 0) & (gdf["timestamp_utc"] == ts_target)].drop_duplicates("bus_id")
+    fig_dn = build_grid_map_figure(topo, "T3", False, 0, "Do Nothing", bv, bg, title_override=dn_when_armed["title"])
+    hv_leg = [tr for tr in json.loads(fig_dn.to_json())["data"] if tr.get("name") == "HV Trafo Bus (11, 12, 24)"]
+    assert len(hv_leg) == 1
+    assert hv_leg[0]["marker"]["color"] == "#94A3B8"

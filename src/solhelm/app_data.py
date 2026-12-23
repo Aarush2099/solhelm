@@ -14,6 +14,7 @@ import hashlib
 import json
 import re
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
@@ -568,19 +569,112 @@ def window_bounds(df: pd.DataFrame, storm_id: str, window_mode: str) -> tuple[in
     return int(idxs[0]), int(idxs[-1])
 
 
+def format_regime_label(regime_val: Any) -> tuple[str, str]:
+    """Map numeric/string regime codes to human-readable labels and pill colors."""
+    if regime_val is None or (isinstance(regime_val, (float, np.floating)) and np.isnan(regime_val)):
+        return "Gap / NaN", COLOR_NEUTRAL_BUS
+    try:
+        if pd.isna(regime_val):
+            return "Gap / NaN", COLOR_NEUTRAL_BUS
+    except Exception:
+        pass
+    if isinstance(regime_val, (int, float, np.integer, np.floating)):
+        code = int(round(float(regime_val)))
+        if code == 0:
+            return "R0 Quiet", COLOR_EMERALD
+        if code == 1:
+            return "R1 Elevated", COLOR_AMBER
+        if code == 2:
+            return "R2 Storm", COLOR_CRIMSON
+    s = str(regime_val).strip()
+    if s in {"0", "0.0"} or "R0" in s:
+        return "R0 Quiet", COLOR_EMERALD
+    if s in {"1", "1.0"} or "R1" in s:
+        return "R1 Elevated", COLOR_AMBER
+    if s in {"2", "2.0"} or "R2" in s:
+        return "R2 Storm", COLOR_CRIMSON
+    return s, COLOR_NEUTRAL_BUS
+
+
+def timestamp_to_naive_utc(ts_val: Any) -> datetime:
+    """Convert any timestamp to a timezone-naive UTC datetime (prevents local-TZ drift in st.slider)."""
+    t = pd.Timestamp(ts_val)
+    if t.tzinfo is not None:
+        t = t.tz_convert("UTC").tz_localize(None)
+    return t.to_pydatetime()
+
+
+def format_utc_clock(ts_val: Any) -> str:
+    """Format timestamp unambiguously in UTC: 'YYYY-MM-DD HH:MM UTC'."""
+    return timestamp_to_naive_utc(ts_val).strftime("%Y-%m-%d %H:%M UTC")
+
+
+def naive_utc_to_index(
+    dt_val: datetime,
+    ts_series: pd.Series,
+    win_start: int,
+    win_end: int,
+) -> int:
+    """Map a timezone-naive UTC datetime back to the nearest index inside [win_start, win_end]."""
+    target = pd.Timestamp(dt_val).tz_localize("UTC")
+    sub = ts_series.iloc[win_start : win_end + 1]
+    vals = sub.to_numpy(dtype="datetime64[ns]")
+    t64 = target.to_datetime64()
+    pos = int(np.searchsorted(vals, t64, side="left"))
+    pos = max(0, min(len(vals) - 1, pos))
+    if pos > 0 and abs(vals[pos] - t64) > abs(vals[pos - 1] - t64):
+        pos -= 1
+    return int(win_start + pos)
+
+
+def format_map_title_and_pill(
+    fleet_id: str,
+    map_compare: str,
+    solhelm_armed_at_t: bool,
+) -> dict[str, Any]:
+    """Return consistent map title, status pill label/color, and effective armed flag."""
+    if map_compare == "Do Nothing":
+        return {
+            "use_armed": False,
+            "title": "case24_ieee_rts • Do Nothing — Unblocked counterfactual",
+            "pill_text": "DO NOTHING — UNBLOCKED",
+            "pill_bg": "#475569",
+        }
+    use_armed = bool(solhelm_armed_at_t)
+    status = "ARMED" if use_armed else "DISARMED"
+    return {
+        "use_armed": use_armed,
+        "title": f"case24_ieee_rts • Solhelm policy — Fleet {fleet_id} {status}",
+        "pill_text": f"SOLHELM {status}",
+        "pill_bg": "#0891B2" if use_armed else "#334155",
+    }
+
+
+def get_summary_ledger_slice(
+    summary: dict[str, Any],
+    storm_id: str,
+    k_ref: float,
+    split: int,
+    fleet_id: str,
+    threshold_vkm: float,
+) -> dict[str, dict[str, Any]]:
+    """Read exact 4-policy ledger slice dynamically from summary_nh5.json."""
+    ckey = f"{storm_id}_k{k_ref:.2f}_split{split}_{fleet_id}"
+    return summary["ledgers"][ckey][f"{threshold_vkm:.3f}"]
+
+
 def build_forecast_figure(
     df: pd.DataFrame,
     threshold_vkm: float,
     t_idx: int,
     win_start_idx: int,
     win_end_idx: int,
-    height: int = 510,
+    height: int = 435,
 ) -> go.Figure:
     """Row 1 Left: |E| + q50 + Marginal q95 + Solhelm q95/band + threshold + Bz/v_sw strip."""
     sub = df.iloc[win_start_idx : win_end_idx + 1]
     t_cur = df["ts"].iloc[t_idx]
-    reg_val = df["regime"].iloc[t_idx]
-    reg_txt = "Gap / NaN" if pd.isna(reg_val) else str(reg_val)
+    reg_txt, _ = format_regime_label(df["regime"].iloc[t_idx])
 
     fig = make_subplots(
         rows=3,
@@ -643,6 +737,8 @@ def build_forecast_figure(
         annotation_text=f"Threshold {threshold_vkm:.3f} V/km",
         annotation_position="top left",
         annotation_font=dict(size=10, color="#FCA5A5"),
+        annotation_bgcolor="rgba(11,15,25,0.82)",
+        annotation_borderpad=2,
         row=1, col=1,
     )
 
@@ -675,12 +771,13 @@ def build_forecast_figure(
         paper_bgcolor=BG_COLOR,
         plot_bgcolor=CARD_BG,
         font=dict(color=TEXT_COLOR, size=11),
-        margin=dict(l=52, r=18, t=34, b=28),
+        margin=dict(l=52, r=18, t=44, b=28),
         legend=dict(
-            orientation="h", yanchor="bottom", y=1.06, xanchor="left", x=0.0,
+            orientation="h", yanchor="bottom", y=1.08, xanchor="left", x=0.0,
             bgcolor="rgba(0,0,0,0)", font=dict(size=10),
         ),
-        hovermode="x unified",
+        hovermode="x",
+        uirevision="solhelm-fc",
     )
     fig.update_yaxes(title_text="V/km", gridcolor=GRID_LINE, zeroline=False, row=1, col=1)
     fig.update_yaxes(title_text="nT", gridcolor=GRID_LINE, zeroline=False, row=2, col=1)
@@ -718,7 +815,8 @@ def build_grid_map_figure(
     aggregate_v_min: float | None = None,
     aggregate_max_ieff: float | None = None,
     unavailable_note: str | None = None,
-    height: int = 510,
+    title_override: str | None = None,
+    height: int = 435,
 ) -> go.Figure:
     """Row 1 Right: schematic IEEE RTS-24 one-line network map."""
     fig = go.Figure()
@@ -807,14 +905,14 @@ def build_grid_map_figure(
                     symbol="circle",
                 ),
                 hoverinfo="text", text=ftext,
-                name=f"Fleet {fleet_id} ({'armed' if armed else 'disarmed'})",
+                showlegend=False,
             )
         )
 
-    # Regular buses (circles) & HV Transformer buses (diamonds)
-    for is_trafo, symbol, size, tname in (
-        (False, "circle", 16, "Substation Bus"),
-        (True, "diamond", 21, "HV Trafo Bus (11, 12, 24)"),
+    # Regular buses (circles) & HV Transformer buses (diamonds) — showlegend=False so legend color never shifts with bus stress
+    for is_trafo, symbol, size in (
+        (False, "circle", 16),
+        (True, "diamond", 21),
     ):
         bx, by, bcol, btxt, blabel = [], [], [], [], []
         for b in topology["buses"]:
@@ -857,9 +955,37 @@ def build_grid_map_figure(
                 textfont=dict(size=9, color="#F8FAFC"),
                 hovertemplate="%{customdata}<extra></extra>",
                 customdata=btxt,
-                name=tname,
+                showlegend=False,
             )
         )
+
+    # Neutral shape legend traces (never change color with bus stress)
+    fig.add_trace(
+        go.Scatter(
+            x=[None], y=[None], mode="markers",
+            marker=dict(size=10, color="#94A3B8", symbol="circle", line=dict(color="#0B0F19", width=1)),
+            name="Substation Bus",
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=[None], y=[None], mode="markers",
+            marker=dict(size=11, color="#94A3B8", symbol="diamond", line=dict(color="#0B0F19", width=1)),
+            name="HV Trafo Bus (11, 12, 24)",
+        )
+    )
+    fig.add_trace(
+        go.Scatter(
+            x=[None], y=[None], mode="markers",
+            marker=dict(
+                size=13,
+                color="rgba(34,211,238,0.16)" if armed else "rgba(100,116,139,0.10)",
+                symbol="circle",
+                line=dict(color=COLOR_SOLHELM if armed else "#64748B", width=2.4),
+            ),
+            name=f"Fleet {fleet_id} ({'armed' if armed else 'disarmed'})",
+        )
+    )
 
     # Aggregate badge / unavailable note
     if not has_bus_states:
@@ -867,32 +993,42 @@ def build_grid_map_figure(
         i_s = f"{aggregate_max_ieff:.2f} A/ph" if aggregate_max_ieff is not None and np.isfinite(aggregate_max_ieff) else "NaN"
         note = unavailable_note or "per-bus states available for DST0429 01:30–03:00 UTC only"
         fig.add_annotation(
-            x=0.5, y=1.01, text=f"Aggregate V_min: {v_s}  |  max |I_eff|: {i_s}  —  {note}",
+            x=0.5, y=1.02, text=f"Aggregate V_min: {v_s}  |  max |I_eff|: {i_s}  —  {note}",
             showarrow=False, font=dict(size=10, color="#FCD34D"),
             bgcolor="rgba(17,24,39,0.9)", bordercolor="rgba(245,158,11,0.45)", borderwidth=1, borderpad=4,
             xref="paper", yref="paper",
         )
 
-    title_mode = f"case24_ieee_rts  •  {compare_label}  ({'ARMED' if armed else 'UNBLOCKED'})"
+    if title_override is not None:
+        title_mode = title_override
+    else:
+        info = format_map_title_and_pill(fleet_id, compare_label, armed)
+        title_mode = info["title"]
     fig.update_layout(
-        title=dict(text=title_mode, font=dict(size=12, color=TEXT_COLOR), x=0.02, y=0.97),
+        title=dict(text=title_mode, font=dict(size=11.5, color=TEXT_COLOR), x=0.02, y=0.97),
         height=height,
         paper_bgcolor=BG_COLOR,
         plot_bgcolor=CARD_BG,
         font=dict(color=TEXT_COLOR, size=11),
-        margin=dict(l=12, r=12, t=54, b=36),
+        margin=dict(l=10, r=10, t=46, b=52),
         xaxis=dict(visible=False, range=[0.0, 1.0]),
         yaxis=dict(visible=False, range=[0.0, 1.05]),
         legend=dict(
             orientation="h", yanchor="top", y=-0.01, xanchor="center", x=0.5,
             bgcolor="rgba(0,0,0,0)", font=dict(size=9),
         ),
+        uirevision="solhelm-map",
         annotations=list(fig.layout.annotations) + [
+            dict(
+                x=0.5, y=-0.105, xref="paper", yref="paper",
+                text="Emerald: Nominal  |  Amber: ≥25 A/ph or V<0.94  |  Crimson: ≥75 A/ph or V<0.92  |  Cyan ring: Fleet armed",
+                showarrow=False, font=dict(size=9, color="#CBD5E1"), xanchor="center",
+            ),
             dict(
                 x=0.02, y=0.01, xref="paper", yref="paper",
                 text="schematic one-line layout, not geographic",
-                showarrow=False, font=dict(size=9, color=MUTED_TEXT), xanchor="left",
-            )
+                showarrow=False, font=dict(size=8.5, color=MUTED_TEXT), xanchor="left",
+            ),
         ],
     )
     return fig
@@ -972,7 +1108,8 @@ def build_voltage_gic_figure(
             orientation="h", yanchor="bottom", y=1.12, xanchor="left", x=0.0,
             bgcolor="rgba(0,0,0,0)", font=dict(size=10),
         ),
-        hovermode="x unified",
+        hovermode="x",
+        uirevision="solhelm-vg",
     )
     fig.update_yaxes(title_text="p.u.", gridcolor=GRID_LINE, zeroline=False, row=1, col=1)
     fig.update_yaxes(title_text="A/phase", gridcolor=GRID_LINE, zeroline=False, row=1, col=2)
