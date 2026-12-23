@@ -3,7 +3,7 @@
   "ncei_base_url": "https://archive.data.noaa.gov/satellite-spaceweather",
   "fc_1m_prefix": "DSCOVR/DSCOVR/FC/f1m/",
   "mag_1m_prefix": "DSCOVR/DSCOVR/MAG/m1m/",
-  "prereg_pushed_utc": null,
+  "prereg_pushed_utc": "2026-12-23T21:33:23Z",
   "schema_check_files": [
     {
       "file_path": "data/raw/ncei/schema_check/oe_f1m_dscovr_s20161013000000_e20161013235959_p20161014022622_pub.nc.gz",
@@ -30,8 +30,2988 @@
       "sha256": "eb9845528e4d853fdb46c0324b30d47f4706d3320babbb60d84606f4739e27a7"
     }
   ],
-  "bridge_files": [],
-  "secondary_files": [],
-  "derived_artifacts": [],
-  "holdout_existence_check": {}
+  "bridge_files": [
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2017/05/oe_f1m_dscovr_s20170527000000_e20170527235959_p20170528022049_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20170527000000_e20170527235959_p20170528022049_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20170527000000_e20170527235959_p20170528022049_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2017/05/oe_f1m_dscovr_s20170527000000_e20170527235959_p20170528022049_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:45Z",
+      "bytes": 48783,
+      "sha256": "331b7269ccfa49bf5c79809afc20e1c946a19df36d4f21c6066aaba2933ba5db",
+      "ymd": "20170527",
+      "events": [
+        "DST0417"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2017/05/oe_f1m_dscovr_s20170528000000_e20170528235959_p20170529022135_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20170528000000_e20170528235959_p20170529022135_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20170528000000_e20170528235959_p20170529022135_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2017/05/oe_f1m_dscovr_s20170528000000_e20170528235959_p20170529022135_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:45Z",
+      "bytes": 51686,
+      "sha256": "543145e97e1f04800fecfda50293de54e5b046d446db371196d3a1abb2dc3fc7",
+      "ymd": "20170528",
+      "events": [
+        "DST0417"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2017/05/oe_f1m_dscovr_s20170529000000_e20170529235959_p20170530022033_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20170529000000_e20170529235959_p20170530022033_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20170529000000_e20170529235959_p20170530022033_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2017/05/oe_f1m_dscovr_s20170529000000_e20170529235959_p20170530022033_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:46Z",
+      "bytes": 51864,
+      "sha256": "1a8de3977b334ff82df485dfe0e70cdfd27b7fabe5d1f05cf9c886fc8f79168d",
+      "ymd": "20170529",
+      "events": [
+        "DST0417"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2017/09/oe_f1m_dscovr_s20170907000000_e20170907235959_p20170908023743_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20170907000000_e20170907235959_p20170908023743_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20170907000000_e20170907235959_p20170908023743_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2017/09/oe_f1m_dscovr_s20170907000000_e20170907235959_p20170908023743_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:45Z",
+      "bytes": 52508,
+      "sha256": "1eb33d391cdf2aa9504f1bfc9cf4393cc8bd3f2d4622e35e9afaca8b36fd4efb",
+      "ymd": "20170907",
+      "events": [
+        "DST0418"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2017/09/oe_f1m_dscovr_s20170908000000_e20170908235959_p20170909023724_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20170908000000_e20170908235959_p20170909023724_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20170908000000_e20170908235959_p20170909023724_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2017/09/oe_f1m_dscovr_s20170908000000_e20170908235959_p20170909023724_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:46Z",
+      "bytes": 54636,
+      "sha256": "68a922894f370675ccd178e934441dfd34042db0d6da790baa7199befe80c3cb",
+      "ymd": "20170908",
+      "events": [
+        "DST0418"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2017/09/oe_f1m_dscovr_s20170909000000_e20170909235959_p20170910023703_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20170909000000_e20170909235959_p20170910023703_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20170909000000_e20170909235959_p20170910023703_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2017/09/oe_f1m_dscovr_s20170909000000_e20170909235959_p20170910023703_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:46Z",
+      "bytes": 42040,
+      "sha256": "38ba16bbec2da747e4f54cdb9f67fcc6d8ac9be44b265a308cefd17fbb5495e1",
+      "ymd": "20170909",
+      "events": [
+        "DST0418"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2018/08/oe_f1m_dscovr_s20180825000000_e20180825235959_p20180826032722_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20180825000000_e20180825235959_p20180826032722_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20180825000000_e20180825235959_p20180826032722_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2018/08/oe_f1m_dscovr_s20180825000000_e20180825235959_p20180826032722_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:47Z",
+      "bytes": 51480,
+      "sha256": "d197b306c7b5aca679c74c0d1ad8173a9c0471184d536ebf681a0e8102ddd514",
+      "ymd": "20180825",
+      "events": [
+        "DST0419"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2018/08/oe_f1m_dscovr_s20180826000000_e20180826235959_p20180827032729_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20180826000000_e20180826235959_p20180827032729_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20180826000000_e20180826235959_p20180827032729_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2018/08/oe_f1m_dscovr_s20180826000000_e20180826235959_p20180827032729_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:47Z",
+      "bytes": 52791,
+      "sha256": "f987ba24307191fbad50031f5cd1c48ee851cd2dedf45b7599b0913373af0dc4",
+      "ymd": "20180826",
+      "events": [
+        "DST0419"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2018/08/oe_f1m_dscovr_s20180827000000_e20180827235959_p20180828032815_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20180827000000_e20180827235959_p20180828032815_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20180827000000_e20180827235959_p20180828032815_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2018/08/oe_f1m_dscovr_s20180827000000_e20180827235959_p20180828032815_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:47Z",
+      "bytes": 52507,
+      "sha256": "1879fbbbac79d875c8e47d316ce013ed94e776dcdb9b2caabc27a27e923da131",
+      "ymd": "20180827",
+      "events": [
+        "DST0419"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2021/11/oe_f1m_dscovr_s20211103000000_e20211103235959_p20211104025514_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20211103000000_e20211103235959_p20211104025514_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20211103000000_e20211103235959_p20211104025514_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2021/11/oe_f1m_dscovr_s20211103000000_e20211103235959_p20211104025514_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:47Z",
+      "bytes": 48798,
+      "sha256": "848a143e9851fa214c57e097f5a9272763e317a2224f933422bd38072ec0e06f",
+      "ymd": "20211103",
+      "events": [
+        "DST0420"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2021/11/oe_f1m_dscovr_s20211104000000_e20211104235959_p20211105022205_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20211104000000_e20211104235959_p20211105022205_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20211104000000_e20211104235959_p20211105022205_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2021/11/oe_f1m_dscovr_s20211104000000_e20211104235959_p20211105022205_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:47Z",
+      "bytes": 49995,
+      "sha256": "f6013edef7e7ba82917e477e4d50e856573823aedd29ac7646837641d350d561",
+      "ymd": "20211104",
+      "events": [
+        "DST0420"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2021/11/oe_f1m_dscovr_s20211105000000_e20211105235959_p20211106022142_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20211105000000_e20211105235959_p20211106022142_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20211105000000_e20211105235959_p20211106022142_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2021/11/oe_f1m_dscovr_s20211105000000_e20211105235959_p20211106022142_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:48Z",
+      "bytes": 52167,
+      "sha256": "293854073fe1657332e3ea4a69990fa0ee4e1054bed61649c8501f5c44e40cb6",
+      "ymd": "20211105",
+      "events": [
+        "DST0420"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/02/oe_f1m_dscovr_s20230226000000_e20230226235959_p20230227022147_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230226000000_e20230226235959_p20230227022147_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230226000000_e20230226235959_p20230227022147_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/02/oe_f1m_dscovr_s20230226000000_e20230226235959_p20230227022147_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:48Z",
+      "bytes": 52145,
+      "sha256": "720af11678d7ff27531a51a1e2609fbe97770a415b099f3faa5aa9280c3f922b",
+      "ymd": "20230226",
+      "events": [
+        "DST0421"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/02/oe_f1m_dscovr_s20230227000000_e20230227235959_p20230228022132_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230227000000_e20230227235959_p20230228022132_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230227000000_e20230227235959_p20230228022132_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/02/oe_f1m_dscovr_s20230227000000_e20230227235959_p20230228022132_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:48Z",
+      "bytes": 44061,
+      "sha256": "4995162766d9bf89cf03ce39f93fa077b6949fbc6e5ebb76f71adc6ac57687f4",
+      "ymd": "20230227",
+      "events": [
+        "DST0421"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/02/oe_f1m_dscovr_s20230228000000_e20230228235959_p20230301022211_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230228000000_e20230228235959_p20230301022211_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230228000000_e20230228235959_p20230301022211_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/02/oe_f1m_dscovr_s20230228000000_e20230228235959_p20230301022211_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:48Z",
+      "bytes": 44442,
+      "sha256": "6f373e277dbc3386765d21f458a6b6e628344a5baba98a1edc195143d460d80e",
+      "ymd": "20230228",
+      "events": [
+        "DST0421"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/03/oe_f1m_dscovr_s20230301000000_e20230301235959_p20230302022033_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230301000000_e20230301235959_p20230302022033_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230301000000_e20230301235959_p20230302022033_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/03/oe_f1m_dscovr_s20230301000000_e20230301235959_p20230302022033_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:48Z",
+      "bytes": 46890,
+      "sha256": "cd1c29aa3cf62205a7d705fcd8f294decd5d839edb58ba2a305e0eebd5932d3c",
+      "ymd": "20230301",
+      "events": [
+        "DST0421"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/03/oe_f1m_dscovr_s20230322000000_e20230322235959_p20230323022105_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230322000000_e20230322235959_p20230323022105_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230322000000_e20230322235959_p20230323022105_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/03/oe_f1m_dscovr_s20230322000000_e20230322235959_p20230323022105_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:49Z",
+      "bytes": 53926,
+      "sha256": "5a1e48d5d883deeb922b8ca416674e55ae5cc46e58c5cd5703bef6fe18319061",
+      "ymd": "20230322",
+      "events": [
+        "DST0422"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/03/oe_f1m_dscovr_s20230323000000_e20230323235959_p20230324022115_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230323000000_e20230323235959_p20230324022115_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230323000000_e20230323235959_p20230324022115_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/03/oe_f1m_dscovr_s20230323000000_e20230323235959_p20230324022115_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:49Z",
+      "bytes": 52969,
+      "sha256": "d31168bf53ef310f07747c0e021f3d51a5b27962d28bfb445e74d67a8bd5cf0d",
+      "ymd": "20230323",
+      "events": [
+        "DST0422"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/03/oe_f1m_dscovr_s20230324000000_e20230324235959_p20230325022104_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230324000000_e20230324235959_p20230325022104_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230324000000_e20230324235959_p20230325022104_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/03/oe_f1m_dscovr_s20230324000000_e20230324235959_p20230325022104_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:49Z",
+      "bytes": 52072,
+      "sha256": "e116e2d7744da7d25d27fc61ca434e2fdfec82caa0e30587dcf7a2305096f5c7",
+      "ymd": "20230324",
+      "events": [
+        "DST0422"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/03/oe_f1m_dscovr_s20230325000000_e20230325235959_p20230326022140_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230325000000_e20230325235959_p20230326022140_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230325000000_e20230325235959_p20230326022140_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/03/oe_f1m_dscovr_s20230325000000_e20230325235959_p20230326022140_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:49Z",
+      "bytes": 51581,
+      "sha256": "6c33683c051236c434e542cc4ec3be2f3d36bed66f8e6f210ead8055eab86362",
+      "ymd": "20230325",
+      "events": [
+        "DST0422"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/04/oe_f1m_dscovr_s20230422000000_e20230422235959_p20230423022310_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230422000000_e20230422235959_p20230423022310_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230422000000_e20230422235959_p20230423022310_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/04/oe_f1m_dscovr_s20230422000000_e20230422235959_p20230423022310_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:50Z",
+      "bytes": 45143,
+      "sha256": "8380da403c7ff50914fb29358bb4671a2d101b8ca442a1111bd0f51fd11ba917",
+      "ymd": "20230422",
+      "events": [
+        "DST0423"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/04/oe_f1m_dscovr_s20230423000000_e20230423235959_p20230424022343_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230423000000_e20230423235959_p20230424022343_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230423000000_e20230423235959_p20230424022343_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/04/oe_f1m_dscovr_s20230423000000_e20230423235959_p20230424022343_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:50Z",
+      "bytes": 50221,
+      "sha256": "bd4b2df4b2d254d00ae8517c90d8c5eba0d72e6d9d433ed126fee04c5d01e990",
+      "ymd": "20230423",
+      "events": [
+        "DST0423"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/04/oe_f1m_dscovr_s20230424000000_e20230424235959_p20230425022341_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230424000000_e20230424235959_p20230425022341_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230424000000_e20230424235959_p20230425022341_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/04/oe_f1m_dscovr_s20230424000000_e20230424235959_p20230425022341_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:50Z",
+      "bytes": 51218,
+      "sha256": "829277bed84072ab39f606d92960dcb743f63f36f29631f677d24cfcb5a6b7c7",
+      "ymd": "20230424",
+      "events": [
+        "DST0423"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/04/oe_f1m_dscovr_s20230425000000_e20230425235959_p20230426022414_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20230425000000_e20230425235959_p20230426022414_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20230425000000_e20230425235959_p20230426022414_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/04/oe_f1m_dscovr_s20230425000000_e20230425235959_p20230426022414_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:50Z",
+      "bytes": 46286,
+      "sha256": "ee9606bbfcf9312bcd5e678f1592febdf221cd3d232850dfa4603c54f5cc9132",
+      "ymd": "20230425",
+      "events": [
+        "DST0423"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/11/oe_f1m_dscovr_s20231104000000_e20231104235959_p20231105022512_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20231104000000_e20231104235959_p20231105022512_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20231104000000_e20231104235959_p20231105022512_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/11/oe_f1m_dscovr_s20231104000000_e20231104235959_p20231105022512_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 47503,
+      "sha256": "db95da02a2ad59424d3330c27595b46291323bb1a507ad9eb985072b7230b25b",
+      "ymd": "20231104",
+      "events": [
+        "DST0424"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/11/oe_f1m_dscovr_s20231105000000_e20231105235959_p20231106022445_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20231105000000_e20231105235959_p20231106022445_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20231105000000_e20231105235959_p20231106022445_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/11/oe_f1m_dscovr_s20231105000000_e20231105235959_p20231106022445_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 54062,
+      "sha256": "ef3eb699ecb343a9befcab94b3463a5479283fc6ef2bd6583d88112408345a92",
+      "ymd": "20231105",
+      "events": [
+        "DST0424"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/11/oe_f1m_dscovr_s20231106000000_e20231106235959_p20231107022426_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20231106000000_e20231106235959_p20231107022426_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20231106000000_e20231106235959_p20231107022426_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/11/oe_f1m_dscovr_s20231106000000_e20231106235959_p20231107022426_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 49680,
+      "sha256": "9db856f90b6323cd3dcd39f2ea1d18e732206df8ff59402d4484aaf426e6c370",
+      "ymd": "20231106",
+      "events": [
+        "DST0424"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/11/oe_f1m_dscovr_s20231107000000_e20231107235959_p20231108022502_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20231107000000_e20231107235959_p20231108022502_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20231107000000_e20231107235959_p20231108022502_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/11/oe_f1m_dscovr_s20231107000000_e20231107235959_p20231108022502_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 41866,
+      "sha256": "aefb5d406ab6fd9a3d2a4f66a83c531a309ffc3f083ff8c12eb47e4534258777",
+      "ymd": "20231107",
+      "events": [
+        "DST0424"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/11/oe_f1m_dscovr_s20231130000000_e20231130235959_p20231201022546_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20231130000000_e20231130235959_p20231201022546_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20231130000000_e20231130235959_p20231201022546_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/11/oe_f1m_dscovr_s20231130000000_e20231130235959_p20231201022546_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 51385,
+      "sha256": "115dfa6f8dc95da772c745d52720c45150dcdcd7e834690efec95d10bfe488de",
+      "ymd": "20231130",
+      "events": [
+        "DST0425"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/12/oe_f1m_dscovr_s20231201000000_e20231201235959_p20231202022522_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20231201000000_e20231201235959_p20231202022522_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20231201000000_e20231201235959_p20231202022522_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/12/oe_f1m_dscovr_s20231201000000_e20231201235959_p20231202022522_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 53937,
+      "sha256": "c8810ac2757aa79c7888e168cb894c2e18cea94d137ddba57668581d8f7bf734",
+      "ymd": "20231201",
+      "events": [
+        "DST0425"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/12/oe_f1m_dscovr_s20231202000000_e20231202235959_p20231203022555_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20231202000000_e20231202235959_p20231203022555_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20231202000000_e20231202235959_p20231203022555_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/12/oe_f1m_dscovr_s20231202000000_e20231202235959_p20231203022555_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:52Z",
+      "bytes": 51146,
+      "sha256": "7dbb4643615d8684752f7dbae001fcca59706b1bde04d7a5f23b1097f8c10a55",
+      "ymd": "20231202",
+      "events": [
+        "DST0425"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2023/12/oe_f1m_dscovr_s20231203000000_e20231203235959_p20231204022434_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20231203000000_e20231203235959_p20231204022434_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20231203000000_e20231203235959_p20231204022434_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2023/12/oe_f1m_dscovr_s20231203000000_e20231203235959_p20231204022434_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:52Z",
+      "bytes": 52961,
+      "sha256": "17f04dcfc0490e8cc5e141456f12d576e20ffb69e4e90a8f49f149fca9c0fcb7",
+      "ymd": "20231203",
+      "events": [
+        "DST0425"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240302000000_e20240302235959_p20240303021251_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240302000000_e20240302235959_p20240303021251_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240302000000_e20240302235959_p20240303021251_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240302000000_e20240302235959_p20240303021251_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:52Z",
+      "bytes": 45806,
+      "sha256": "02baaf4f1421492a4944e8f3f7fc696ec4f7bb7ac5e78060d05ad20a7ff19e4b",
+      "ymd": "20240302",
+      "events": [
+        "DST0426"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240303000000_e20240303235959_p20240304021253_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240303000000_e20240303235959_p20240304021253_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240303000000_e20240303235959_p20240304021253_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240303000000_e20240303235959_p20240304021253_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:52Z",
+      "bytes": 47741,
+      "sha256": "f948bbfdb77d78a0dce18f344b624e1f39cb607080dfd0a6c8c3c72cb99360e4",
+      "ymd": "20240303",
+      "events": [
+        "DST0426"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240304000000_e20240304235959_p20240305021028_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240304000000_e20240304235959_p20240305021028_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240304000000_e20240304235959_p20240305021028_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240304000000_e20240304235959_p20240305021028_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:52Z",
+      "bytes": 43000,
+      "sha256": "06b34a55f4b8f01cfbc08a09adc5b7a163a3da811583a4255a6211c75cc52181",
+      "ymd": "20240304",
+      "events": [
+        "DST0426"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240323000000_e20240323235959_p20240324022150_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240323000000_e20240323235959_p20240324022150_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240323000000_e20240323235959_p20240324022150_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240323000000_e20240323235959_p20240324022150_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 52629,
+      "sha256": "d88efd6a33d5ff5b7bb1bf8c81d4f0d3fdafaa647fbc6ba691dc1dfb1c49133a",
+      "ymd": "20240323",
+      "events": [
+        "DST0427"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240324000000_e20240324235959_p20240325022143_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240324000000_e20240324235959_p20240325022143_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240324000000_e20240324235959_p20240325022143_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240324000000_e20240324235959_p20240325022143_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 53335,
+      "sha256": "0706774cef0372580fcdda97b0e0f17372f6f6a8f1884e157fb498262f35377f",
+      "ymd": "20240324",
+      "events": [
+        "DST0427"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240325000000_e20240325235959_p20240326022156_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240325000000_e20240325235959_p20240326022156_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240325000000_e20240325235959_p20240326022156_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/03/oe_f1m_dscovr_s20240325000000_e20240325235959_p20240326022156_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 51001,
+      "sha256": "95ac30ee2a8f485a0e17c0533d05b87cee13b4870cc500f00cf9bb1103b7f592",
+      "ymd": "20240325",
+      "events": [
+        "DST0427"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/04/oe_f1m_dscovr_s20240418000000_e20240418235959_p20240419022121_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240418000000_e20240418235959_p20240419022121_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240418000000_e20240418235959_p20240419022121_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/04/oe_f1m_dscovr_s20240418000000_e20240418235959_p20240419022121_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 50862,
+      "sha256": "097166c02710979f5e408b012612ab7258d1677b447548f9c297ea373e48cd34",
+      "ymd": "20240418",
+      "events": [
+        "DST0428"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/04/oe_f1m_dscovr_s20240419000000_e20240419235959_p20240420022025_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240419000000_e20240419235959_p20240420022025_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240419000000_e20240419235959_p20240420022025_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/04/oe_f1m_dscovr_s20240419000000_e20240419235959_p20240420022025_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 53507,
+      "sha256": "84c39d30d08b952021971a012a5b2c320169b0ba547aaf2a3510f66485379a1e",
+      "ymd": "20240419",
+      "events": [
+        "DST0428"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/04/oe_f1m_dscovr_s20240420000000_e20240420235959_p20240421022000_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240420000000_e20240420235959_p20240421022000_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240420000000_e20240420235959_p20240421022000_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/04/oe_f1m_dscovr_s20240420000000_e20240420235959_p20240421022000_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 47154,
+      "sha256": "0db8f91eabd4bf3811a6bae30821f8b565946adf957cbe91a72804f085bc042a",
+      "ymd": "20240420",
+      "events": [
+        "DST0428"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/05/oe_f1m_dscovr_s20240509000000_e20240509235959_p20240511022214_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240509000000_e20240509235959_p20240511022214_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240509000000_e20240509235959_p20240511022214_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/05/oe_f1m_dscovr_s20240509000000_e20240509235959_p20240511022214_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:54Z",
+      "bytes": 44624,
+      "sha256": "58494737368dabbe957d57e5fcaea4e85142b477ec3c2b4e53cc0d2bf7301c38",
+      "ymd": "20240509",
+      "events": [
+        "DST0429"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/05/oe_f1m_dscovr_s20240510000000_e20240510235959_p20240511034609_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240510000000_e20240510235959_p20240511034609_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240510000000_e20240510235959_p20240511034609_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/05/oe_f1m_dscovr_s20240510000000_e20240510235959_p20240511034609_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:54Z",
+      "bytes": 52304,
+      "sha256": "006f92666e0465c5d2cbfb7eb5db7c6b73a6df8f755999e68bb64ae6f92c2748",
+      "ymd": "20240510",
+      "events": [
+        "DST0429"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/05/oe_f1m_dscovr_s20240511000000_e20240511235959_p20240512022214_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240511000000_e20240511235959_p20240512022214_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240511000000_e20240511235959_p20240512022214_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/05/oe_f1m_dscovr_s20240511000000_e20240511235959_p20240512022214_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:54Z",
+      "bytes": 49605,
+      "sha256": "9a241622f860a5b0c57a99f0e9fa89439ee71952d7030f0e630f1d8d9d5f28be",
+      "ymd": "20240511",
+      "events": [
+        "DST0429"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/05/oe_f1m_dscovr_s20240512000000_e20240512235959_p20240513022209_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240512000000_e20240512235959_p20240513022209_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240512000000_e20240512235959_p20240513022209_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/05/oe_f1m_dscovr_s20240512000000_e20240512235959_p20240513022209_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:54Z",
+      "bytes": 38409,
+      "sha256": "5df37414060c027907a1db90b4a62b1521e0ab084fb712114e0234281959b803",
+      "ymd": "20240512",
+      "events": [
+        "DST0429"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/05/oe_f1m_dscovr_s20240513000000_e20240513235959_p20240514022139_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240513000000_e20240513235959_p20240514022139_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240513000000_e20240513235959_p20240514022139_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/05/oe_f1m_dscovr_s20240513000000_e20240513235959_p20240514022139_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:54Z",
+      "bytes": 41334,
+      "sha256": "6c4253de451644e61fbb0ebd462a34fee8bfb34d07bf7273525dd2ee7952709e",
+      "ymd": "20240513",
+      "events": [
+        "DST0429"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/06/oe_f1m_dscovr_s20240627000000_e20240627235959_p20240628022217_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240627000000_e20240627235959_p20240628022217_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240627000000_e20240627235959_p20240628022217_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/06/oe_f1m_dscovr_s20240627000000_e20240627235959_p20240628022217_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:55Z",
+      "bytes": 49090,
+      "sha256": "566f47e17bedd1c87f1063b6fce9d588db8d1d9ef15817b57e7e555c9ed871c2",
+      "ymd": "20240627",
+      "events": [
+        "DST0430"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/06/oe_f1m_dscovr_s20240628000000_e20240628235959_p20240629022149_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240628000000_e20240628235959_p20240629022149_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240628000000_e20240628235959_p20240629022149_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/06/oe_f1m_dscovr_s20240628000000_e20240628235959_p20240629022149_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:55Z",
+      "bytes": 51594,
+      "sha256": "3fac8b21e3eed483bc03f946912f61482e18ef21f673b572b7b5ef95c2215cc0",
+      "ymd": "20240628",
+      "events": [
+        "DST0430"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/06/oe_f1m_dscovr_s20240629000000_e20240629235959_p20240630022201_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240629000000_e20240629235959_p20240630022201_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240629000000_e20240629235959_p20240630022201_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/06/oe_f1m_dscovr_s20240629000000_e20240629235959_p20240630022201_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:55Z",
+      "bytes": 49099,
+      "sha256": "60b44af93c3dfe95eebf187af599f1db1e61b49c7901029d28fea66e519e8088",
+      "ymd": "20240629",
+      "events": [
+        "DST0430"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2017/05/oe_m1m_dscovr_s20170527000000_e20170527235959_p20170528021711_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20170527000000_e20170527235959_p20170528021711_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20170527000000_e20170527235959_p20170528021711_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2017/05/oe_m1m_dscovr_s20170527000000_e20170527235959_p20170528021711_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:46Z",
+      "bytes": 51944,
+      "sha256": "274c2955ff5fb3d86c42d051557da5d6fb66e0b08134b51862eb2a7694df1aea",
+      "ymd": "20170527",
+      "events": [
+        "DST0417"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2017/05/oe_m1m_dscovr_s20170528000000_e20170528235959_p20170529021751_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20170528000000_e20170528235959_p20170529021751_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20170528000000_e20170528235959_p20170529021751_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2017/05/oe_m1m_dscovr_s20170528000000_e20170528235959_p20170529021751_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:46Z",
+      "bytes": 52854,
+      "sha256": "c8a1d96c520971535ddefc0a88dd87b62f4f3e9387336f4a92626e75d953853f",
+      "ymd": "20170528",
+      "events": [
+        "DST0417"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2017/05/oe_m1m_dscovr_s20170529000000_e20170529235959_p20170530021651_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20170529000000_e20170529235959_p20170530021651_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20170529000000_e20170529235959_p20170530021651_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2017/05/oe_m1m_dscovr_s20170529000000_e20170529235959_p20170530021651_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:45Z",
+      "bytes": 52667,
+      "sha256": "24db6bd01f0c8576e6a869d864824eeebdfef42b3105075a5cdf3a296a650400",
+      "ymd": "20170529",
+      "events": [
+        "DST0417"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2017/09/oe_m1m_dscovr_s20170907000000_e20170907235959_p20170908023314_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20170907000000_e20170907235959_p20170908023314_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20170907000000_e20170907235959_p20170908023314_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2017/09/oe_m1m_dscovr_s20170907000000_e20170907235959_p20170908023314_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:45Z",
+      "bytes": 54984,
+      "sha256": "f695f6d8600e60d38f1d6b5315d6daa494927153240b69ae2bb5d47a780480c5",
+      "ymd": "20170907",
+      "events": [
+        "DST0418"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2017/09/oe_m1m_dscovr_s20170908000000_e20170908235959_p20170909023240_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20170908000000_e20170908235959_p20170909023240_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20170908000000_e20170908235959_p20170909023240_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2017/09/oe_m1m_dscovr_s20170908000000_e20170908235959_p20170909023240_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:46Z",
+      "bytes": 54660,
+      "sha256": "c72410e7de7ec15a46a63f8fc437ddd7b6c31a83537094fb2eb77b26504a2e97",
+      "ymd": "20170908",
+      "events": [
+        "DST0418"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2017/09/oe_m1m_dscovr_s20170909000000_e20170909235959_p20170910023220_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20170909000000_e20170909235959_p20170910023220_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20170909000000_e20170909235959_p20170910023220_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2017/09/oe_m1m_dscovr_s20170909000000_e20170909235959_p20170910023220_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:47Z",
+      "bytes": 47399,
+      "sha256": "95758a90d0fdc48735c2b7388ed41948b8724162dac7fa9c75cd22d7feddd652",
+      "ymd": "20170909",
+      "events": [
+        "DST0418"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2018/08/oe_m1m_dscovr_s20180825000000_e20180825235959_p20180826032237_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20180825000000_e20180825235959_p20180826032237_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20180825000000_e20180825235959_p20180826032237_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2018/08/oe_m1m_dscovr_s20180825000000_e20180825235959_p20180826032237_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:46Z",
+      "bytes": 53872,
+      "sha256": "28df9bc829ea52eb227992fc0aa7b3318bb75b3e9a80e03a366bc67860c502fe",
+      "ymd": "20180825",
+      "events": [
+        "DST0419"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2018/08/oe_m1m_dscovr_s20180826000000_e20180826235959_p20180827032242_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20180826000000_e20180826235959_p20180827032242_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20180826000000_e20180826235959_p20180827032242_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2018/08/oe_m1m_dscovr_s20180826000000_e20180826235959_p20180827032242_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:47Z",
+      "bytes": 54413,
+      "sha256": "d0e7279b0127810ea1839c19dd1b961fee1961b38edb433b874fe5d77ad2752e",
+      "ymd": "20180826",
+      "events": [
+        "DST0419"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2018/08/oe_m1m_dscovr_s20180827000000_e20180827235959_p20180828032328_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20180827000000_e20180827235959_p20180828032328_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20180827000000_e20180827235959_p20180828032328_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2018/08/oe_m1m_dscovr_s20180827000000_e20180827235959_p20180828032328_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:47Z",
+      "bytes": 53050,
+      "sha256": "e2c2bf3fbb152ea9ea08232f04585a38f2babc53d8d4f24b64cf48c0d820f411",
+      "ymd": "20180827",
+      "events": [
+        "DST0419"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2021/11/oe_m1m_dscovr_s20211103000000_e20211103235959_p20211104024938_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20211103000000_e20211103235959_p20211104024938_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20211103000000_e20211103235959_p20211104024938_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2021/11/oe_m1m_dscovr_s20211103000000_e20211103235959_p20211104024938_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:48Z",
+      "bytes": 51187,
+      "sha256": "bd9c08bcc54733df862e9969c2d4dd900ab43fb52490c175fe2d5d1ad889abfa",
+      "ymd": "20211103",
+      "events": [
+        "DST0420"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2021/11/oe_m1m_dscovr_s20211104000000_e20211104235959_p20211105021704_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20211104000000_e20211104235959_p20211105021704_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20211104000000_e20211104235959_p20211105021704_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2021/11/oe_m1m_dscovr_s20211104000000_e20211104235959_p20211105021704_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:48Z",
+      "bytes": 53146,
+      "sha256": "e96dffa9e2bdfb449ea9bc6bdbe42fea6f8aba006185003422a2817a880562eb",
+      "ymd": "20211104",
+      "events": [
+        "DST0420"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2021/11/oe_m1m_dscovr_s20211105000000_e20211105235959_p20211106021641_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20211105000000_e20211105235959_p20211106021641_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20211105000000_e20211105235959_p20211106021641_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2021/11/oe_m1m_dscovr_s20211105000000_e20211105235959_p20211106021641_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:48Z",
+      "bytes": 52309,
+      "sha256": "7195812559c3d16825379c6f24266fec59dafa8ca3888feb91c6638e71c03dc1",
+      "ymd": "20211105",
+      "events": [
+        "DST0420"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/02/oe_m1m_dscovr_s20230226000000_e20230226235959_p20230227021641_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230226000000_e20230226235959_p20230227021641_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230226000000_e20230226235959_p20230227021641_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/02/oe_m1m_dscovr_s20230226000000_e20230226235959_p20230227021641_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:48Z",
+      "bytes": 55054,
+      "sha256": "e44e50941dbcbc8f13005bda6fcbb66e604499b144bebda7cf05682291a4a05e",
+      "ymd": "20230226",
+      "events": [
+        "DST0421"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/02/oe_m1m_dscovr_s20230227000000_e20230227235959_p20230228021620_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230227000000_e20230227235959_p20230228021620_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230227000000_e20230227235959_p20230228021620_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/02/oe_m1m_dscovr_s20230227000000_e20230227235959_p20230228021620_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:49Z",
+      "bytes": 55745,
+      "sha256": "04deeeab08ceeadbae1e48b9508b611d693a9a877f9d480ac444224c97f75d4c",
+      "ymd": "20230227",
+      "events": [
+        "DST0421"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/02/oe_m1m_dscovr_s20230228000000_e20230228235959_p20230301021700_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230228000000_e20230228235959_p20230301021700_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230228000000_e20230228235959_p20230301021700_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/02/oe_m1m_dscovr_s20230228000000_e20230228235959_p20230301021700_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:48Z",
+      "bytes": 52588,
+      "sha256": "de2f8ea71446c0f2897783e852fb352965fb245005707e17bec2290125d42748",
+      "ymd": "20230228",
+      "events": [
+        "DST0421"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/03/oe_m1m_dscovr_s20230301000000_e20230301235959_p20230302021533_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230301000000_e20230301235959_p20230302021533_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230301000000_e20230301235959_p20230302021533_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/03/oe_m1m_dscovr_s20230301000000_e20230301235959_p20230302021533_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:49Z",
+      "bytes": 50980,
+      "sha256": "d362e6bb1e20df8913173bca7a92adac58c716980ef4fa80ba90bc516ac07004",
+      "ymd": "20230301",
+      "events": [
+        "DST0421"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/03/oe_m1m_dscovr_s20230322000000_e20230322235959_p20230323021543_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230322000000_e20230322235959_p20230323021543_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230322000000_e20230322235959_p20230323021543_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/03/oe_m1m_dscovr_s20230322000000_e20230322235959_p20230323021543_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:49Z",
+      "bytes": 53494,
+      "sha256": "5e156c2129cb243566b822d29bddc750b28a6d62a949c22d06a30578bb26e9c3",
+      "ymd": "20230322",
+      "events": [
+        "DST0422"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/03/oe_m1m_dscovr_s20230323000000_e20230323235959_p20230324021610_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230323000000_e20230323235959_p20230324021610_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230323000000_e20230323235959_p20230324021610_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/03/oe_m1m_dscovr_s20230323000000_e20230323235959_p20230324021610_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:49Z",
+      "bytes": 54399,
+      "sha256": "6f315e3898621d5b109690e487041a4dbba54abaffe4d2eff2abdf6b17e0fd34",
+      "ymd": "20230323",
+      "events": [
+        "DST0422"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/03/oe_m1m_dscovr_s20230324000000_e20230324235959_p20230325021552_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230324000000_e20230324235959_p20230325021552_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230324000000_e20230324235959_p20230325021552_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/03/oe_m1m_dscovr_s20230324000000_e20230324235959_p20230325021552_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:49Z",
+      "bytes": 53164,
+      "sha256": "569836e8c07c29e95adda971db2730787453aee773923de83c747d630304d97a",
+      "ymd": "20230324",
+      "events": [
+        "DST0422"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/03/oe_m1m_dscovr_s20230325000000_e20230325235959_p20230326021558_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230325000000_e20230325235959_p20230326021558_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230325000000_e20230325235959_p20230326021558_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/03/oe_m1m_dscovr_s20230325000000_e20230325235959_p20230326021558_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:49Z",
+      "bytes": 53341,
+      "sha256": "3fab781fec3e6837b19140177a081b4676828fe933d6bfc540f926bf1824711a",
+      "ymd": "20230325",
+      "events": [
+        "DST0422"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/04/oe_m1m_dscovr_s20230422000000_e20230422235959_p20230423021751_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230422000000_e20230422235959_p20230423021751_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230422000000_e20230422235959_p20230423021751_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/04/oe_m1m_dscovr_s20230422000000_e20230422235959_p20230423021751_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:50Z",
+      "bytes": 52335,
+      "sha256": "de22497a91edc0c9af4de86e64eced965434240f6b2e6152440bbc0abefb5f8e",
+      "ymd": "20230422",
+      "events": [
+        "DST0423"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/04/oe_m1m_dscovr_s20230423000000_e20230423235959_p20230424021833_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230423000000_e20230423235959_p20230424021833_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230423000000_e20230423235959_p20230424021833_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/04/oe_m1m_dscovr_s20230423000000_e20230423235959_p20230424021833_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:50Z",
+      "bytes": 54644,
+      "sha256": "6fb04454af2900b154a93d06f3e164b26fca8ad38da6515c4e2a9c5dc3902dbc",
+      "ymd": "20230423",
+      "events": [
+        "DST0423"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/04/oe_m1m_dscovr_s20230424000000_e20230424235959_p20230425021820_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230424000000_e20230424235959_p20230425021820_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230424000000_e20230424235959_p20230425021820_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/04/oe_m1m_dscovr_s20230424000000_e20230424235959_p20230425021820_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:50Z",
+      "bytes": 54468,
+      "sha256": "f7151bc0063960105e162465ba0f30deaadf81882f1c22a81c33b65fb97eada9",
+      "ymd": "20230424",
+      "events": [
+        "DST0423"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/04/oe_m1m_dscovr_s20230425000000_e20230425235959_p20230426021843_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20230425000000_e20230425235959_p20230426021843_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20230425000000_e20230425235959_p20230426021843_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/04/oe_m1m_dscovr_s20230425000000_e20230425235959_p20230426021843_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:50Z",
+      "bytes": 52227,
+      "sha256": "b40b8772724fd5db8d5a4ca40aadc414db568ada308ea4acbdbbb85dbff90e23",
+      "ymd": "20230425",
+      "events": [
+        "DST0423"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/11/oe_m1m_dscovr_s20231104000000_e20231104235959_p20231105021938_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20231104000000_e20231104235959_p20231105021938_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20231104000000_e20231104235959_p20231105021938_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/11/oe_m1m_dscovr_s20231104000000_e20231104235959_p20231105021938_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 53421,
+      "sha256": "adcb91dadfe680041129297565c3f09c3b52efdf8630dbed02eb442954735c52",
+      "ymd": "20231104",
+      "events": [
+        "DST0424"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/11/oe_m1m_dscovr_s20231105000000_e20231105235959_p20231106021919_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20231105000000_e20231105235959_p20231106021919_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20231105000000_e20231105235959_p20231106021919_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/11/oe_m1m_dscovr_s20231105000000_e20231105235959_p20231106021919_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 56290,
+      "sha256": "9bc0353b3a42638dc061685f005a0ff1556da8f03598b68df8f620a14d34aee5",
+      "ymd": "20231105",
+      "events": [
+        "DST0424"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/11/oe_m1m_dscovr_s20231106000000_e20231106235959_p20231107021859_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20231106000000_e20231106235959_p20231107021859_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20231106000000_e20231106235959_p20231107021859_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/11/oe_m1m_dscovr_s20231106000000_e20231106235959_p20231107021859_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 55352,
+      "sha256": "1463cf368e607eb9353592211e08819be8ba4dedd82d01ce2ee51c35a3e8a2fc",
+      "ymd": "20231106",
+      "events": [
+        "DST0424"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/11/oe_m1m_dscovr_s20231107000000_e20231107235959_p20231108021859_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20231107000000_e20231107235959_p20231108021859_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20231107000000_e20231107235959_p20231108021859_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/11/oe_m1m_dscovr_s20231107000000_e20231107235959_p20231108021859_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 53852,
+      "sha256": "e5f436738be0c7c2a9dfb16f619cf8ff30f5ce8be6e8214ff920cee989b5c99b",
+      "ymd": "20231107",
+      "events": [
+        "DST0424"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/11/oe_m1m_dscovr_s20231130000000_e20231130235959_p20231201021940_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20231130000000_e20231130235959_p20231201021940_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20231130000000_e20231130235959_p20231201021940_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/11/oe_m1m_dscovr_s20231130000000_e20231130235959_p20231201021940_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 52343,
+      "sha256": "ea5340ffc588b7cf32fd912bb2d3a12778fc815573fc92c79933aef1a4208524",
+      "ymd": "20231130",
+      "events": [
+        "DST0425"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/12/oe_m1m_dscovr_s20231201000000_e20231201235959_p20231202021937_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20231201000000_e20231201235959_p20231202021937_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20231201000000_e20231201235959_p20231202021937_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/12/oe_m1m_dscovr_s20231201000000_e20231201235959_p20231202021937_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:51Z",
+      "bytes": 55487,
+      "sha256": "88ccb5672dbbf82ea4f5101756455dd8544260baf1b12c4e689b4a1b3cb665cd",
+      "ymd": "20231201",
+      "events": [
+        "DST0425"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/12/oe_m1m_dscovr_s20231202000000_e20231202235959_p20231203021942_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20231202000000_e20231202235959_p20231203021942_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20231202000000_e20231202235959_p20231203021942_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/12/oe_m1m_dscovr_s20231202000000_e20231202235959_p20231203021942_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:52Z",
+      "bytes": 50156,
+      "sha256": "b55969b59b5a48e750051395583f8e54479207d279de011d3d44e1c7f835a73d",
+      "ymd": "20231202",
+      "events": [
+        "DST0425"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2023/12/oe_m1m_dscovr_s20231203000000_e20231203235959_p20231204021901_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20231203000000_e20231203235959_p20231204021901_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20231203000000_e20231203235959_p20231204021901_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2023/12/oe_m1m_dscovr_s20231203000000_e20231203235959_p20231204021901_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:52Z",
+      "bytes": 53431,
+      "sha256": "412fa94c09080c1b2cb3f765d0ea960531b13b964e75793fe38e203b561c001d",
+      "ymd": "20231203",
+      "events": [
+        "DST0425"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240302000000_e20240302235959_p20240303020803_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240302000000_e20240302235959_p20240303020803_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240302000000_e20240302235959_p20240303020803_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240302000000_e20240302235959_p20240303020803_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:52Z",
+      "bytes": 47943,
+      "sha256": "3ed91e2dea94376d8d843ce7daaa8def54051e92647f32c2cea46708e5cf0c20",
+      "ymd": "20240302",
+      "events": [
+        "DST0426"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240303000000_e20240303235959_p20240304020810_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240303000000_e20240303235959_p20240304020810_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240303000000_e20240303235959_p20240304020810_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240303000000_e20240303235959_p20240304020810_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 50926,
+      "sha256": "8aa08c085735a23ab04ed7b899330bbab2bca1603c4992580f8eb61e5d6278dd",
+      "ymd": "20240303",
+      "events": [
+        "DST0426"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240304000000_e20240304235959_p20240305020554_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240304000000_e20240304235959_p20240305020554_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240304000000_e20240304235959_p20240305020554_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240304000000_e20240304235959_p20240305020554_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:52Z",
+      "bytes": 48273,
+      "sha256": "532af65aa5521b9abe6376c6ae641f9c3aa189d25af0612040f83f301e86b4d8",
+      "ymd": "20240304",
+      "events": [
+        "DST0426"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240323000000_e20240323235959_p20240324021628_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240323000000_e20240323235959_p20240324021628_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240323000000_e20240323235959_p20240324021628_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240323000000_e20240323235959_p20240324021628_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 55551,
+      "sha256": "0e0ad65514aca9f3054f15fe5e1ac6d7e7d22ab6ad384920cd75072f37d41f02",
+      "ymd": "20240323",
+      "events": [
+        "DST0427"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240324000000_e20240324235959_p20240325021627_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240324000000_e20240324235959_p20240325021627_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240324000000_e20240324235959_p20240325021627_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240324000000_e20240324235959_p20240325021627_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 55705,
+      "sha256": "6039385acf25cdd587c8b457c6ce938e58268c4f85f740cd4422bc3a12441d55",
+      "ymd": "20240324",
+      "events": [
+        "DST0427"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240325000000_e20240325235959_p20240326021641_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240325000000_e20240325235959_p20240326021641_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240325000000_e20240325235959_p20240326021641_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/03/oe_m1m_dscovr_s20240325000000_e20240325235959_p20240326021641_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 54062,
+      "sha256": "2c8a4ecde606d157f370c15c224127b233977136a7bbe06ca3541043f1671871",
+      "ymd": "20240325",
+      "events": [
+        "DST0427"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/04/oe_m1m_dscovr_s20240418000000_e20240418235959_p20240419021605_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240418000000_e20240418235959_p20240419021605_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240418000000_e20240418235959_p20240419021605_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/04/oe_m1m_dscovr_s20240418000000_e20240418235959_p20240419021605_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 53533,
+      "sha256": "cb17c36388f247e6e7fcf8db4c5686893091df6d4369d678b4ebc9e22d80cc27",
+      "ymd": "20240418",
+      "events": [
+        "DST0428"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/04/oe_m1m_dscovr_s20240419000000_e20240419235959_p20240420021518_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240419000000_e20240419235959_p20240420021518_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240419000000_e20240419235959_p20240420021518_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/04/oe_m1m_dscovr_s20240419000000_e20240419235959_p20240420021518_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:53Z",
+      "bytes": 55910,
+      "sha256": "d155dce2c7c3604cf047a625345b0f04f0872c4ca3d6c7c68b011bcf9057fccb",
+      "ymd": "20240419",
+      "events": [
+        "DST0428"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/04/oe_m1m_dscovr_s20240420000000_e20240420235959_p20240421021442_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240420000000_e20240420235959_p20240421021442_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240420000000_e20240420235959_p20240421021442_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/04/oe_m1m_dscovr_s20240420000000_e20240420235959_p20240421021442_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:54Z",
+      "bytes": 52718,
+      "sha256": "ca92ddc42bce2a906c8bd6743c3aadea65dfb6aa082d858ff8aa6cfcacfec6d4",
+      "ymd": "20240420",
+      "events": [
+        "DST0428"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/05/oe_m1m_dscovr_s20240509000000_e20240509235959_p20240511021629_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240509000000_e20240509235959_p20240511021629_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240509000000_e20240509235959_p20240511021629_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/05/oe_m1m_dscovr_s20240509000000_e20240509235959_p20240511021629_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:54Z",
+      "bytes": 52077,
+      "sha256": "2c54a225d57c1b5096f44544a7c81f15788707bc9baff442b8f6be2d8adf6e8e",
+      "ymd": "20240509",
+      "events": [
+        "DST0429"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/05/oe_m1m_dscovr_s20240510000000_e20240510235959_p20240511034031_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240510000000_e20240510235959_p20240511034031_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240510000000_e20240510235959_p20240511034031_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/05/oe_m1m_dscovr_s20240510000000_e20240510235959_p20240511034031_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:54Z",
+      "bytes": 54746,
+      "sha256": "9adfcb42c297cfc0e558921609b8761bd4d62c19a4400dac0666a4b6d986371a",
+      "ymd": "20240510",
+      "events": [
+        "DST0429"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/05/oe_m1m_dscovr_s20240511000000_e20240511235959_p20240512021629_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240511000000_e20240511235959_p20240512021629_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240511000000_e20240511235959_p20240512021629_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/05/oe_m1m_dscovr_s20240511000000_e20240511235959_p20240512021629_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:54Z",
+      "bytes": 56575,
+      "sha256": "598e271fffeaa44460ba9e5866b8dc7816b964fc125c1fb3570c864d2e343fdc",
+      "ymd": "20240511",
+      "events": [
+        "DST0429"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/05/oe_m1m_dscovr_s20240512000000_e20240512235959_p20240513021624_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240512000000_e20240512235959_p20240513021624_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240512000000_e20240512235959_p20240513021624_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/05/oe_m1m_dscovr_s20240512000000_e20240512235959_p20240513021624_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:55Z",
+      "bytes": 53848,
+      "sha256": "ba6852948ccbecb279c01f585a2d4b23a873ea4f81e000d6755489cb183190ff",
+      "ymd": "20240512",
+      "events": [
+        "DST0429"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/05/oe_m1m_dscovr_s20240513000000_e20240513235959_p20240514021543_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240513000000_e20240513235959_p20240514021543_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240513000000_e20240513235959_p20240514021543_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/05/oe_m1m_dscovr_s20240513000000_e20240513235959_p20240514021543_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:54Z",
+      "bytes": 52301,
+      "sha256": "1ee6b21e7faea33266772736f447ec7008bb30cb82ad74877af1b76704c381c9",
+      "ymd": "20240513",
+      "events": [
+        "DST0429"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/06/oe_m1m_dscovr_s20240627000000_e20240627235959_p20240628021656_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240627000000_e20240627235959_p20240628021656_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240627000000_e20240627235959_p20240628021656_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/06/oe_m1m_dscovr_s20240627000000_e20240627235959_p20240628021656_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:55Z",
+      "bytes": 53063,
+      "sha256": "a22b55d6ef814df8b889af03ad28801f59c3522c0cf01349f18de74818d1cf5d",
+      "ymd": "20240627",
+      "events": [
+        "DST0430"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/06/oe_m1m_dscovr_s20240628000000_e20240628235959_p20240629021628_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240628000000_e20240628235959_p20240629021628_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240628000000_e20240628235959_p20240629021628_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/06/oe_m1m_dscovr_s20240628000000_e20240628235959_p20240629021628_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:55Z",
+      "bytes": 54593,
+      "sha256": "668e07db1b7ec6d7f2321e61c6f36dc19e076aba76b1c5dd597418f5fbf22fd4",
+      "ymd": "20240628",
+      "events": [
+        "DST0430"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/06/oe_m1m_dscovr_s20240629000000_e20240629235959_p20240630021645_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240629000000_e20240629235959_p20240630021645_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240629000000_e20240629235959_p20240630021645_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/06/oe_m1m_dscovr_s20240629000000_e20240629235959_p20240630021645_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:55Z",
+      "bytes": 53576,
+      "sha256": "dbc30c12cb80568e4bb3b868c480c0113580c7c95e4f293bd250497fd6bdb7f2",
+      "ymd": "20240629",
+      "events": [
+        "DST0430"
+      ]
+    }
+  ],
+  "secondary_files": [
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240803000000_e20240803235959_p20240804022033_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240803000000_e20240803235959_p20240804022033_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240803000000_e20240803235959_p20240804022033_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240803000000_e20240803235959_p20240804022033_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:55Z",
+      "bytes": 52649,
+      "sha256": "00ad23054f0a18d7fa6baaeebb2564ce65c58b1966f3a58613e8bea483d7fba1",
+      "ymd": "20240803",
+      "events": [
+        "DST0431"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240804000000_e20240804235959_p20240805021413_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240804000000_e20240804235959_p20240805021413_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240804000000_e20240804235959_p20240805021413_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240804000000_e20240804235959_p20240805021413_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:56Z",
+      "bytes": 48138,
+      "sha256": "5d6aafea113829673aaa95dfa626c244b5200242e8fd1cd80849a09576a75062",
+      "ymd": "20240804",
+      "events": [
+        "DST0431"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240805000000_e20240805235959_p20240806022028_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240805000000_e20240805235959_p20240806022028_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240805000000_e20240805235959_p20240806022028_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240805000000_e20240805235959_p20240806022028_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:56Z",
+      "bytes": 49282,
+      "sha256": "4708c324ea70105670263c943d7585898217daf6a69ce79c6b5639cce2ce3982",
+      "ymd": "20240805",
+      "events": [
+        "DST0431"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240811000000_e20240811235959_p20240812022144_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240811000000_e20240811235959_p20240812022144_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240811000000_e20240811235959_p20240812022144_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240811000000_e20240811235959_p20240812022144_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:56Z",
+      "bytes": 53103,
+      "sha256": "f987d551c9a5f0543f009124c28068af38c626549c9b7574785349760effe7b7",
+      "ymd": "20240811",
+      "events": [
+        "DST0432"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240812000000_e20240812235959_p20240813022140_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240812000000_e20240812235959_p20240813022140_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240812000000_e20240812235959_p20240813022140_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240812000000_e20240812235959_p20240813022140_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:56Z",
+      "bytes": 52656,
+      "sha256": "0010ca109c4dccf574ed74e35077c562c10176d206a57b895d24c40fb23a1cba",
+      "ymd": "20240812",
+      "events": [
+        "DST0432"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240813000000_e20240813235959_p20240814022120_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240813000000_e20240813235959_p20240814022120_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240813000000_e20240813235959_p20240814022120_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240813000000_e20240813235959_p20240814022120_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:57Z",
+      "bytes": 52872,
+      "sha256": "28d8dd6574916825d63fdad8ed648750e472ce44ef3a675a7ae2148645ce5307",
+      "ymd": "20240813",
+      "events": [
+        "DST0432"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240814000000_e20240814235959_p20240816022113_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240814000000_e20240814235959_p20240816022113_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240814000000_e20240814235959_p20240816022113_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/08/oe_f1m_dscovr_s20240814000000_e20240814235959_p20240816022113_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:57Z",
+      "bytes": 51207,
+      "sha256": "61568d2b29ff8b5d3d26d519cc519f1c38b11ae19a7f2c907087815e4da36616",
+      "ymd": "20240814",
+      "events": [
+        "DST0432"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240911000000_e20240911235959_p20240912021627_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240911000000_e20240911235959_p20240912021627_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240911000000_e20240911235959_p20240912021627_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240911000000_e20240911235959_p20240912021627_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:57Z",
+      "bytes": 50138,
+      "sha256": "668bc62be753d8119baf523262884871ca020cca8f15f06056a7820a292dbd16",
+      "ymd": "20240911",
+      "events": [
+        "DST0433"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240912000000_e20240912235959_p20240913021436_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240912000000_e20240912235959_p20240913021436_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240912000000_e20240912235959_p20240913021436_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240912000000_e20240912235959_p20240913021436_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:57Z",
+      "bytes": 52425,
+      "sha256": "ee4a09a74638cb2817c8df7fe8e446c6f4ae8526a15737c4053a91bb2745ba40",
+      "ymd": "20240912",
+      "events": [
+        "DST0433"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240913000000_e20240913235959_p20240914022001_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240913000000_e20240913235959_p20240914022001_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240913000000_e20240913235959_p20240914022001_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240913000000_e20240913235959_p20240914022001_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:57Z",
+      "bytes": 45742,
+      "sha256": "0054b56e7b58163d975c551c231a5a127cd6a9b1c5ecbfe599ff9a0d0b230348",
+      "ymd": "20240913",
+      "events": [
+        "DST0433"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240914000000_e20240914235959_p20240915021904_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240914000000_e20240914235959_p20240915021904_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240914000000_e20240914235959_p20240915021904_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240914000000_e20240914235959_p20240915021904_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:57Z",
+      "bytes": 48399,
+      "sha256": "29876dca79edfd022918c5ebbf4ad31d7567f9a5272868ca5d412d32c85ed2c1",
+      "ymd": "20240914",
+      "events": [
+        "DST0433"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240916000000_e20240916235959_p20240917021525_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240916000000_e20240916235959_p20240917021525_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240916000000_e20240916235959_p20240917021525_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240916000000_e20240916235959_p20240917021525_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:58Z",
+      "bytes": 51708,
+      "sha256": "6c2703d33b8db3f0bfb88fa233a2d41783df240561f827a460ac0135af177afa",
+      "ymd": "20240916",
+      "events": [
+        "DST0434"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240917000000_e20240917235959_p20240918021246_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240917000000_e20240917235959_p20240918021246_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240917000000_e20240917235959_p20240918021246_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240917000000_e20240917235959_p20240918021246_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:58Z",
+      "bytes": 50035,
+      "sha256": "9e87f00e4814503f4d805f0fc9cfde362ab440eca6ad48f7969bcfc3d8f46f4d",
+      "ymd": "20240917",
+      "events": [
+        "DST0434"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240918000000_e20240918235959_p20240919021936_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20240918000000_e20240918235959_p20240919021936_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20240918000000_e20240918235959_p20240919021936_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/09/oe_f1m_dscovr_s20240918000000_e20240918235959_p20240919021936_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:58Z",
+      "bytes": 46023,
+      "sha256": "3476ab6a30d03de519e4aee7f80c4140436a13e24e0dfcfa0ba40ec3f35fe032",
+      "ymd": "20240918",
+      "events": [
+        "DST0434"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241007000000_e20241007235959_p20241008021150_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20241007000000_e20241007235959_p20241008021150_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20241007000000_e20241007235959_p20241008021150_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241007000000_e20241007235959_p20241008021150_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:58Z",
+      "bytes": 49307,
+      "sha256": "3e9ab083d46727936c6a763ac956b71d36057d56864b2618748f922a95d3b222",
+      "ymd": "20241007",
+      "events": [
+        "DST0435"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241008000000_e20241008235959_p20241009021147_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20241008000000_e20241008235959_p20241009021147_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20241008000000_e20241008235959_p20241009021147_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241008000000_e20241008235959_p20241009021147_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:58Z",
+      "bytes": 49727,
+      "sha256": "35d4b69fe644b3b39a4f35bb9d4487358e59d1faf0c571adc22feb48f030f76c",
+      "ymd": "20241008",
+      "events": [
+        "DST0435"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241009000000_e20241009235959_p20241010021228_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20241009000000_e20241009235959_p20241010021228_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20241009000000_e20241009235959_p20241010021228_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241009000000_e20241009235959_p20241010021228_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:59Z",
+      "bytes": 50921,
+      "sha256": "ceb66c3658affeb580c23a4eef7d97dd08d1a09fb3e28ee48aac14a1b0fe5c7b",
+      "ymd": "20241009",
+      "events": [
+        "DST0435",
+        "DST0436"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241010000000_e20241010235959_p20241011021042_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20241010000000_e20241010235959_p20241011021042_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20241010000000_e20241010235959_p20241011021042_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241010000000_e20241010235959_p20241011021042_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:59Z",
+      "bytes": 51482,
+      "sha256": "b1b5ca471b4b9efa8781587df0b03ae3c11b5cde8405319694288779b193fea7",
+      "ymd": "20241010",
+      "events": [
+        "DST0436"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241011000000_e20241011235959_p20241012021042_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20241011000000_e20241011235959_p20241012021042_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20241011000000_e20241011235959_p20241012021042_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241011000000_e20241011235959_p20241012021042_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:59Z",
+      "bytes": 44835,
+      "sha256": "bfcaadb98627640afce665113f3f3bc56e5ee21c65ce17e3a9a0eadfd16e977c",
+      "ymd": "20241011",
+      "events": [
+        "DST0436"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241012000000_e20241012235959_p20241013021025_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20241012000000_e20241012235959_p20241013021025_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20241012000000_e20241012235959_p20241013021025_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/10/oe_f1m_dscovr_s20241012000000_e20241012235959_p20241013021025_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:59Z",
+      "bytes": 46011,
+      "sha256": "74f847b8305fb6008f59851c9dba8fc27d25197ccb2e7c7baa763fa099558a62",
+      "ymd": "20241012",
+      "events": [
+        "DST0436"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/11/oe_f1m_dscovr_s20241108000000_e20241108235959_p20241109021946_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20241108000000_e20241108235959_p20241109021946_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20241108000000_e20241108235959_p20241109021946_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/11/oe_f1m_dscovr_s20241108000000_e20241108235959_p20241109021946_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:59Z",
+      "bytes": 51146,
+      "sha256": "c9932e0c2315ca1dcf7d979baf0feffce502ac43ff4f0c029924938a8910bb5c",
+      "ymd": "20241108",
+      "events": [
+        "DST0437"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/11/oe_f1m_dscovr_s20241109000000_e20241109235959_p20241110021953_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20241109000000_e20241109235959_p20241110021953_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20241109000000_e20241109235959_p20241110021953_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/11/oe_f1m_dscovr_s20241109000000_e20241109235959_p20241110021953_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:00Z",
+      "bytes": 52261,
+      "sha256": "59e93b9063c310ee03317ecd7693eddde1f46663cf0015a30cc1824a4d83861a",
+      "ymd": "20241109",
+      "events": [
+        "DST0437"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/11/oe_f1m_dscovr_s20241110000000_e20241110235959_p20241111022006_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20241110000000_e20241110235959_p20241111022006_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20241110000000_e20241110235959_p20241111022006_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/11/oe_f1m_dscovr_s20241110000000_e20241110235959_p20241111022006_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:00Z",
+      "bytes": 52311,
+      "sha256": "fd8f014dfd9e31d32b0ee9775081a88435b6199ef7b9ce5762fd14397d7d84f7",
+      "ymd": "20241110",
+      "events": [
+        "DST0437"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2024/12/oe_f1m_dscovr_s20241231000000_e20241231235959_p20250101020218_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20241231000000_e20241231235959_p20250101020218_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20241231000000_e20241231235959_p20250101020218_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2024/12/oe_f1m_dscovr_s20241231000000_e20241231235959_p20250101020218_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:00Z",
+      "bytes": 43922,
+      "sha256": "7d51e6a94976dd37ed224131df336ce4316f201f10e4149d5197bad37ff5aef1",
+      "ymd": "20241231",
+      "events": [
+        "DST0438"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/01/oe_f1m_dscovr_s20250101000000_e20250101235959_p20250102020525_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250101000000_e20250101235959_p20250102020525_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250101000000_e20250101235959_p20250102020525_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/01/oe_f1m_dscovr_s20250101000000_e20250101235959_p20250102020525_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:00Z",
+      "bytes": 46979,
+      "sha256": "0355b90158ee521b9a70f8780f733bdf50271189c7d78304abf4b9785146ff78",
+      "ymd": "20250101",
+      "events": [
+        "DST0438"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/01/oe_f1m_dscovr_s20250102000000_e20250102235959_p20250103020322_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250102000000_e20250102235959_p20250103020322_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250102000000_e20250102235959_p20250103020322_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/01/oe_f1m_dscovr_s20250102000000_e20250102235959_p20250103020322_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:00Z",
+      "bytes": 46540,
+      "sha256": "eee4c94ed3fb339670256df5eb69c5570ebf22488d63f0c503906dc884545cfb",
+      "ymd": "20250102",
+      "events": [
+        "DST0438"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/01/oe_f1m_dscovr_s20250103000000_e20250103235959_p20250104020725_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250103000000_e20250103235959_p20250104020725_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250103000000_e20250103235959_p20250104020725_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/01/oe_f1m_dscovr_s20250103000000_e20250103235959_p20250104020725_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:01Z",
+      "bytes": 46316,
+      "sha256": "75280762988740da5dd926ba481d58533bcd14c6e067b3b12623c61ab3280b3c",
+      "ymd": "20250103",
+      "events": [
+        "DST0438"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/04/oe_f1m_dscovr_s20250415000000_e20250415235959_p20250416022021_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250415000000_e20250415235959_p20250416022021_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250415000000_e20250415235959_p20250416022021_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/04/oe_f1m_dscovr_s20250415000000_e20250415235959_p20250416022021_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:01Z",
+      "bytes": 49430,
+      "sha256": "f7854cac997cfd1de718200b9352bf426b78f35f652a097723cfe1a42bb7bd7d",
+      "ymd": "20250415",
+      "events": [
+        "DST0439"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/04/oe_f1m_dscovr_s20250416000000_e20250416235959_p20250417022021_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250416000000_e20250416235959_p20250417022021_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250416000000_e20250416235959_p20250417022021_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/04/oe_f1m_dscovr_s20250416000000_e20250416235959_p20250417022021_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:01Z",
+      "bytes": 52634,
+      "sha256": "a3f4895aa770b44de97ba8dc08fffba7c906be5c77d0f98c46e591d0a51cac98",
+      "ymd": "20250416",
+      "events": [
+        "DST0439"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/04/oe_f1m_dscovr_s20250417000000_e20250417235959_p20250418022038_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250417000000_e20250417235959_p20250418022038_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250417000000_e20250417235959_p20250418022038_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/04/oe_f1m_dscovr_s20250417000000_e20250417235959_p20250418022038_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:01Z",
+      "bytes": 52166,
+      "sha256": "9bd0ec683117c3e60fe9b7ae90e8bcb847c6b31b6408c566a10a3eec472e0dc7",
+      "ymd": "20250417",
+      "events": [
+        "DST0439"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/05/oe_f1m_dscovr_s20250531000000_e20250531235959_p20250601022021_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250531000000_e20250531235959_p20250601022021_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250531000000_e20250531235959_p20250601022021_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/05/oe_f1m_dscovr_s20250531000000_e20250531235959_p20250601022021_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:01Z",
+      "bytes": 43043,
+      "sha256": "53ba45bbb523da557358f1b3b3dfa263dc126a3248fb1122d8e29b7ee3eacd20",
+      "ymd": "20250531",
+      "events": [
+        "DST0440"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250601000000_e20250601235959_p20250602022113_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250601000000_e20250601235959_p20250602022113_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250601000000_e20250601235959_p20250602022113_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250601000000_e20250601235959_p20250602022113_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:01Z",
+      "bytes": 44770,
+      "sha256": "0a98e6e3a2ac25b9e3fe806c55c34aa0f52a75d5d794bc2033938e368fe69e14",
+      "ymd": "20250601",
+      "events": [
+        "DST0440"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250602000000_e20250602235959_p20250603022112_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250602000000_e20250602235959_p20250603022112_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250602000000_e20250602235959_p20250603022112_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250602000000_e20250602235959_p20250603022112_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:02Z",
+      "bytes": 47104,
+      "sha256": "9b8921a07d0a79aa668deced555b5d166b49713057b8dd6389e22caa6de4dcd9",
+      "ymd": "20250602",
+      "events": [
+        "DST0440"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250603000000_e20250603235959_p20250604022022_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250603000000_e20250603235959_p20250604022022_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250603000000_e20250603235959_p20250604022022_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250603000000_e20250603235959_p20250604022022_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:02Z",
+      "bytes": 53656,
+      "sha256": "934050b7b8cc2f54e277cc0ba82f43e9d17fcc1c76af39f4c934753be3936e06",
+      "ymd": "20250603",
+      "events": [
+        "DST0440"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250604000000_e20250604235959_p20250605022059_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250604000000_e20250604235959_p20250605022059_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250604000000_e20250604235959_p20250605022059_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250604000000_e20250604235959_p20250605022059_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:02Z",
+      "bytes": 49559,
+      "sha256": "8ec850963f8436f8798e68c9f2724ef9b2c1009ac5846b112e9b29244b83ad33",
+      "ymd": "20250604",
+      "events": [
+        "DST0440"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250612000000_e20250612235959_p20250613022112_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250612000000_e20250612235959_p20250613022112_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250612000000_e20250612235959_p20250613022112_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250612000000_e20250612235959_p20250613022112_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:02Z",
+      "bytes": 50828,
+      "sha256": "84ad1a2186b9baccedbadd5dacbf12a4579bb67c89e64ff5fc47b21cc4e4f764",
+      "ymd": "20250612",
+      "events": [
+        "DST0441"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250613000000_e20250613235959_p20250614022031_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250613000000_e20250613235959_p20250614022031_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250613000000_e20250613235959_p20250614022031_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250613000000_e20250613235959_p20250614022031_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:03Z",
+      "bytes": 52260,
+      "sha256": "4441b3cd29280b6a4f84ad0bda3c252be9d173613ec6c6612e6f021e8a08f28b",
+      "ymd": "20250613",
+      "events": [
+        "DST0441"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250614000000_e20250614235959_p20250615022042_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250614000000_e20250614235959_p20250615022042_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250614000000_e20250614235959_p20250615022042_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/06/oe_f1m_dscovr_s20250614000000_e20250614235959_p20250615022042_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:03Z",
+      "bytes": 54029,
+      "sha256": "1305ca20a71a77c7ee784187f6b4fd1cf87bb9884f1d76892a73f5a435a2455e",
+      "ymd": "20250614",
+      "events": [
+        "DST0441"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/09/oe_f1m_dscovr_s20250929000000_e20250929235959_p20251003010142_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250929000000_e20250929235959_p20251003010142_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250929000000_e20250929235959_p20251003010142_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/09/oe_f1m_dscovr_s20250929000000_e20250929235959_p20251003010142_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:03Z",
+      "bytes": 16354,
+      "sha256": "ad26a3fad002963f82319ea4966147b5e24cc4b3847807cad037caa81480bd1c",
+      "ymd": "20250929",
+      "events": [
+        "DST0442"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/09/oe_f1m_dscovr_s20250930000000_e20250930235959_p20251003010516_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20250930000000_e20250930235959_p20251003010516_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20250930000000_e20250930235959_p20251003010516_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/09/oe_f1m_dscovr_s20250930000000_e20250930235959_p20251003010516_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:03Z",
+      "bytes": 16362,
+      "sha256": "5f835bdd56d7dafa2efde10114b6e56a8deaf918d2b2547c90087a4f72200b09",
+      "ymd": "20250930",
+      "events": [
+        "DST0442"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/10/oe_f1m_dscovr_s20251001000000_e20251001235959_p20251003010905_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20251001000000_e20251001235959_p20251003010905_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20251001000000_e20251001235959_p20251003010905_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/10/oe_f1m_dscovr_s20251001000000_e20251001235959_p20251003010905_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:03Z",
+      "bytes": 16345,
+      "sha256": "a46e0dc5922a013d6e1c036a3ad8a13244c6fddd039b1b792dda19778562418a",
+      "ymd": "20251001",
+      "events": [
+        "DST0442"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251105000000_e20251105235959_p20251106015454_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20251105000000_e20251105235959_p20251106015454_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20251105000000_e20251105235959_p20251106015454_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251105000000_e20251105235959_p20251106015454_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:04Z",
+      "bytes": 40178,
+      "sha256": "fbe798b6bc2311ad23b835f05cc4c1d4bac2a4493c27e270e885fc7205fbb6a4",
+      "ymd": "20251105",
+      "events": [
+        "DST0443"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251106000000_e20251106235959_p20251107015134_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20251106000000_e20251106235959_p20251107015134_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20251106000000_e20251106235959_p20251107015134_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251106000000_e20251106235959_p20251107015134_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:04Z",
+      "bytes": 39285,
+      "sha256": "97c89ce7c83c6d504d26500cfca9b1c1442ede95e348a629fb3e341829dc0eeb",
+      "ymd": "20251106",
+      "events": [
+        "DST0443"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251107000000_e20251107235959_p20251108021533_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20251107000000_e20251107235959_p20251108021533_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20251107000000_e20251107235959_p20251108021533_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251107000000_e20251107235959_p20251108021533_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:04Z",
+      "bytes": 51135,
+      "sha256": "a38ce3169a8d24fc6b46383f153a6ba15642a36311e9646dcc3dbc5f672e3060",
+      "ymd": "20251107",
+      "events": [
+        "DST0443"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251111000000_e20251111235959_p20251112021401_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20251111000000_e20251111235959_p20251112021401_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20251111000000_e20251111235959_p20251112021401_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251111000000_e20251111235959_p20251112021401_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:05Z",
+      "bytes": 46876,
+      "sha256": "b78971217af0463fb98eed7c58c67c954a69407ba987311ce61a66c369acca04",
+      "ymd": "20251111",
+      "events": [
+        "DST0444"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251112000000_e20251112235959_p20251113021607_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20251112000000_e20251112235959_p20251113021607_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20251112000000_e20251112235959_p20251113021607_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251112000000_e20251112235959_p20251113021607_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:04Z",
+      "bytes": 49325,
+      "sha256": "4c92935cb6746d6da2b533dda8c4bab8385058758e752c7f5007be478a7e9bb0",
+      "ymd": "20251112",
+      "events": [
+        "DST0444"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251113000000_e20251113235959_p20251114021401_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20251113000000_e20251113235959_p20251114021401_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20251113000000_e20251113235959_p20251114021401_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251113000000_e20251113235959_p20251114021401_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:05Z",
+      "bytes": 24462,
+      "sha256": "3da6fe8c1b062ef0e0a70af5d54b69ea22f845f248dd8cdb3899e504941aab08",
+      "ymd": "20251113",
+      "events": [
+        "DST0444"
+      ]
+    },
+    {
+      "kind": "f1m",
+      "key": "DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251114000000_e20251114235959_p20251115021235_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_f1m_dscovr_s20251114000000_e20251114235959_p20251115021235_pub.nc.gz",
+      "file_name": "oe_f1m_dscovr_s20251114000000_e20251114235959_p20251115021235_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/FC/f1m/2025/11/oe_f1m_dscovr_s20251114000000_e20251114235959_p20251115021235_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:05Z",
+      "bytes": 16352,
+      "sha256": "38da751a5881dddc4ce31ab38784c1f020f05ab43e2508e72110711f7e3c87fa",
+      "ymd": "20251114",
+      "events": [
+        "DST0444"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240803000000_e20240803235959_p20240804021514_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240803000000_e20240803235959_p20240804021514_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240803000000_e20240803235959_p20240804021514_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240803000000_e20240803235959_p20240804021514_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:55Z",
+      "bytes": 53127,
+      "sha256": "c3f529a2bc6379bddc2f338590f170ba67cb9d46c84a8cc3a97b1c7c38d8f6aa",
+      "ymd": "20240803",
+      "events": [
+        "DST0431"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240804000000_e20240804235959_p20240805020924_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240804000000_e20240804235959_p20240805020924_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240804000000_e20240804235959_p20240805020924_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240804000000_e20240804235959_p20240805020924_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:56Z",
+      "bytes": 51806,
+      "sha256": "7aa591792c7235b62e51506da4a5c96c2e79b31d37fdb39626b6aaf93437557e",
+      "ymd": "20240804",
+      "events": [
+        "DST0431"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240805000000_e20240805235959_p20240806021529_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240805000000_e20240805235959_p20240806021529_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240805000000_e20240805235959_p20240806021529_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240805000000_e20240805235959_p20240806021529_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:56Z",
+      "bytes": 52988,
+      "sha256": "0711fed883bee06eb7b73f9b08ad3b2ef25e38d6cbccb7e57928a19d448627af",
+      "ymd": "20240805",
+      "events": [
+        "DST0431"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240811000000_e20240811235959_p20240812021630_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240811000000_e20240811235959_p20240812021630_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240811000000_e20240811235959_p20240812021630_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240811000000_e20240811235959_p20240812021630_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:56Z",
+      "bytes": 55405,
+      "sha256": "23d911806e631a91b9ef9ecf8270362eff9b26fc975ff96f4d98e11cc79393f9",
+      "ymd": "20240811",
+      "events": [
+        "DST0432"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240812000000_e20240812235959_p20240813021624_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240812000000_e20240812235959_p20240813021624_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240812000000_e20240812235959_p20240813021624_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240812000000_e20240812235959_p20240813021624_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:56Z",
+      "bytes": 54898,
+      "sha256": "4a6fbc747c25016c4b7e90b2a9899324aa996956ed4beaed0d61d97ebc91a51e",
+      "ymd": "20240812",
+      "events": [
+        "DST0432"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240813000000_e20240813235959_p20240814021606_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240813000000_e20240813235959_p20240814021606_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240813000000_e20240813235959_p20240814021606_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240813000000_e20240813235959_p20240814021606_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:56Z",
+      "bytes": 54158,
+      "sha256": "de5cdb3e14dd6f00b39486e9de4ca1f10600d12ca0d83e3742b879c39ab6e424",
+      "ymd": "20240813",
+      "events": [
+        "DST0432"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240814000000_e20240814235959_p20240816021557_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240814000000_e20240814235959_p20240816021557_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240814000000_e20240814235959_p20240816021557_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/08/oe_m1m_dscovr_s20240814000000_e20240814235959_p20240816021557_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:56Z",
+      "bytes": 51836,
+      "sha256": "1a8f17a687f62d1f35a08c5d8ed60960ac3c2ed724da337888f53e58d8244b10",
+      "ymd": "20240814",
+      "events": [
+        "DST0432"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240911000000_e20240911235959_p20240912021126_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240911000000_e20240911235959_p20240912021126_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240911000000_e20240911235959_p20240912021126_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240911000000_e20240911235959_p20240912021126_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:57Z",
+      "bytes": 51120,
+      "sha256": "63bb66d9df19d9714b097ee352d62eb64e28ba804c2af429bb916d570d37ceb6",
+      "ymd": "20240911",
+      "events": [
+        "DST0433"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240912000000_e20240912235959_p20240913020948_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240912000000_e20240912235959_p20240913020948_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240912000000_e20240912235959_p20240913020948_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240912000000_e20240912235959_p20240913020948_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:57Z",
+      "bytes": 53752,
+      "sha256": "7d3f41835670a78ffaf045946893dffeab9c59eef1db0d44111b65d85fa80929",
+      "ymd": "20240912",
+      "events": [
+        "DST0433"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240913000000_e20240913235959_p20240914021503_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240913000000_e20240913235959_p20240914021503_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240913000000_e20240913235959_p20240914021503_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240913000000_e20240913235959_p20240914021503_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:57Z",
+      "bytes": 54066,
+      "sha256": "28b2c547492c207ebc1f60f6d409e4ddab75886f0d5a01f0ea5721af9b911b5b",
+      "ymd": "20240913",
+      "events": [
+        "DST0433"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240914000000_e20240914235959_p20240915021347_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240914000000_e20240914235959_p20240915021347_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240914000000_e20240914235959_p20240915021347_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240914000000_e20240914235959_p20240915021347_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:58Z",
+      "bytes": 53156,
+      "sha256": "38d894596b1a4c1f665720c11fe1ebd29cb61a20d2102d7e89cacd7dd5e2113f",
+      "ymd": "20240914",
+      "events": [
+        "DST0433"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240916000000_e20240916235959_p20240917021032_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240916000000_e20240916235959_p20240917021032_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240916000000_e20240916235959_p20240917021032_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240916000000_e20240916235959_p20240917021032_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:58Z",
+      "bytes": 53543,
+      "sha256": "255a73c5dcd796ef04c0bb6fb32cdc46f6417c1a60026a1e4f1417ebdf08e4d1",
+      "ymd": "20240916",
+      "events": [
+        "DST0434"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240917000000_e20240917235959_p20240918020753_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240917000000_e20240917235959_p20240918020753_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240917000000_e20240917235959_p20240918020753_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240917000000_e20240917235959_p20240918020753_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:58Z",
+      "bytes": 50573,
+      "sha256": "2e87dfc1a0ec0e3cb13c2b52ca2ff782744e1c8432f3cffdbca61a12db670858",
+      "ymd": "20240917",
+      "events": [
+        "DST0434"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240918000000_e20240918235959_p20240919021442_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20240918000000_e20240918235959_p20240919021442_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20240918000000_e20240918235959_p20240919021442_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/09/oe_m1m_dscovr_s20240918000000_e20240918235959_p20240919021442_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:58Z",
+      "bytes": 52400,
+      "sha256": "13e88e0bdb5464900c13d1c2f6fda4056304e523999162c4bc103a37b1b10278",
+      "ymd": "20240918",
+      "events": [
+        "DST0434"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241007000000_e20241007235959_p20241008020702_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20241007000000_e20241007235959_p20241008020702_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20241007000000_e20241007235959_p20241008020702_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241007000000_e20241007235959_p20241008020702_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:58Z",
+      "bytes": 50812,
+      "sha256": "fb88f7e2ee8fb2ed67f232379e5aad1df9c1a97c962529d38ed37d33b22b4433",
+      "ymd": "20241007",
+      "events": [
+        "DST0435"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241008000000_e20241008235959_p20241009020701_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20241008000000_e20241008235959_p20241009020701_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20241008000000_e20241008235959_p20241009020701_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241008000000_e20241008235959_p20241009020701_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:58Z",
+      "bytes": 50388,
+      "sha256": "a960d16d8c2b6138e321facc3ae3fcfb276fb42115981c1cf9169f032de21978",
+      "ymd": "20241008",
+      "events": [
+        "DST0435"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241009000000_e20241009235959_p20241010020722_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20241009000000_e20241009235959_p20241010020722_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20241009000000_e20241009235959_p20241010020722_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241009000000_e20241009235959_p20241010020722_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:59Z",
+      "bytes": 49777,
+      "sha256": "601114fa30797684bd28d04f2543e86f868fd246cb76371d5fc78d1fea7c10ce",
+      "ymd": "20241009",
+      "events": [
+        "DST0435",
+        "DST0436"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241010000000_e20241010235959_p20241011020554_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20241010000000_e20241010235959_p20241011020554_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20241010000000_e20241010235959_p20241011020554_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241010000000_e20241010235959_p20241011020554_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:59Z",
+      "bytes": 51157,
+      "sha256": "9b9918fcad3541b34b34eccc3a6b2568a127b19456e17724e07403efa3a20cf2",
+      "ymd": "20241010",
+      "events": [
+        "DST0436"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241011000000_e20241011235959_p20241012020553_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20241011000000_e20241011235959_p20241012020553_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20241011000000_e20241011235959_p20241012020553_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241011000000_e20241011235959_p20241012020553_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:59Z",
+      "bytes": 48796,
+      "sha256": "8dae5f2d864e98a89f7143ec838febbf5a8856961b27ee90342434e7652ad741",
+      "ymd": "20241011",
+      "events": [
+        "DST0436"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241012000000_e20241012235959_p20241013020545_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20241012000000_e20241012235959_p20241013020545_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20241012000000_e20241012235959_p20241013020545_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/10/oe_m1m_dscovr_s20241012000000_e20241012235959_p20241013020545_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:34:59Z",
+      "bytes": 49268,
+      "sha256": "fe757987a01bdc918809a84fd52e52824eaab24cfe7e6ce2b009cacba55580ed",
+      "ymd": "20241012",
+      "events": [
+        "DST0436"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/11/oe_m1m_dscovr_s20241108000000_e20241108235959_p20241109021435_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20241108000000_e20241108235959_p20241109021435_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20241108000000_e20241108235959_p20241109021435_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/11/oe_m1m_dscovr_s20241108000000_e20241108235959_p20241109021435_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:00Z",
+      "bytes": 54543,
+      "sha256": "3e04f43bc2701292b830a0954d8d1ea26733995354670f4af707609c5993f20f",
+      "ymd": "20241108",
+      "events": [
+        "DST0437"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/11/oe_m1m_dscovr_s20241109000000_e20241109235959_p20241110021440_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20241109000000_e20241109235959_p20241110021440_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20241109000000_e20241109235959_p20241110021440_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/11/oe_m1m_dscovr_s20241109000000_e20241109235959_p20241110021440_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:00Z",
+      "bytes": 54847,
+      "sha256": "b1cda7dc2ab73046670a9bad7748f1c99322ff9ecebcc7cc1178b3cefa7601f5",
+      "ymd": "20241109",
+      "events": [
+        "DST0437"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/11/oe_m1m_dscovr_s20241110000000_e20241110235959_p20241111021448_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20241110000000_e20241110235959_p20241111021448_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20241110000000_e20241110235959_p20241111021448_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/11/oe_m1m_dscovr_s20241110000000_e20241110235959_p20241111021448_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:00Z",
+      "bytes": 54073,
+      "sha256": "c0815ca7285be0f6a7c37b933cb5e62285a907318c77bf829715fb921fda9455",
+      "ymd": "20241110",
+      "events": [
+        "DST0437"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2024/12/oe_m1m_dscovr_s20241231000000_e20241231235959_p20250101015801_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20241231000000_e20241231235959_p20250101015801_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20241231000000_e20241231235959_p20250101015801_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2024/12/oe_m1m_dscovr_s20241231000000_e20241231235959_p20250101015801_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:00Z",
+      "bytes": 44704,
+      "sha256": "a32940f2b49b1a31f319aa7b214a893f6828f4f7ac109303cb97df007a17e78c",
+      "ymd": "20241231",
+      "events": [
+        "DST0438"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/01/oe_m1m_dscovr_s20250101000000_e20250101235959_p20250102020105_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250101000000_e20250101235959_p20250102020105_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250101000000_e20250101235959_p20250102020105_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/01/oe_m1m_dscovr_s20250101000000_e20250101235959_p20250102020105_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:00Z",
+      "bytes": 48250,
+      "sha256": "24e933a3e509c4a626560c3026db8d6f506aa2e3bb043ba86c8d71f9552f1b06",
+      "ymd": "20250101",
+      "events": [
+        "DST0438"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/01/oe_m1m_dscovr_s20250102000000_e20250102235959_p20250103015854_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250102000000_e20250102235959_p20250103015854_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250102000000_e20250102235959_p20250103015854_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/01/oe_m1m_dscovr_s20250102000000_e20250102235959_p20250103015854_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:01Z",
+      "bytes": 45422,
+      "sha256": "4cda13fba01512d5344dcc88801c9b47409172cc0b673056bce56304b20ab81c",
+      "ymd": "20250102",
+      "events": [
+        "DST0438"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/01/oe_m1m_dscovr_s20250103000000_e20250103235959_p20250104020246_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250103000000_e20250103235959_p20250104020246_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250103000000_e20250103235959_p20250104020246_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/01/oe_m1m_dscovr_s20250103000000_e20250103235959_p20250104020246_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:01Z",
+      "bytes": 47338,
+      "sha256": "5e129a83251962d511c8e71e46a0d62eeef377d486b4718ed783606c7fad1dbb",
+      "ymd": "20250103",
+      "events": [
+        "DST0438"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/04/oe_m1m_dscovr_s20250415000000_e20250415235959_p20250416021457_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250415000000_e20250415235959_p20250416021457_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250415000000_e20250415235959_p20250416021457_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/04/oe_m1m_dscovr_s20250415000000_e20250415235959_p20250416021457_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:01Z",
+      "bytes": 53918,
+      "sha256": "0eea267a73f846774e43a7cf5aa05b2e31c9a143da729c77aaffba4e071616e6",
+      "ymd": "20250415",
+      "events": [
+        "DST0439"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/04/oe_m1m_dscovr_s20250416000000_e20250416235959_p20250417021515_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250416000000_e20250416235959_p20250417021515_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250416000000_e20250416235959_p20250417021515_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/04/oe_m1m_dscovr_s20250416000000_e20250416235959_p20250417021515_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:01Z",
+      "bytes": 54718,
+      "sha256": "9bab509ac15edfb59a8b47f91c7cb0dcfc4997da22817b33fdfe0c71043517f2",
+      "ymd": "20250416",
+      "events": [
+        "DST0439"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/04/oe_m1m_dscovr_s20250417000000_e20250417235959_p20250418021515_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250417000000_e20250417235959_p20250418021515_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250417000000_e20250417235959_p20250418021515_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/04/oe_m1m_dscovr_s20250417000000_e20250417235959_p20250418021515_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:01Z",
+      "bytes": 53190,
+      "sha256": "eb97713560ce089928f759af7eef89a2aab40c5e004e0c7c9a885180bb583be2",
+      "ymd": "20250417",
+      "events": [
+        "DST0439"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/05/oe_m1m_dscovr_s20250531000000_e20250531235959_p20250601021508_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250531000000_e20250531235959_p20250601021508_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250531000000_e20250531235959_p20250601021508_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/05/oe_m1m_dscovr_s20250531000000_e20250531235959_p20250601021508_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:02Z",
+      "bytes": 53429,
+      "sha256": "6c09d3682333c25c792de1ba706fabaf408d015635ed17ffb34626224cbf2fdf",
+      "ymd": "20250531",
+      "events": [
+        "DST0440"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250601000000_e20250601235959_p20250602021549_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250601000000_e20250601235959_p20250602021549_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250601000000_e20250601235959_p20250602021549_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250601000000_e20250601235959_p20250602021549_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:02Z",
+      "bytes": 54607,
+      "sha256": "a136834a56eab159a05dc2d6b246239dcf51b46fa3ce8a8eff62401c1b729f7a",
+      "ymd": "20250601",
+      "events": [
+        "DST0440"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250602000000_e20250602235959_p20250603021550_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250602000000_e20250602235959_p20250603021550_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250602000000_e20250602235959_p20250603021550_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250602000000_e20250602235959_p20250603021550_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:02Z",
+      "bytes": 53221,
+      "sha256": "287191b78f758a5bbe9555b0044ff13df1db423bddd08381260ee44f6bb4308a",
+      "ymd": "20250602",
+      "events": [
+        "DST0440"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250603000000_e20250603235959_p20250604021521_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250603000000_e20250603235959_p20250604021521_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250603000000_e20250603235959_p20250604021521_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250603000000_e20250603235959_p20250604021521_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:02Z",
+      "bytes": 54004,
+      "sha256": "423aa01d1bc18a29775a57e78bea4202d397f8238d906942836b0263d3737b7a",
+      "ymd": "20250603",
+      "events": [
+        "DST0440"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250604000000_e20250604235959_p20250605021543_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250604000000_e20250604235959_p20250605021543_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250604000000_e20250604235959_p20250605021543_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250604000000_e20250604235959_p20250605021543_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:02Z",
+      "bytes": 54327,
+      "sha256": "31ca8bcedf623346049b709f247df6da123f7dff96df090964b34a6b0b513e7f",
+      "ymd": "20250604",
+      "events": [
+        "DST0440"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250612000000_e20250612235959_p20250613021606_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250612000000_e20250612235959_p20250613021606_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250612000000_e20250612235959_p20250613021606_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250612000000_e20250612235959_p20250613021606_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:03Z",
+      "bytes": 53394,
+      "sha256": "cec7d8452865d5ba0d952e945992c2f19c0b00805f04615de63c71ed899ef714",
+      "ymd": "20250612",
+      "events": [
+        "DST0441"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250613000000_e20250613235959_p20250614021520_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250613000000_e20250613235959_p20250614021520_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250613000000_e20250613235959_p20250614021520_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250613000000_e20250613235959_p20250614021520_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:03Z",
+      "bytes": 53664,
+      "sha256": "c625b56b5419b31044661805df843b71a21a5225ac4e7704b5e3803841f5bc6d",
+      "ymd": "20250613",
+      "events": [
+        "DST0441"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250614000000_e20250614235959_p20250615021530_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250614000000_e20250614235959_p20250615021530_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250614000000_e20250614235959_p20250615021530_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/06/oe_m1m_dscovr_s20250614000000_e20250614235959_p20250615021530_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:03Z",
+      "bytes": 54729,
+      "sha256": "3dab5deb1347f927d9c8c330739f0554b3db73d7ebd083e1235cd9343fabd995",
+      "ymd": "20250614",
+      "events": [
+        "DST0441"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/09/oe_m1m_dscovr_s20250929000000_e20250929235959_p20251003010021_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250929000000_e20250929235959_p20251003010021_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250929000000_e20250929235959_p20251003010021_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/09/oe_m1m_dscovr_s20250929000000_e20250929235959_p20251003010021_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:03Z",
+      "bytes": 9558,
+      "sha256": "876f9107d2d15671e785b19617cc1bed4bf79dbffe9bb02dd00ff8510597c0f8",
+      "ymd": "20250929",
+      "events": [
+        "DST0442"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/09/oe_m1m_dscovr_s20250930000000_e20250930235959_p20251003010351_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20250930000000_e20250930235959_p20251003010351_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20250930000000_e20250930235959_p20251003010351_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/09/oe_m1m_dscovr_s20250930000000_e20250930235959_p20251003010351_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:03Z",
+      "bytes": 9681,
+      "sha256": "8511162cccd3a99601f5e0046580a18266452b038068702f5eaae4b6a739421f",
+      "ymd": "20250930",
+      "events": [
+        "DST0442"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/10/oe_m1m_dscovr_s20251001000000_e20251001235959_p20251003010742_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20251001000000_e20251001235959_p20251003010742_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20251001000000_e20251001235959_p20251003010742_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/10/oe_m1m_dscovr_s20251001000000_e20251001235959_p20251003010742_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:03Z",
+      "bytes": 9750,
+      "sha256": "82467adb63632be300464d79b874afaa2bd4fde9f9a7e2087e3a25b94a973983",
+      "ymd": "20251001",
+      "events": [
+        "DST0442"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251105000000_e20251105235959_p20251106015017_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20251105000000_e20251105235959_p20251106015017_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20251105000000_e20251105235959_p20251106015017_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251105000000_e20251105235959_p20251106015017_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:04Z",
+      "bytes": 39076,
+      "sha256": "21126d909a1b4cf88b0de17b1cf4822cde1b28ccda73ad02fe4e7437fc3e052a",
+      "ymd": "20251105",
+      "events": [
+        "DST0443"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251106000000_e20251106235959_p20251107014721_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20251106000000_e20251106235959_p20251107014721_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20251106000000_e20251106235959_p20251107014721_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251106000000_e20251106235959_p20251107014721_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:04Z",
+      "bytes": 37703,
+      "sha256": "99f8994eb8692d7c3e171c4f2b723c67296cc49ceba8b82024fdcff19b8362c1",
+      "ymd": "20251106",
+      "events": [
+        "DST0443"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251107000000_e20251107235959_p20251108021015_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20251107000000_e20251107235959_p20251108021015_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20251107000000_e20251107235959_p20251108021015_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251107000000_e20251107235959_p20251108021015_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:04Z",
+      "bytes": 49988,
+      "sha256": "6e9756477fbc3d0893849b3f072ed3d5cfe8825c55ddc301ba1a3fde802058d3",
+      "ymd": "20251107",
+      "events": [
+        "DST0443"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251111000000_e20251111235959_p20251112020818_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20251111000000_e20251111235959_p20251112020818_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20251111000000_e20251111235959_p20251112020818_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251111000000_e20251111235959_p20251112020818_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:04Z",
+      "bytes": 45871,
+      "sha256": "25bbe335974cabe5d7992f5274ae494e384851b7fd175c8f3ca99f91623d4f99",
+      "ymd": "20251111",
+      "events": [
+        "DST0444"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251112000000_e20251112235959_p20251113021044_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20251112000000_e20251112235959_p20251113021044_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20251112000000_e20251112235959_p20251113021044_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251112000000_e20251112235959_p20251113021044_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:05Z",
+      "bytes": 51044,
+      "sha256": "53642914745897b0b386c6d3638a1d709dc45a7b2c773faf1cd9f44587df0f2e",
+      "ymd": "20251112",
+      "events": [
+        "DST0444"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251113000000_e20251113235959_p20251114020838_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20251113000000_e20251113235959_p20251114020838_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20251113000000_e20251113235959_p20251114020838_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251113000000_e20251113235959_p20251114020838_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:05Z",
+      "bytes": 48312,
+      "sha256": "05b6faa696dfa9ffb1140cb5b86b03da5362c5bd6c79215c2f0bade7db72dbde",
+      "ymd": "20251113",
+      "events": [
+        "DST0444"
+      ]
+    },
+    {
+      "kind": "m1m",
+      "key": "DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251114000000_e20251114235959_p20251115020720_pub.nc.gz",
+      "file_path": "data/raw/ncei/daily/oe_m1m_dscovr_s20251114000000_e20251114235959_p20251115020720_pub.nc.gz",
+      "file_name": "oe_m1m_dscovr_s20251114000000_e20251114235959_p20251115020720_pub.nc.gz",
+      "url": "https://archive.data.noaa.gov/satellite-spaceweather/DSCOVR/DSCOVR/MAG/m1m/2025/11/oe_m1m_dscovr_s20251114000000_e20251114235959_p20251115020720_pub.nc.gz",
+      "downloaded_at_utc": "2026-12-23T21:35:05Z",
+      "bytes": 46627,
+      "sha256": "98897e11ca15155e31167c2d04d275eb1d5d05eb526e9057198f477a0259e76c",
+      "ymd": "20251114",
+      "events": [
+        "DST0444"
+      ]
+    }
+  ],
+  "derived_artifacts": [
+    {
+      "file_path": "data/raw/test_secondary_v120_bridge.json",
+      "sha256": "1cfef17465c6f25fdfe8c7e8d2173c1e2258f4943fa2f0925c0166fc45add246",
+      "bytes": 217288
+    },
+    {
+      "file_path": "data/raw/test_secondary_v120_eval.json",
+      "sha256": "41b0affea5146b515c1d2a3b2a8e8ef34361a2275c8528f84ab075157c3460f8",
+      "bytes": 50294
+    },
+    {
+      "file_path": "data/raw/test_secondary_v120_counterfactuals.json",
+      "sha256": "e4b2bad8d35f8da42ba8949956f8ac84bce108e9b31cf5e637494f2ce1b1dd68",
+      "bytes": 3232
+    }
+  ],
+  "holdout_existence_check": {
+    "checked_at_utc": "2026-12-23T21:35:23Z",
+    "method": "S3 ListObjectsV2 HTTP directory listing only (zero file contents downloaded)",
+    "solar1_swips_products": [
+      "SWFO/SOLAR-1/SWIPS/swips-l0b/",
+      "SWFO/SOLAR-1/SWIPS/swips-l1a/",
+      "SWFO/SOLAR-1/SWIPS/swips-l1a_science/",
+      "SWFO/SOLAR-1/SWIPS/swips-l1b/",
+      "SWFO/SOLAR-1/SWIPS/swips-l1b_science/",
+      "SWFO/SOLAR-1/SWIPS/swips-l2/",
+      "SWFO/SOLAR-1/SWIPS/swips-l2_science/",
+      "SWFO/SOLAR-1/SWIPS/swips-l3/"
+    ],
+    "solar1_mag_products": [
+      "SWFO/SOLAR-1/MAG/mag-l0b/",
+      "SWFO/SOLAR-1/MAG/mag-l1a/",
+      "SWFO/SOLAR-1/MAG/mag-l1a_science/",
+      "SWFO/SOLAR-1/MAG/mag-l1b/",
+      "SWFO/SOLAR-1/MAG/mag-l1b_science/",
+      "SWFO/SOLAR-1/MAG/mag-l2/",
+      "SWFO/SOLAR-1/MAG/mag-l2_science/",
+      "SWFO/SOLAR-1/MAG/mag-l3/",
+      "SWFO/SOLAR-1/MAG/mag-l3_science/"
+    ],
+    "events": {
+      "DST0445": {
+        "window_days": [
+          "20260118",
+          "20260119",
+          "20260120",
+          "20260121",
+          "20260122"
+        ],
+        "dscovr_f1m_days_present": 5,
+        "dscovr_m1m_days_present": 5,
+        "dscovr_days_total": 5,
+        "dscovr_f1m_by_day": {
+          "20260118": true,
+          "20260119": true,
+          "20260120": true,
+          "20260121": true,
+          "20260122": true
+        },
+        "dscovr_m1m_by_day": {
+          "20260118": true,
+          "20260119": true,
+          "20260120": true,
+          "20260121": true,
+          "20260122": true
+        },
+        "solar1_swips_days_present": 5,
+        "solar1_mag_days_present": 5,
+        "solar1_swips_by_day": {
+          "20260118": [
+            "swips-l1a_science:1",
+            "swips-l1b_science:1",
+            "swips-l2_science:1"
+          ],
+          "20260119": [
+            "swips-l1a_science:1",
+            "swips-l1b_science:1",
+            "swips-l2_science:1"
+          ],
+          "20260120": [
+            "swips-l1a_science:1",
+            "swips-l1b_science:1",
+            "swips-l2_science:1"
+          ],
+          "20260121": [
+            "swips-l1a_science:1",
+            "swips-l1b_science:1",
+            "swips-l2_science:1"
+          ],
+          "20260122": [
+            "swips-l1a_science:1",
+            "swips-l1b_science:1",
+            "swips-l2_science:1"
+          ]
+        },
+        "solar1_mag_by_day": {
+          "20260118": [
+            "mag-l1a_science:1",
+            "mag-l1b_science:1",
+            "mag-l2_science:1",
+            "mag-l3_science:1"
+          ],
+          "20260119": [
+            "mag-l1a_science:1",
+            "mag-l1b_science:1",
+            "mag-l2_science:1",
+            "mag-l3_science:1"
+          ],
+          "20260120": [
+            "mag-l1a_science:1",
+            "mag-l1b_science:1",
+            "mag-l2_science:1",
+            "mag-l3_science:1"
+          ],
+          "20260121": [
+            "mag-l1a_science:1",
+            "mag-l1b_science:1",
+            "mag-l2_science:1",
+            "mag-l3_science:1"
+          ],
+          "20260122": [
+            "mag-l1a_science:1",
+            "mag-l1b_science:1",
+            "mag-l2_science:1",
+            "mag-l3_science:1"
+          ]
+        }
+      },
+      "DST0446": {
+        "window_days": [
+          "20260321",
+          "20260322",
+          "20260323"
+        ],
+        "dscovr_f1m_days_present": 3,
+        "dscovr_m1m_days_present": 3,
+        "dscovr_days_total": 3,
+        "dscovr_f1m_by_day": {
+          "20260321": true,
+          "20260322": true,
+          "20260323": true
+        },
+        "dscovr_m1m_by_day": {
+          "20260321": true,
+          "20260322": true,
+          "20260323": true
+        },
+        "solar1_swips_days_present": 3,
+        "solar1_mag_days_present": 0,
+        "solar1_swips_by_day": {
+          "20260321": [
+            "swips-l1a_science:1",
+            "swips-l1b_science:1",
+            "swips-l2_science:1"
+          ],
+          "20260322": [
+            "swips-l1a_science:1",
+            "swips-l1b_science:1",
+            "swips-l2_science:1"
+          ],
+          "20260323": [
+            "swips-l1a_science:1",
+            "swips-l1b_science:1",
+            "swips-l2_science:1"
+          ]
+        },
+        "solar1_mag_by_day": {}
+      },
+      "DST0447": {
+        "window_days": [
+          "20260703",
+          "20260704",
+          "20260705"
+        ],
+        "dscovr_f1m_days_present": 0,
+        "dscovr_m1m_days_present": 0,
+        "dscovr_days_total": 3,
+        "dscovr_f1m_by_day": {
+          "20260703": false,
+          "20260704": false,
+          "20260705": false
+        },
+        "dscovr_m1m_by_day": {
+          "20260703": false,
+          "20260704": false,
+          "20260705": false
+        },
+        "solar1_swips_days_present": 3,
+        "solar1_mag_days_present": 3,
+        "solar1_swips_by_day": {
+          "20260703": [
+            "swips-l0b:1",
+            "swips-l1a:1",
+            "swips-l1a_science:1",
+            "swips-l1b:1",
+            "swips-l1b_science:1",
+            "swips-l2:1",
+            "swips-l2_science:1",
+            "swips-l3:1"
+          ],
+          "20260704": [
+            "swips-l0b:1",
+            "swips-l1a:1",
+            "swips-l1a_science:1",
+            "swips-l1b:1",
+            "swips-l1b_science:1",
+            "swips-l2:1",
+            "swips-l2_science:1",
+            "swips-l3:1"
+          ],
+          "20260705": [
+            "swips-l0b:1",
+            "swips-l1a:1",
+            "swips-l1a_science:1",
+            "swips-l1b:1",
+            "swips-l1b_science:1",
+            "swips-l2:1",
+            "swips-l2_science:1",
+            "swips-l3:1"
+          ]
+        },
+        "solar1_mag_by_day": {
+          "20260703": [
+            "mag-l0b:1",
+            "mag-l1a:1",
+            "mag-l1a_science:2",
+            "mag-l1b:1",
+            "mag-l1b_science:2",
+            "mag-l2:1",
+            "mag-l2_science:2",
+            "mag-l3:1",
+            "mag-l3_science:2"
+          ],
+          "20260704": [
+            "mag-l0b:1",
+            "mag-l1a:1",
+            "mag-l1a_science:2",
+            "mag-l1b:1",
+            "mag-l1b_science:2",
+            "mag-l2:1",
+            "mag-l2_science:2",
+            "mag-l3:1",
+            "mag-l3_science:2"
+          ],
+          "20260705": [
+            "mag-l0b:1",
+            "mag-l1a:1",
+            "mag-l1a_science:2",
+            "mag-l1b:1",
+            "mag-l1b_science:2",
+            "mag-l2:1",
+            "mag-l2_science:2",
+            "mag-l3:1",
+            "mag-l3_science:2"
+          ]
+        }
+      }
+    }
+  },
+  "prereg_commit_sha": "c8612db7769320b5092c0580b488ff510b5266ef",
+  "missing_daily_products": []
 }
