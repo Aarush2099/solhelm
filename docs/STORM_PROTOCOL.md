@@ -1,4 +1,4 @@
-# Solhelm — Storm Catalog & Split Protocol (v1.1.5)
+# Solhelm — Storm Catalog & Split Protocol (v1.1.6)
 
 > **Pre-registration notice (v1.1, 2026-12-22):** Pre-registered prior to any model fitting, hyperparameter tuning, or Calibration (2003–2016) / Test (2017+) data pull.
 
@@ -157,6 +157,18 @@ Committed **prior to any download or read of the Primary Test partition (`2017�
 - **Causal closed-loop dispatcher arming rules:** Consumes only the chosen policy's causal `alert_t` series (never `Y_t` or future `E`). Blockers engage on the rising edge of `alert_t` and enforce `D_min = 15 min` minimum dwell before disengaging. One arming threshold per run (`Tier 0 = 2.086`, `Tier 1 = 3.848`, sensitivity `4.300 V/km`). Switching-cost ledger records rising-edge engagements, total armed minutes, armed duty %, and false-alarm engagements (engagement episodes with no crossing within `H`).
 - **Exact AC power flow:** All Phase 5A counterfactuals and full-storm replays use exact `GridEnv.run_power_flow_with_gic` with **no `pandapower` `recycle` flag** anywhere.
 
+### 8.6 Phase 5A.2 (diagnostic) (v1.1.6)
+
+**Diagnostic only:** Does **not** alter any locked `v1.1.4` Primary Test coverage/scoreboard metric, exclusion, threshold, regime cutoff, conformal offset, `gamma`, or `D_min`. All `v1.1.4` and `v1.1.5` artifacts remain untouched; every Phase 5A.2 output is written to a **new** filename suffixed `_nh5`. Provisional Holdout (`DST0445`–`DST0447`) remains sealed.
+
+- **Causal `nan_hold` rule (applied identically to every policy — Naive, Marginal, Solhelm):** Added `nan_hold_min: int = 5` to the dwell controller using only data at timestamps `<= t`:
+  - If **armed** and `alert_t` is `NaN` (telemetry gap), remain armed while the consecutive-`NaN` run length is `<= nan_hold_min`. Once it reaches `nan_hold_min + 1`, treat the input as `alert_t = 0` and de-arm normally once `D_min = 15 min` dwell has expired.
+  - If **disarmed** and `alert_t` is `NaN`, remain disarmed (a `NaN` never arms a blocker).
+  - A held minute counts toward armed minutes and duty %, and never creates a new rising edge.
+  - `nan_hold_min = 0` reproduces the exact `v1.1.5` behavior (including `63` Solhelm switches on `DST0429` at Tier 0).
+- **Transformer-targeted fleet rule (`T2`, `T3`):** Candidates are restricted strictly to substations hosting HV transformers on `case24_ieee_rts`. Rank those candidate substations by unblocked unit-`E` (`1.0 V/km`) `max` over northward (`0°`) and eastward (`90°`) fields of the maximum `|I_eff|` (A/phase) among the transformers at each substation (`k_ref = 0.92`, `split = True`). `T2` = top 2 transformer substations; `T3` = all 3 transformer substations. All other substations stay normally grounded. Naive topology-only fleets `K2/K3` (`(20, 15)` / `(20, 15, 17)`) are re-run under identical `nan_hold_min = 5` for apples-to-apples comparison.
+- **AC power-flow solver settings:** Exact `GridEnv.run_power_flow_with_gic` with **no `pandapower` `recycle`**, `algorithm = "nr"`, `max_iteration = 100`, **warm-started** from the previous converged step (previous `E` step in sweeps; previous minute within each storm run — parallelized across runs, never within a single run).
+
 ## 9. Reporting
 
 Raw file integrity is verified against the manifest; source-to-raw fidelity is not independently verified for the pilot.
@@ -173,3 +185,4 @@ Raw file integrity is verified against the manifest; source-to-raw fidelity is n
 - **v1.1.3 (2026-12-23, pre-registered prior to Calibration Mondrian/ACI evaluation):** updated §3.1 with live Wind `WI_OR_PRE` ephemeris verification (`194.1 R_E` min in `cal_44_summary.json`) and `AC_H0_MFI` missing `Q_FLAG` documentation (`0` extra non-fill bins flagged across 54 Training CDF flag files); added §8.3 pre-registering Storm-Regime (Mondrian) Log-Space CQR (`qhat_0.95` causal cutoffs locked at `(0.5, 1.5) V/km` after Training-OOF bin check) and Mondrian + Online ACI (strict `H`-step delay, `alpha_t in [0.005, 0.30]`, primary `gamma = 0.02`, sensitivity `gamma in {0.01, 0.05}`), retaining Marginal Log-Space CQR as an explicit ablation, evaluated via 5-fold event-grouped cross-calibration (`seed = 42`) across the 40 PASS Calibration storms.
 - **v1.1.4 (2026-12-23, pre-unseal lock committed prior to any Test download):** added §8.4 locking Primary Policy as Static Mondrian Log-Space CQR `q95` with frozen full-40 `s1` offsets (`H=30`: `+0.014081 / +0.042880 / +0.302186`; `H=60`: `+0.027217 / +0.029967 / +0.282448`), comparison suite, full 10-threshold tier ladder (`2.086`–`15.500 V/km`), per-variable unshifted L1 source priority for 2017–2025 (`DSCOVR_H1_FC` ending `2019-06-27`), and post-unseal deviation rule; added `Test first opened (UTC)` field to §5. Provisional Holdout (`DST0445`–`DST0447`) remains sealed.
 - **v1.1.5 (2026-12-23, diagnostic post-Test; does not alter locked v1.1.4 metrics):** added §8.5 specifying Phase 5A corrected lead-time definition, topology-only `K=2/K=3` partial-blocker fleet selection (`max(|GIC_N|, |GIC_E|)` at unit `E = 1 V/km`), causal `D_min = 15 min` dispatcher arming rules and switching-cost ledger, and exact `GridEnv` AC power flow (no `pandapower` `recycle`).
+- **v1.1.6 (2026-12-23, diagnostic post-Test; does not alter locked v1.1.4 metrics):** added §8.6 specifying Phase 5A.2 causal `nan_hold_min = 5` rule (applied identically to Naive, Marginal, Solhelm), transformer-targeted fleets `T2`/`T3`, and deterministic warm-start NR solver settings (`max_iteration = 100`, no `pandapower` `recycle`).
