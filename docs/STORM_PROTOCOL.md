@@ -1,4 +1,4 @@
-# Solhelm — Storm Catalog & Split Protocol (v1.1.1)
+# Solhelm — Storm Catalog & Split Protocol (v1.1.2)
 
 > **Pre-registration notice (v1.1, 2026-12-22):** Pre-registered prior to any model fitting, hyperparameter tuning, or Calibration (2003–2016) / Test (2017+) data pull.
 
@@ -67,6 +67,33 @@ Locked benchmark grid: `case24_ieee_rts` (`k_ref_500kv = 0.92 MVAR/A`, `r_ground
 - Forecasters are trained on continuous peak geoelectric field targets `Y_t = max_{tau in (t, t+H]} |E(tau)|` (primary horizon `H = 30 min`, parameterized for `H = 60 min`) across the 48 passing Training storms (1998–2002).
 - Because the forecaster outputs a continuous upper prediction bound `U_hat_t(alpha)` in V/km, **all three tiers (Tier 0, Tier 1, Tier 2) are scored from one unified model without retraining**, using the locked chronological splits in §5.
 
+
+## 8. Phase 3B Conformal Calibration & Causal Alert Controller (v1.1.2)
+
+Pre-registered prior to pulling or inspecting the Calibration (2003–2016) or Test (2017+) partitions.
+
+### 8.1 Split CQR Variants (One-Sided Upper Calibration)
+
+Both variants calibrate the raw LightGBM upper quantile heads `qhat_{1-alpha}(X_t)` for `alpha in {0.10, 0.05}` (`q90`, `q95`), evaluated at both `stride = 1` (all valid Calibration minutes) and diagnostic `stride = H` (non-overlapping `H`-minute blocks to quantify temporal autocorrelation). The finite-sample conformal quantile uses `ceil((n + 1)(1 - alpha)) / n` (returning `+inf` if `> 1`):
+
+1. **Additive Split CQR (raw V/km):**
+   - Calibration nonconformity score: `s_i = Y_i - qhat_{1-alpha}(X_i)`
+   - Calibrated upper bound: `U_hat_t(alpha) = max(qhat_{1-alpha}(X_t) + delta_raw, 0)`
+2. **Log-Space (Multiplicative) Split CQR (primary candidate):**
+   - Calibration nonconformity score: `s_tilde_i = log(1 + Y_i) - log(1 + qhat_{1-alpha}(X_i))`
+   - Calibrated upper bound: `U_hat_t(alpha) = max((1 + qhat_{1-alpha}(X_t)) * exp(delta_log) - 1, 0)`
+
+### 8.2 Causal Alert Controller (`src/solhelm/control/`) & Baselines
+
+- **Hysteresis / minimum dwell time:** `D_min = 15 min` once an alert turns on (`u_t = 1`), preventing minute-to-minute chatter.
+- **Evaluated policies on Calibration:**
+  1. `Do Nothing` (`u_t = 0` always)
+  2. `Naive Threshold` (swept across fixed cutoffs `tau` on raw `|E(t)|` and on raw `qhat_{0.50}(X_t)` to trace a fair Pareto frontier)
+  3. `Uncalibrated LightGBM` (`q90` / `q95` directly vs. tier threshold)
+  4. `Additive Split CQR` (`U_hat_t^{raw}(alpha)` vs. tier threshold)
+  5. `Log-Space Split CQR` (`U_hat_t^{log}(alpha)` vs. tier threshold)
+- All policies are evaluated across Tier 0 (`2.086 V/km`), Tier 1 (`6.258 / 3.848 V/km`), and Tier 2 (`6.9 / 5.4 V/km`) at `k_ref = 0.92` (plus sensitivity bracket) by counting **missed crossings** and **false-alarm episodes**.
+
 ## 9. Reporting
 
 Raw file integrity is verified against the manifest; source-to-raw fidelity is not independently verified for the pilot.
@@ -79,3 +106,4 @@ Raw file integrity is verified against the manifest; source-to-raw fidelity is n
 - **v1.0.4 (`6264718`, committed `2026-12-21T20:02:03Z` / original IST `2026-12-22T01:32:03+05:30`, prospective; pre-registered before any second event):** kept `v_sw >= 85%` unchanged and documented its relationship to the `64 s` SWE cadence ceiling (`60 s / Δt_native = 93.75%`, `85% ≈ 0.907 × 93.75%`); defined the post-onset audit period as `[onset_utc, window_end_utc]` prospectively for events committed on or after `2026-12-22` (with `DST0319` reported under both definitions); documented fill/invalid exclusion (`v <= -1.0e30` for any variable, covering documented `-1.0e31`, or `Np <= 0` or `Vp <= 0`). DST0319 was analyzed under v1.0.3 and reported under both definitions in v1.0.4; it is not a v1.0.4 result.
 - **v1.1 (2026-12-22, pre-registered before any modeling or Calibration/Test pull):** formally added §3.2 SuperMAG OTT `>= 90%` completeness floor over the full `±24 h` padded window after `|·| >= 99999` sentinel masking (locking ACE-era training set at 48 PASS / 6 FAIL: `DST0370` excluded on OTT 88.55%, plus 5 `v_sw < 85%` exclusions under §3.1); added §6–§7 two-tier alert thresholds combining Tier 1 NERC TPL-007-4 (`|I_eff| >= 75 A/phase` = `225 A` neutral; exact `case24_ieee_rts` `E_75A = 6.258 V/km` for `split = True`, `3.848 V/km` for `split = False`) with locked Tier 2 voltage thresholds (`V_min < 0.92 / 0.90 p.u.`).
 - **v1.1.1 (2026-12-22, pre-registered clarification before Phase 3A training):** refined §6–§7 into three accurately named per-phase tiers — Tier 0 Operational Advisory (`25 A/phase` = `75 A` neutral: `2.086 / 1.283 V/km`), Tier 1 NERC TPL-007-4 Thermal (`75 A/phase` = `225 A` neutral: `6.258 / 3.848 V/km`), and Tier 2 Bulk Voltage (`V_min < 0.92 / 0.90 p.u.`: `6.9 / 11.1 V/km` split=True, `5.4 / 8.8 V/km` split=False) — and noted that one unified continuous `U_hat_t(alpha)` forecaster scores all three tiers without retraining.
+- **v1.1.2 (2026-12-23, pre-registered prior to Calibration pull):** added §8 pre-registering one-sided Additive Split CQR and primary Log-Space (Multiplicative) Split CQR at `alpha in {0.10, 0.05}` (`stride = 1` and diagnostic `stride = H`), plus the causal alert controller (`D_min = 15 min` dwell) and five Calibration baselines (`Do Nothing`, `Naive Threshold` Pareto sweep on `|E(t)|` and `q50`, `Uncalibrated q90/q95`, `Additive CQR`, `Log-Space CQR`).
