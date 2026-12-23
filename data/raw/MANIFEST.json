@@ -7883,5 +7883,91 @@
       "sha256": "76c1155a9b50a2d209cc9deebb82053106825ea6452d96ffa7111d8bebcc8a6b",
       "bytes": 8213
     }
+  },
+  "phase5a_artifacts": {
+    "protocol_version": "v1.1.5",
+    "generated_at_utc": "2026-12-23T14:27:30Z",
+    "files": [
+      {
+        "file_path": "data/raw/test_spotlight_leadtime_v2.json",
+        "sha256": "98c9a7b5a60c3e19c7393be1aac886866d3d13f6ea20adf0c7033673f060e97c",
+        "bytes": 1846
+      },
+      {
+        "file_path": "data/raw/demo/DST0429_k0.92_split1_K2.csv",
+        "sha256": "66e8748cc5cd245e7ebecd45932db0d766236cc33f46adcdca09ad055904a39e",
+        "bytes": 1618660
+      },
+      {
+        "file_path": "data/raw/demo/DST0429_k0.92_split1_K3.csv",
+        "sha256": "8ece6c5e0143297cd29ca265a421ab29e9cd4c5a6dc96929ca2570c3844edd39",
+        "bytes": 1618538
+      },
+      {
+        "file_path": "data/raw/demo/DST0429_k1.18_split0_K2.csv",
+        "sha256": "46a1bc74dc35d19684df7fee8f21196b0b67d7f87f80991873087689f30c57c2",
+        "bytes": 1615580
+      },
+      {
+        "file_path": "data/raw/demo/DST0429_k1.18_split0_K3.csv",
+        "sha256": "18ab054437785720bf8adf5a0de83fffa41ea91e45f6b1a352b426fbae366d6b",
+        "bytes": 1615671
+      },
+      {
+        "file_path": "data/raw/demo/DST0423_k0.92_split1_K2.csv",
+        "sha256": "4fa578f858279e5814eed0aa9874d85aa14e9f463ef679c1920d2a18b4ff9669",
+        "bytes": 1113554
+      },
+      {
+        "file_path": "data/raw/demo/DST0423_k0.92_split1_K3.csv",
+        "sha256": "0fa8d5e1a1e7cb865b7aacf3419fed05824c256196d79b0a032fad6d1aaa26d1",
+        "bytes": 1113528
+      },
+      {
+        "file_path": "data/raw/demo/DST0423_k1.18_split0_K2.csv",
+        "sha256": "b75e9301affa90a27177ee932832e533f74bed39023edcad1e1f96fee3f364dc",
+        "bytes": 1110868
+      },
+      {
+        "file_path": "data/raw/demo/DST0423_k1.18_split0_K3.csv",
+        "sha256": "b9d81102b71a2aaf0f18899685d8d666af5b5d864f00ab8aceeccb5413656074",
+        "bytes": 1110852
+      },
+      {
+        "file_path": "data/raw/demo/DST0422_k0.92_split1_K2.csv",
+        "sha256": "fc04e5a2731ba9717e6f26724c76b0ac8727e88f83d90a6a51b16cf2a7b4f578",
+        "bytes": 921229
+      },
+      {
+        "file_path": "data/raw/demo/DST0422_k0.92_split1_K3.csv",
+        "sha256": "c11c041ccf44e870978fd053e7a4d12a827bfd48e07ab6e4276c58435dc661a8",
+        "bytes": 921212
+      },
+      {
+        "file_path": "data/raw/demo/DST0422_k1.18_split0_K2.csv",
+        "sha256": "43c70a2d7ecba72d77292b503f39f13d5c622bb4ac6316315b343cfee3504c8d",
+        "bytes": 918812
+      },
+      {
+        "file_path": "data/raw/demo/DST0422_k1.18_split0_K3.csv",
+        "sha256": "dd74fd26ec2912de19acf80c894201cc5f04202b570ee5d6410d0ac650b93d00",
+        "bytes": 918807
+      },
+      {
+        "file_path": "data/raw/demo/DST0429_peak_bus_voltages_long.csv",
+        "sha256": "23c10be460ee8545032801acef3d51b6c82726de9b4c7aa08ec35fbbda80a9da",
+        "bytes": 1944657
+      },
+      {
+        "file_path": "data/raw/demo/DST0429_peak_substation_gic_long.csv",
+        "sha256": "99674f29d7423e55f53e6342c6a44573bc38f86ef8c8087824796ddcacbcfcbb",
+        "bytes": 1976111
+      },
+      {
+        "file_path": "data/raw/demo/summary.json",
+        "sha256": "2ad3c826bcfeb96ecace4a89d1964bb9e564b96eea7efb8c461d649b39c5d092",
+        "bytes": 57225
+      }
+    ]
   }
 }
