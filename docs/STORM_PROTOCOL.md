@@ -1,4 +1,4 @@
-# Solhelm — Storm Catalog & Split Protocol (v1.1.3)
+# Solhelm — Storm Catalog & Split Protocol (v1.1.4)
 
 > **Pre-registration notice (v1.1, 2026-12-22):** Pre-registered prior to any model fitting, hyperparameter tuning, or Calibration (2003–2016) / Test (2017+) data pull.
 
@@ -45,6 +45,8 @@ Defined strictly by event `onset_utc` from the Dst catalog (no L1, SuperMAG, or 
 | `test` (primary) | `[2017-01-01T00:00:00Z, 2025-12-21T19:18:05Z)` | 28 |
 | `test` (provisional, held out) | `>= 2025-12-21T19:18:05Z` | 3 |
 | **Total** | `1957–2026` | **447** |
+
+- **Test first opened (UTC):** `<TO_BE_FILLED_ON_FIRST_TEST_DOWNLOAD>`
 
 The held-out set is provisional. All held-out Dst values carry `dst_quality = 10` at retrieval. Results on this set will be recomputed when the Dst record is finalized, and the finalized values will be reported alongside.
 
@@ -124,6 +126,28 @@ Pre-registered prior to computing any Calibration Mondrian or ACI offsets, using
    - Final full-40-storm locked offsets `delta_{log,r}` at `stride = 1` and diagnostic `stride = 30` (with `n_r`) are saved to gitignored artifacts with SHA-256 recorded in `data/raw/MANIFEST.json`, ready to freeze before Test (2017–2025).
    - Alert controller remains `D_min = 15 min` dwell (`src/solhelm/control/alert_controller.py`).
 
+### 8.4 Pre-Unseal Test Evaluation Lock (v1.1.4)
+
+Committed **prior to any download or read of the Primary Test partition (`2017–2025`, `DST0417`–`DST0444`)**. Provisional Holdout (`DST0445`–`DST0447`, `onset_utc >= 2025-12-21T19:18:05Z`) remains strictly sealed (zero downloads, zero reads).
+
+- **Primary policy:** Static **Mondrian Log-Space CQR `q95`** using the frozen full-40 Calibration `stride = 1` offsets (no refitting, no recalibration, no cutoff/parameter changes after Test opens; regime cutoffs locked at `(0.5, 1.5) V/km`; `D_min = 15 min` dwell):
+  - **`H = 30` (primary):** `R0_Quiet = +0.014081`, `R1_Elevated = +0.042880`, `R2_Storm = +0.302186`
+  - **`H = 60` (ablation):** `R0_Quiet = +0.027217`, `R1_Elevated = +0.029967`, `R2_Storm = +0.282448`
+  - Artifact provenance: `data/raw/phase3c_locked_offsets.json` (SHA-256 `afd742961512f7fb2896a8f6045db7f0a8436b252f808fa880064dfaba28a9f5`) and `data/raw/phase3c_cal_scores_h{30,60}.npz` (recorded in `data/raw/MANIFEST.json`).
+- **Comparison suite (scored identically across all PASS Test storms):**
+  1. `Do Nothing`
+  2. Primary naive baselines: `Naive |E| >= 0.5 × thr` and `Naive q50 >= 0.5 × thr` (full multiplier sweep `1.0 / 0.5 / 0.25` for `|E|` and `1.0 / 0.5 / 0.35` for `q50` reported for Pareto context)
+  3. `Raw LGB q90` and `Raw LGB q95`
+  4. `Marginal LogCQR q95` (ablation, frozen full-40 `s1` offset)
+  5. `Mondrian LogCQR q90` (sensitivity, frozen full-40 `s1` offsets)
+  6. `Mondrian+ACI q95 (gamma = 0.02)` (ablation, frozen full-40 `s1` score pools, `alpha_t in [0.005, 0.30]`, strict `H`-step timestamp delay)
+- **Full tier ladder (`V/km`, `D_min = 15 min` dwell):** `2.086`, `3.848`, `4.300`, `5.400`, `6.258`, `6.900`, `8.800`, `9.600`, `11.100`, `15.500`. Report both **episode-level** (`miss_ep/tot`, `FA_ep/tot_alert`, `duty%`) and **minute-level** missed crossings (`miss_min/tot_min`), consistent with §7.1–§7.2.
+- **Per-variable unshifted L1 source priority (2017–2025; `DSCOVR_H1_FC` ends `2019-06-27T23:58:59Z`):**
+  - **Magnetic field (`B_x, B_y, B_z` GSM):** `DSCOVR_H0_MAG` (rotated GSE→GSM via Hapgood/Russell dipole transform, `FLAG1 == 0`) → `AC_H0_MFI` (`BGSM`) → `WI_H0_MFI@0` (`BGSM`).
+  - **Plasma (`V_sw, N_p`):** `DSCOVR_H1_FC` (`DQF == 0`, speed `|V_GSE|`, available only through `2019-06-27`) → `AC_H0_SWE` (`Np, Vp`) → `WI_H1_SWE` (`Proton_V_nonlin, Proton_Np_nonlin`, `fit_flag` valid).
+  - **Wind ephemeris gate:** Wind data allowed **only** when live `WI_OR_PRE` satisfies `X_GSE_RE = GSE_POS[0] / 6371.2 >= 150.0 R_E`. Mixing sources across variables within the same minute is allowed strictly per this priority order; per-storm source shares are logged for both magnetic field and plasma separately.
+- **Bug/deviation rule:** After the first Test file is downloaded, if a bug is discovered, do **not** silently fix and re-score; document the deviation and, if a fix is unavoidable, report original and fixed results side by side.
+
 ## 9. Reporting
 
 Raw file integrity is verified against the manifest; source-to-raw fidelity is not independently verified for the pilot.
@@ -138,3 +162,4 @@ Raw file integrity is verified against the manifest; source-to-raw fidelity is n
 - **v1.1.1 (2026-12-22, pre-registered clarification before Phase 3A training):** refined §6–§7 into three accurately named per-phase tiers — Tier 0 Operational Advisory (`25 A/phase` = `75 A` neutral: `2.086 / 1.283 V/km`), Tier 1 NERC TPL-007-4 Thermal (`75 A/phase` = `225 A` neutral: `6.258 / 3.848 V/km`), and Tier 2 Bulk Voltage (`V_min < 0.92 / 0.90 p.u.`: `6.9 / 11.1 V/km` split=True, `5.4 / 8.8 V/km` split=False) — and noted that one unified continuous `U_hat_t(alpha)` forecaster scores all three tiers without retraining.
 - **v1.1.2 (2026-12-23, pre-registered prior to Calibration pull):** added §8 pre-registering one-sided Additive Split CQR and primary Log-Space (Multiplicative) Split CQR at `alpha in {0.10, 0.05}` (`stride = 1` and diagnostic `stride = H`), plus the causal alert controller (`D_min = 15 min` dwell) and five Calibration baselines (`Do Nothing`, `Naive Threshold` Pareto sweep on `|E(t)|` and `q50`, `Uncalibrated q90/q95`, `Additive CQR`, `Log-Space CQR`).
 - **v1.1.3 (2026-12-23, pre-registered prior to Calibration Mondrian/ACI evaluation):** updated §3.1 with live Wind `WI_OR_PRE` ephemeris verification (`194.1 R_E` min in `cal_44_summary.json`) and `AC_H0_MFI` missing `Q_FLAG` documentation (`0` extra non-fill bins flagged across 54 Training CDF flag files); added §8.3 pre-registering Storm-Regime (Mondrian) Log-Space CQR (`qhat_0.95` causal cutoffs locked at `(0.5, 1.5) V/km` after Training-OOF bin check) and Mondrian + Online ACI (strict `H`-step delay, `alpha_t in [0.005, 0.30]`, primary `gamma = 0.02`, sensitivity `gamma in {0.01, 0.05}`), retaining Marginal Log-Space CQR as an explicit ablation, evaluated via 5-fold event-grouped cross-calibration (`seed = 42`) across the 40 PASS Calibration storms.
+- **v1.1.4 (2026-12-23, pre-unseal lock committed prior to any Test download):** added §8.4 locking Primary Policy as Static Mondrian Log-Space CQR `q95` with frozen full-40 `s1` offsets (`H=30`: `+0.014081 / +0.042880 / +0.302186`; `H=60`: `+0.027217 / +0.029967 / +0.282448`), comparison suite, full 10-threshold tier ladder (`2.086`–`15.500 V/km`), per-variable unshifted L1 source priority for 2017–2025 (`DSCOVR_H1_FC` ending `2019-06-27`), and post-unseal deviation rule; added `Test first opened (UTC)` field to §5. Provisional Holdout (`DST0445`–`DST0447`) remains sealed.
