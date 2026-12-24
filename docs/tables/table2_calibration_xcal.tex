@@ -1,0 +1,22 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Calibration 5-fold cross-calibration (40 storms, 2003-2016) empirical coverage across regimes and tail (Y >= 2.086 V/km).}
+\label{tab:calibration_xcal}
+\begin{tabular}{llrrrrrr}
+\toprule
+Horizon & Policy & Marginal \% & R0 Quiet \% & R1 Elevated \% & R2 Storm \% & Tail $\ge$2.086 \% & n\_inf \\
+\midrule
+H=30 & Raw q95 & 91.90\% & 92.11\% & 93.43\% & 82.72\% & 28.79\% & 0 \\
+H=30 & Marginal LogCQR q95 & 95.00\% & 95.91\% & 94.37\% & 83.82\% & 31.10\% & 0 \\
+H=30 & Mondrian LogCQR q90 & 89.89\% & 89.99\% & 90.04\% & 87.71\% & 41.88\% & 0 \\
+H=30 & Mondrian LogCQR q95 & 94.93\% & 94.99\% & 95.01\% & 93.68\% & 64.67\% & 0 \\
+H=30 & Mondrian+ACI q95 (γ=0.02) & 90.23\% & 90.15\% & 90.52\% & 90.30\% & 57.43\% & 0 \\
+H=60 & Raw q95 & 91.58\% & 91.58\% & 93.31\% & 85.40\% & 41.61\% & 0 \\
+H=60 & Marginal LogCQR q95 & 95.01\% & 95.73\% & 95.32\% & 87.05\% & 46.63\% & 0 \\
+H=60 & Mondrian LogCQR q90 & 89.73\% & 89.95\% & 89.88\% & 87.14\% & 46.63\% & 0 \\
+H=60 & Mondrian LogCQR q95 & 94.95\% & 95.05\% & 94.86\% & 94.36\% & 72.80\% & 0 \\
+H=60 & Mondrian+ACI q95 (γ=0.02) & 87.70\% & 87.46\% & 87.54\% & 90.51\% & 61.40\% & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

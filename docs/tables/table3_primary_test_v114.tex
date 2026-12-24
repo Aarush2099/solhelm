@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Locked v1.1.4 Primary Test (14 PASS / 14 FAIL) empirical coverage across regimes and tail (Y >= 2.086 V/km).}
+\label{tab:primary_test_v114}
+\begin{tabular}{llrrrrrr}
+\toprule
+Horizon & Policy & Marginal \% & R0 Quiet \% & R1 Elevated \% & R2 Storm \% & Tail $\ge$2.086 \% & n\_inf \\
+\midrule
+H=30 & Raw q90 & 87.64\% & 88.92\% & 87.89\% & 69.62\% & 27.60\% & 0 \\
+H=30 & Raw q95 & 92.00\% & 93.14\% & 91.90\% & 77.10\% & 38.71\% & 0 \\
+H=30 & Marginal LogCQR q95 & 94.99\% & 96.74\% & 92.90\% & 78.78\% & 42.47\% & 0 \\
+H=30 & Mondrian LogCQR q90 & 91.13\% & 91.82\% & 89.79\% & 86.64\% & 60.39\% & 0 \\
+H=30 & Mondrian LogCQR q95 (PRIM) & 95.27\% & 95.85\% & 93.32\% & 94.27\% & 78.32\% & 0 \\
+H=30 & Mondrian+ACI q95 (γ=0.02) & 90.71\% & 91.06\% & 89.09\% & 91.60\% & 72.94\% & 0 \\
+H=60 & Raw q90 & 86.48\% & 88.40\% & 86.20\% & 67.94\% & 32.21\% & 0 \\
+H=60 & Raw q95 & 91.92\% & 93.81\% & 91.53\% & 74.03\% & 38.70\% & 0 \\
+H=60 & Marginal LogCQR q95 & 94.49\% & 96.84\% & 92.69\% & 77.02\% & 43.45\% & 0 \\
+H=60 & Mondrian LogCQR q90 & 90.95\% & 92.43\% & 88.11\% & 86.03\% & 60.80\% & 0 \\
+H=60 & Mondrian LogCQR q95 (PRIM) & 95.28\% & 96.23\% & 92.47\% & 95.75\% & 78.90\% & 0 \\
+H=60 & Mondrian+ACI q95 (γ=0.02) & 88.95\% & 90.06\% & 85.87\% & 88.76\% & 67.67\% & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}

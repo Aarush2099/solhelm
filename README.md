@@ -18,8 +18,11 @@ uv pip install -r requirements.txt
 # Run the physics voltage-collapse smoke test on case24_ieee_rts
 python scripts/smoke_test_grid.py
 
+# Regenerate all 6 publication figures, master tables (MD + LaTeX), and reports (read-only)
+python scripts/reproduce.py   # or: make reproduce
+
 # Run the automated verification suite
-pytest -v
+pytest -v                     # or: make test
 ```
 
 ## Repository Layout

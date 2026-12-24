@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\small
+\caption{Training 5-fold group cross-validation (H=30 min, 48 storms, 140204 rows): LightGBM vs. persistence pinball loss and raw empirical coverage.}
+\label{tab:training_cv}
+\begin{tabular}{lrrrrrr}
+\toprule
+Quantile & LGBM Pinball (All) & Pers. Pinball (All) & LGBM Pinball ($\ge$1.0) & Pers. Pinball ($\ge$1.0) & LGBM Cov (All) & LGBM Cov ($\ge$2.086) \\
+\midrule
+q50 & 0.0419 & 0.0665 & 0.3928 & 0.6110 & — & — \\
+q90 & 0.0348 & 0.1180 & 0.4556 & 1.0888 & 83.96\% & 24.03\% \\
+q95 & 0.0267 & 0.1244 & 0.3914 & 1.1485 & 89.77\% & 32.38\% \\
+\bottomrule
+\end{tabular}
+\end{table}
