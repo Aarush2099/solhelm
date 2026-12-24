@@ -1,10 +1,71 @@
 # Solhelm
 
-Leak-free geomagnetic disturbance (GMD) forecasting, causal physics coupling, and conformal DC-blocker switching control on synthetic IEEE transmission networks.
+> **Research Prototype — Not for Operational Grid Control.**
+> Solhelm is an academic research codebase and replay demonstration built on a **synthetic test network** (`case24_ieee_rts`). Power-system counterfactuals assume a resistive uniform `1e-4 S/m` earth (with NERC TPL-007-4 Quebec 1D layered-earth sensitivity reported alongside it; under the Quebec 1D model `DST0429` does not cross danger thresholds on `case24_ieee_rts`). Thermal results are **illustrative delta-only parameter sweeps** for a generic large power transformer (not OEM curves or utility warranties). **Provisional Holdout events (`DST0445`–`DST0447`) remain sealed** with zero content downloaded or read.
 
-See [`docs/MATH_SPEC.md`](docs/MATH_SPEC.md) for the complete technical and mathematical specification, and [`AGENTS.md`](AGENTS.md) for engineering invariants.
+Leak-free geomagnetic disturbance (GMD) forecasting, regime-conditional (Mondrian) log-space conformal prediction, causal DC-blocker switching control, and physics-realism sensitivity analyses.
 
-## Environment Setup (Python 3.12)
+---
+
+## Visual Showcase
+
+### Storm Replay Dashboard (Synthetic `case24_ieee_rts`, May 2024 Gannon `DST0429` Peak `02:06 UTC`)
+
+| Solhelm Mondrian q95 (T3 Fleet, `3.848 V/km`) | Do Nothing (Unblocked Counterfactual) |
+| :---: | :---: |
+| ![Solhelm Armed at Gannon 02:06Z](docs/assets/01_gannon_hero_0206Z_solhelm.png) | ![Do Nothing at Gannon 02:06Z](docs/assets/02_gannon_hero_0206Z_donothing.png) |
+
+| Naive Placement KCL Trap (`K3` Non-Transformer Buses `16, 18, 21`) |
+| :---: |
+| ![Naive Placement KCL Trap](docs/assets/04_naive_kcl_trap.png) |
+
+### Key Publication Figures
+
+![Figure 1 — The Quiet-Minute Trap: Regime & Tail Coverage Collapse](docs/figures/fig1_quiet_minute_trap.png)
+
+![Figure 3 — May 2024 Gannon G5 Closed-Loop Case Study](docs/figures/fig3_gannon_closed_loop.png)
+
+All 6 figures (300 DPI PNG + vector SVG) live under [`docs/figures/`](docs/figures/).
+
+---
+
+## Headline Results (Strictly Side-by-Side — Never Merged)
+
+Values below are copied verbatim from the auto-generated [`docs/RESULTS_TABLES.md`](docs/RESULTS_TABLES.md) (SHA-256 verified JSON artifacts).
+
+| Metric | Locked `v1.1.4` Primary Test (`CDAWeb`) | Pre-Registered `v1.2.0` Secondary (`NCEI DSCOVR`) |
+| --- | ---: | ---: |
+| Storm Events (`PASS / FAIL`) | `14 / 14` (of `28`) | `7 / 7` (of `14`) |
+| Valid Rows (`H=30` / `H=60`) | `23,462` / `23,288` | `22,517` / `22,316` |
+| Tail Rows `Y ≥ 2.086 V/km` (`H=30` / `H=60`) | `558` (`2` storms) / `801` (`2` storms) | `40` (`1` storm) / `69` (`1` storm) |
+| **Mondrian LogCQR q95** Marginal Coverage (`H=30` / `H=60`) | `95.27%` / `95.28%` | `96.17%` / `96.28%` |
+| **Mondrian LogCQR q95** `R2` Storm Coverage (`H=30` / `H=60`) | `94.27%` / `95.75%` | `74.29%` / `90.57%` |
+| **Mondrian LogCQR q95** Tail Coverage (`H=30` / `H=60`) | `78.32%` / `78.90%` | `15.00%` / `10.14%` |
+| Marginal LogCQR q95 Tail Coverage (ablation, `H=30` / `H=60`) | `42.47%` / `43.45%` | `10.00%` / `8.70%` |
+| Closed-Loop `DST0429` (`T3`, `3.848 V/km`, `k=1.18, s=F, nh=5`) | `105.75 → 59.40 A/ph`, `2 → 0` min `<0.92 p.u.` | — |
+| Closed-Loop `DST0432` (`T3`, `3.848 V/km`, `k=1.18, s=F, nh=5`) | — | `87.78 → 42.35 A/ph`, `1 → 0` min `<0.92 p.u.` |
+
+**Phase 7B.1 Physics Realism (`DST0429` May 2024 Gannon):**
+- Under the converged `256`-tap **NERC TPL-007-4 Quebec 1D** reference earth, peak `|E|` is `1.496 V/km` (`ratio = 0.1924×` vs. uniform `1e-4 S/m` peak `7.776 V/km`, `r(|E|) = 0.9496`), and `case24_ieee_rts` does **not** reach danger thresholds (`Do Nothing` peaks at `20.30 A/ph`, `V_min = 0.946110 p.u.` at `k=1.18`).
+- Uniform `1e-4 S/m` represents a **`5.197×` resistive worst-case stress scenario** relative to Quebec 1D (`75 A/ph` at `3.695×`, `V_min < 0.92 p.u.` at `4.582×` at `k_ref=1.18, split=F`).
+- Illustrative generic LPT thermal delta (`DST0429 T3`, `3.848 V/km`, assumed `slope=0.75 °C/(A/ph), τ=5.0 min`): `Δ Peak Θ_H = -17.31 °C` (Solhelm − Do Nothing); Naive `K3` (`2.086 V/km`): `+0.67 °C`.
+
+---
+
+## Documentation Index
+
+- [`docs/STORM_PROTOCOL.md`](docs/STORM_PROTOCOL.md) — Protocol locks (`v1.1.0`–`v1.1.6`)
+- [`docs/MATH_SPEC.md`](docs/MATH_SPEC.md) — Mathematical & physics specification
+- [`docs/PREREG_v1.2.0.md`](docs/PREREG_v1.2.0.md) (+ [`.ots`](docs/PREREG_v1.2.0.md.ots) OpenTimestamps proof) — Pre-registration for Secondary Evaluation `v1.2.0`
+- [`docs/SECONDARY_EVAL_v1.2.0.md`](docs/SECONDARY_EVAL_v1.2.0.md) — Bridge Check & `v1.2.0` Secondary Evaluation report
+- [`docs/PHYSICS_REALISM.md`](docs/PHYSICS_REALISM.md) — Phase 7B.1 layered-earth, geology threshold & delta-only thermal report
+- [`docs/RESULTS_TABLES.md`](docs/RESULTS_TABLES.md) — Auto-generated Master Results Pack (plus LaTeX fragments in [`docs/tables/`](docs/tables/))
+
+---
+
+## Quickstart
+
+### Environment Setup (Python 3.12)
 
 ```powershell
 uv venv --python 3.12
@@ -12,114 +73,43 @@ uv venv --python 3.12
 uv pip install -r requirements.txt
 ```
 
-## Quick Commands
+### Reproduce Figures, Tables & Reports (Read-Only)
+
+Requires the local `data/raw/` artifacts referenced in `data/raw/MANIFEST.json` and `data/raw/ncei/MANIFEST_ncei.json` (raw telemetry is git-ignored).
 
 ```powershell
-# Run the physics voltage-collapse smoke test on case24_ieee_rts
-python scripts/smoke_test_grid.py
-
-# Regenerate all 6 publication figures, master tables (MD + LaTeX), and reports (read-only)
 python scripts/reproduce.py   # or: make reproduce
+```
 
-# Run the automated verification suite
+This verifies SHA-256 hashes of all locked manifest artifacts, regenerates all 6 figures (`docs/figures/`), `docs/RESULTS_TABLES.md`, `docs/tables/*.tex`, `docs/SECONDARY_EVAL_v1.2.0.md`, and `docs/PHYSICS_REALISM.md` (v2).
+
+### Run the Test Suite
+
+```powershell
 pytest -v                     # or: make test
 ```
 
-## Repository Layout
-
-```
-solhelm/
-├── AGENTS.md
-├── README.md
-├── requirements.txt
-├── .env.example
-├── .gitignore
-├── configs/default.yaml
-├── docs/MATH_SPEC.md
-├── src/solhelm/
-│   ├── __init__.py
-│   ├── config.py
-│   ├── data/
-│   │   ├── supermag.py
-│   │   └── solar_wind.py
-│   ├── sim/
-│   │   ├── impedance.py
-│   │   ├── gic_solver.py
-│   │   └── grid_env.py
-│   ├── models/__init__.py
-│   └── control/__init__.py
-├── scripts/smoke_test_grid.py
-└── tests/
-    ├── test_causality.py
-    ├── test_physics_monotonicity.py
-    └── test_conformal_edge_cases.py
-```
-
-## Known `pandapower` Deprecation Warnings
-
-Running `pytest -v` on `pandapower 3.3.3` with the built-in `case24_ieee_rts` network emits 608 `DeprecationWarning` instances from two source sites (304 each):
-
-1. `pandapower/build_branch.py:465` (`_calc_r_x_y_from_dataframe`): `tap_dependency_table is missing in net...`
-2. `pandapower/build_branch.py:884` (`_calc_r_x_from_dataframe`): `tap_dependency_table is missing in net...`
-
-Both warnings trigger solely because the built-in `case24_ieee_rts` DataFrame does not include the `tap_dependency_table` column introduced in `pandapower 3.0`. Neither site affects this network because no transformer uses spline characteristics: `net["characteristic"]` is empty (`shape=(0, 1)`), `net.trafo3w` has 0 rows, and `net.trafo` contains no characteristic or spline columns. Both sites therefore fall back directly to the fixed `vk_percent` / `vkr_percent` values.
-
-## Sensitivity results
-
-Sensitivity of storm-range voltage crossings: see `docs/MATH_SPEC.md`.
-
-## Running the Storm Replay Dashboard
-
-The Phase 5B Storm Replay Dashboard (`app/dashboard.py`) is strictly **read-only**: it performs zero model inference, zero power-flow re-solving, and zero writes to locked artifacts. All local `data/raw/` artifacts (verified by SHA-256 against `data/raw/MANIFEST.json`) must exist locally, since raw/derived telemetry and replay CSVs are git-ignored.
+### Launch the Read-Only Storm Replay Dashboard
 
 ```powershell
-# Activate the Python 3.12 virtual environment
-.venv\Scripts\Activate.ps1
-
-# Install pinned dependencies (includes streamlit and plotly)
-pip install -r requirements.txt
-
-# Launch locally on http://127.0.0.1:8501
 streamlit run app/dashboard.py
 ```
 
-The app exposes four preset storm stories, availability-constrained manual selectors, synchronized playback, the schematic `case24_ieee_rts` network map (per-bus states available for `DST0429` `01:30–03:00 UTC` only), the full `summary_nh5.json` results table, and a SHA-256 provenance drawer. Provisional holdout events are sealed and never referenced or loaded.
+Launches locally on `http://127.0.0.1:8501` with 4 preset storm stories, availability-constrained selectors, synchronized playback, the schematic `case24_ieee_rts` network map, and a SHA-256 provenance drawer.
 
-## Data sources & how to reproduce
+---
 
-Raw SuperMAG and ACE/DSCOVR data are **not redistributed** in this repository. Both providers attach attribution and redistribution terms, so `data/raw/` is git-ignored and the repository documents the inputs instead: `data/raw/MANIFEST.json` records each raw file's provenance (source dataset, request URL with the SuperMAG logon redacted, retrieval time) and its SHA-256 hash.
+## Known `pandapower` Deprecation Warnings
 
-To reproduce the raw inputs, pull them yourself:
+Running `pytest -v` on `pandapower 3.3.3` with the built-in `case24_ieee_rts` network emits 608 `DeprecationWarning` instances from `pandapower/build_branch.py` (`tap_dependency_table is missing in net...`). Neither site affects results because no transformer uses spline characteristics; both fall back directly to fixed `vk_percent` / `vkr_percent` values.
 
-1. **SuperMAG magnetometer data.** Create a free SuperMAG account, copy `.env.example` to `.env` (git-ignored), and set `SUPERMAG_USER_ID=<your SuperMAG user id>`. `src/solhelm/data/supermag.py` reads the id from the environment or `.env` and never prints it. Then fetch the DST0319 Ottawa (OTT) record and record its provenance in the manifest with:
+---
 
-   ```powershell
-   python scripts/dst0319_ott_report.py --pull
-   ```
+## Data Sources, Licensing & Acknowledgments
 
-   Without `--pull`, the same script reports completeness from the cached file.
-
-2. **ACE/DSCOVR solar-wind data.** Download the ACE Level 2 MFI (`AC_H0_MFI`, BGSM) and SWE (`AC_H0_SWE`, Np, Vp) data from NASA CDAWeb, for example through its HAPI endpoint (`https://cdaweb.gsfc.nasa.gov/hapi/data?...&format=csv`), and save the CSVs under `data/raw/` at the paths listed in `data/raw/MANIFEST.json` (for DST0319, `data/raw/ace_pilot/`). `scripts/report_l1_completeness.py` then reports L1 completeness.
-
-3. **Storm catalog.** The hourly Dst catalog under `data/catalog/` is tracked; rebuild the storm event list with `python scripts/build_catalog.py`.
-
-4. **Verify downloads.** Compare the SHA-256 of each downloaded file with the hash recorded in `data/raw/MANIFEST.json`.
-
-5. **Run the analysis scripts** on the cached data:
-
-   ```powershell
-   python scripts/dst0319_ott_report.py
-   python scripts/dst0319_vertical_slice.py
-   python scripts/dst0321_gate.py
-   python scripts/report_l1_completeness.py
-   ```
-
-**Citation.** If you use SuperMAG data, acknowledge SuperMAG and cite Gjerloev, J. W. (2012), The SuperMAG data processing technique, *J. Geophys. Res.*, 117, A09213, doi:10.1029/2012JA017683, following SuperMAG's acknowledgement rules. Also cite NASA CDAWeb and the ACE mission (ACE MAG and SWEPAM instrument teams) for the solar-wind data.
-
-## WDC Kyoto + observatory acknowledgment
-
-The Dst index data used in this project are provided by the World Data Center for Geomagnetism, Kyoto. Please cite: Nose, M., Iyemori, T., Sugiura, M., Kamei, T. (2015), *Geomagnetic Dst index*, doi:10.17593/14515-74000.
-
-We thank the observatories that contribute to the Dst index (Hermanus, Kakioka, Honolulu, and San Juan) and the institutes that operate them.
-
-The raw hourly Dst files are not redistributed in this repository because of WDC Kyoto's terms of use. To reproduce the catalog, download the hourly Dst data from https://wdc.kugi.kyoto-u.ac.jp/, place it at `data/catalog/dst_hourly_with_quality.csv` as described in `docs/STORM_PROTOCOL.md`, and run `python scripts/build_catalog.py`.
+- **Code License:** [MIT License](LICENSE) © 2026 Aarush Mahajan.
+- **SuperMAG (Gjerloev 2012):** Ground magnetometer data from station `OTT` are used under the SuperMAG Rules of the Road. **Raw SuperMAG data are not redistributed in this repository.** Acknowledge SuperMAG and cite: Gjerloev, J. W. (2012), *The SuperMAG data processing technique*, J. Geophys. Res., 117, A09213, doi:10.1029/2012JA017683.
+- **WDC for Geomagnetism, Kyoto (`Dst` Index):** Hourly `Dst` index data are provided by the World Data Center for Geomagnetism, Kyoto, for **non-commercial research use**. **Raw WDC Kyoto CSV files are not redistributed in this repository**; users must obtain them directly from WDC Kyoto. Cite: Nose, M., Iyemori, T., Sugiura, M., & Kamei, T. (2015), *Geomagnetic Dst index*, doi:10.17593/14515-74000, and thank the contributing observatories (Hermanus, Kakioka, Honolulu, and San Juan).
+- **NASA CDAWeb:** Level-2 solar-wind magnetic and plasma data (`AC_H0_MFI`, `AC_H0_SWE`, `WI_H0_MFI`, `WI_H1_SWE`, `WI_OR_PRE`, `DSCOVR_H0_MAG`, `DSCOVR_H1_FC`).
+- **NOAA NCEI Space Weather Archive:** Operational DSCOVR `f1m`/`m1m` 1-minute data used in Secondary Evaluation `v1.2.0` (`https://archive.data.noaa.gov/satellite-spaceweather`).
+- **NERC TPL-007-4 Attachment 1 Table 4:** Reference Quebec 1D layered-earth resistivity model used for Phase 7B.1 sensitivity checks.

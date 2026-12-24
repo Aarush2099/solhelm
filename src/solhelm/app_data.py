@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 from dataclasses import dataclass
 from datetime import datetime
@@ -28,7 +29,8 @@ from solhelm.control.dispatcher import dispatch_partial_blockers
 from solhelm.sim.grid_env import GridEnv
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-DATA_RAW = REPO_ROOT / "data" / "raw"
+_DATA_DIR_ENV = os.environ.get("SOLHELM_DATA_DIR", "").strip()
+DATA_RAW = Path(_DATA_DIR_ENV) if _DATA_DIR_ENV else (REPO_ROOT / "data" / "raw")
 DEMO_DIR = DATA_RAW / "demo"
 MANIFEST_PATH = DATA_RAW / "MANIFEST.json"
 SUMMARY_PATH = DEMO_DIR / "summary_nh5.json"
@@ -207,8 +209,18 @@ def sha256_file(path: Path) -> str:
 
 
 def verify_manifest_artifacts(root: Path = REPO_ROOT) -> list[dict[str, Any]]:
-    """Verify SHA-256 of every Phase 5B input artifact against data/raw/MANIFEST.json."""
-    man_path = root / "data" / "raw" / "MANIFEST.json"
+    """Verify SHA-256 of every Phase 5B input artifact against data/raw/MANIFEST.json.
+
+    Supports both full repository mode and lightweight HF Space bundle mode
+    (`SOLHELM_DATA_DIR` set or `manifest["bundle_mode"] == "hf_space"`):
+    in bundle mode, verifies hashes strictly for the bundled derived files.
+    """
+    data_raw_root = (
+        Path(os.environ["SOLHELM_DATA_DIR"])
+        if (root == REPO_ROOT and os.environ.get("SOLHELM_DATA_DIR", "").strip())
+        else (root / "data" / "raw")
+    )
+    man_path = data_raw_root / "MANIFEST.json"
     if not man_path.exists():
         return [{
             "group": "manifest",
@@ -222,42 +234,49 @@ def verify_manifest_artifacts(root: Path = REPO_ROOT) -> list[dict[str, Any]]:
     man = json.loads(man_path.read_text(encoding="utf-8"))
     checks: list[tuple[str, str, str | None]] = []
 
-    # Locked Test eval artifacts
-    tea = man.get("test_eval_artifacts", {})
-    for key in ("test_frozen_eval_json", "test_counterfactuals_exact_gridenv_json"):
-        entry = tea.get(key)
-        if isinstance(entry, dict) and entry.get("file_path"):
-            checks.append(("v1.1.4_test_eval", entry["file_path"], entry.get("sha256")))
+    if man.get("bundle_mode") == "hf_space":
+        for entry in man.get("bundled_artifacts", []):
+            checks.append((str(entry.get("group", "bundle")), str(entry["file_path"]), entry.get("sha256")))
+    else:
+        # Locked Test eval artifacts
+        tea = man.get("test_eval_artifacts", {})
+        for key in ("test_frozen_eval_json", "test_counterfactuals_exact_gridenv_json"):
+            entry = tea.get(key)
+            if isinstance(entry, dict) and entry.get("file_path"):
+                checks.append(("v1.1.4_test_eval", entry["file_path"], entry.get("sha256")))
 
-    # Only the 3 demo storms' replay CSVs (needed for exact y_target / fa_switches)
-    for entry in tea.get("replay_csvs_h30", []):
-        fp = str(entry.get("file_path", ""))
-        if any(sid in fp for sid in ("DST0422", "DST0423", "DST0429")):
-            checks.append(("v1.1.4_replay", fp, entry.get("sha256")))
+        # Only the 3 demo storms' replay CSVs (needed for exact y_target / fa_switches)
+        for entry in tea.get("replay_csvs_h30", []):
+            fp = str(entry.get("file_path", ""))
+            if any(sid in fp for sid in ("DST0422", "DST0423", "DST0429")):
+                checks.append(("v1.1.4_replay", fp, entry.get("sha256")))
 
-    # Frozen models
-    for entry in man.get("frozen_models", []):
-        checks.append(("frozen_model", entry["file_path"], entry.get("sha256")))
+        # Frozen models
+        for entry in man.get("frozen_models", []):
+            checks.append(("frozen_model", entry["file_path"], entry.get("sha256")))
 
-    # Phase 3C offsets
-    for entry in man.get("phase3c_artifacts", {}).get("files", []):
-        if "phase3c_locked_offsets.json" in entry.get("file_path", ""):
-            checks.append(("phase3c", entry["file_path"], entry.get("sha256")))
+        # Phase 3C offsets
+        for entry in man.get("phase3c_artifacts", {}).get("files", []):
+            if "phase3c_locked_offsets.json" in entry.get("file_path", ""):
+                checks.append(("phase3c", entry["file_path"], entry.get("sha256")))
 
-    # Phase 5A lead-time v2
-    for entry in man.get("phase5a_artifacts", {}).get("files", []):
-        if "test_spotlight_leadtime_v2.json" in entry.get("file_path", ""):
-            checks.append(("v1.1.5_phase5a", entry["file_path"], entry.get("sha256")))
+        # Phase 5A lead-time v2
+        for entry in man.get("phase5a_artifacts", {}).get("files", []):
+            if "test_spotlight_leadtime_v2.json" in entry.get("file_path", ""):
+                checks.append(("v1.1.5_phase5a", entry["file_path"], entry.get("sha256")))
 
-    # All Phase 5A.2 (_nh5) artifacts
-    for entry in man.get("phase5a2_artifacts", {}).get("files", []):
-        checks.append(("v1.1.6_phase5a2", entry["file_path"], entry.get("sha256")))
+        # All Phase 5A.2 (_nh5) artifacts
+        for entry in man.get("phase5a2_artifacts", {}).get("files", []):
+            checks.append(("v1.1.6_phase5a2", entry["file_path"], entry.get("sha256")))
 
     results: list[dict[str, Any]] = []
     for group, rel_path, expected in checks:
         if any(hid in rel_path for hid in SEALED_HOLDOUT_IDS):
             raise RuntimeError(f"Refusing to touch sealed holdout artifact: {rel_path}")
-        full_p = root / rel_path
+        if man.get("bundle_mode") == "hf_space" and rel_path.startswith("data/raw/"):
+            full_p = data_raw_root / rel_path[len("data/raw/"):]
+        else:
+            full_p = root / rel_path
         if not full_p.exists():
             results.append({
                 "group": group,

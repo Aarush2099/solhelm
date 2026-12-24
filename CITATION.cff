@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: Solhelm
+message: "If you use this software, please cite it using the metadata from this file."
+type: software
+authors:
+  - given-names: Aarush
+    family-names: Mahajan
+repository-code: https://github.com/Aarush2099/solhelm
+url: https://github.com/Aarush2099/solhelm
+license: MIT
+version: 1.2.0
+date-released: "2026-12-25"
+keywords:
+  - geomagnetic-disturbance
+  - gic
+  - conformal-prediction
+  - mondrian-conformal
+  - space-weather
+  - power-systems
