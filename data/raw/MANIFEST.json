@@ -8211,5 +8211,21 @@
         "bytes": 1986
       }
     ]
+  },
+  "phase7b1_artifacts": {
+    "phase": "7B.1",
+    "generated_at_utc": "2026-12-24T06:37:34Z",
+    "files": [
+      {
+        "file_path": "data/raw/physics_realism_layered_earth_v2.json",
+        "sha256": "777138656a6874edc40031aad2e5f99cae4df99c8b329bec7a9cdcfa4855de98",
+        "bytes": 8276
+      },
+      {
+        "file_path": "data/raw/geology_threshold.json",
+        "sha256": "9c43b342a62e7338871a0d5a19a5ff04a9514181a2d301a70c0b25789a7304bc",
+        "bytes": 882
+      }
+    ]
   }
 }

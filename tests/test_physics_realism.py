@@ -90,17 +90,17 @@ def test_locked_hashes_holdout_absent_and_report_matches_json() -> None:
             for tok in ("DST0445", "DST0446", "DST0447", "202601", "202603", "202607"):
                 assert tok not in p.name
 
-    ea = json.loads((REPO_ROOT / "data/raw/physics_realism_layered_earth.json").read_text(encoding="utf-8"))
+    ea = json.loads((REPO_ROOT / "data/raw/physics_realism_layered_earth_v2.json").read_text(encoding="utf-8"))
     th = json.loads((REPO_ROOT / "data/raw/physics_realism_thermal.json").read_text(encoding="utf-8"))
     dg = json.loads((REPO_ROOT / "data/raw/dst0432_tail_diagnostic.json").read_text(encoding="utf-8"))
     md = (REPO_ROOT / "docs/PHYSICS_REALISM.md").read_text(encoding="utf-8")
 
     # Report checks verbatim JSON numbers & required wording
-    assert f"{ea['comparisons']['DST0429']['quebec_1d_peak_e_vkm']:.3f}" in md
+    assert f"{ea['comparisons_converged_256taps']['DST0429']['quebec_1d_peak_e_vkm']:.3f}" in md
     assert f"{dg['horizons']['h30']['tail_coverage_pct']:.2f}%" in md
     assert f"{dg['horizons']['h60']['tail_coverage_pct']:.2f}%" in md
     assert "ASSUMED" in md or "assumed" in md
     assert "protects the grid" not in md.lower()
     assert "still protects" not in md.lower()
     assert "paradox" not in md.lower()
-    assert f"{th['cases']['DST0429_T3_3.848']['central_by_t_base_c']['95C']['policies']['do_nothing']['peak_theta_h_c']:.2f}" in md
+    assert f"{th['cases']['DST0429_T3_3.848']['central_by_t_base_c']['95C']['relative_solhelm_minus_do_nothing']['delta_peak_theta_h_c']:.2f}" in md
