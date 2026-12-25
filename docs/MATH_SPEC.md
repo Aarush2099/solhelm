@@ -22,7 +22,9 @@ $$\text{Features } \mathbf{X}_t \text{ may ONLY depend on timestamps } s \le t, 
 * **Primary pilot station:** `OTT` (Ottawa, Canada)
 * **Expansion stations (Phase 2/4):** `MEA` (Meanook), `STJ` (St. John's), `YKC` (Yellowknife), `BFE` (Brorfelde)
 
-### Recommended Event Partition (Strict Chronological Holdout)
+### Historical example only (superseded by the locked storm protocol)
+
+The illustrative dates below do not define the released evaluation. The [storm protocol](STORM_PROTOCOL.md) uses 1998–2002 for training, 2003–2016 for calibration and 2017 onward for the locked test through DST0444. See the [internal fold limitation](RELEASE_READINESS.md). DST0445–DST0447 remain sealed.
 
 | Split | Role | Historical Storm Events (UTC Windows) | Storm Class |
 | --- | --- | --- | --- |

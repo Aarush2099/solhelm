@@ -23,7 +23,7 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 
-REPO = Path(r"C:\dev\solhelm")
+REPO = Path(__file__).resolve().parents[1]
 RAW = REPO / "data" / "raw"
 DEMO = RAW / "demo"
 FIGDIR = REPO / "docs" / "figures"
@@ -86,7 +86,12 @@ def _load(rel_path: str) -> dict:
 
 def _save(fig: plt.Figure, stem: str) -> None:
     fig.savefig(FIGDIR / f"{stem}.png", **SAVE_OPTS)
-    fig.savefig(FIGDIR / f"{stem}.svg", bbox_inches="tight", facecolor="white")
+    with matplotlib.rc_context({"svg.hashsalt": "solhelm-v1.2.0"}):
+        svg = FIGDIR / f"{stem}.svg"
+        fig.savefig(svg, bbox_inches="tight", facecolor="white",
+                    metadata={"Date": None})
+        # Matplotlib leaves trailing spaces in multi-line path coordinates.
+        svg.write_bytes(b"\n".join(line.rstrip() for line in svg.read_bytes().split(b"\n")))
     plt.close(fig)
 
 

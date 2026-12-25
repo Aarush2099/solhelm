@@ -27,7 +27,7 @@ import pandapower as pp
 
 warnings.filterwarnings("ignore")
 
-REPO = Path(r"C:\dev\solhelm")
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 import solhelm.sim.grid_env as grid_env_mod

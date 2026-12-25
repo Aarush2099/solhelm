@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pandas as pd
 
-REPO = Path(r"C:\dev\solhelm")
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 from solhelm.ingest_ncei import (

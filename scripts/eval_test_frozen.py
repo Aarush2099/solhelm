@@ -24,7 +24,7 @@ import pandas as pd
 
 warnings.filterwarnings("ignore")
 
-REPO = Path(r"C:\dev\solhelm")
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 
 import pandapower as pp

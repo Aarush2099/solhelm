@@ -1,3 +1,3 @@
-"""Solhelm: leak-free GMD forecasting, physics coupling, and conformal control."""
+"""Solhelm: GMD forecasting, physics coupling, and conformal control."""
 
-__version__ = "0.1.0"
+__version__ = "1.2.0"

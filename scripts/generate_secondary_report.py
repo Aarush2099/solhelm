@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-REPO = Path(r"C:\dev\solhelm")
+REPO = Path(__file__).resolve().parents[1]
 MANIFEST_NCEI = REPO / "data/raw/ncei/MANIFEST_ncei.json"
 BRIDGE_JSON = REPO / "data/raw/test_secondary_v120_bridge.json"
 EVAL_JSON = REPO / "data/raw/test_secondary_v120_eval.json"
@@ -134,8 +134,9 @@ def main() -> None:
             "| --- | ---: | ---: | ---: | ---: |",
         ])
         for row in ev["h30"]["scoreboard"]["2.086"]:
+            policy = row["policy"].replace("|", r"\|")
             lines.append(
-                f"| {row['policy']} | `{row['miss_ep']}/{row['tot_cross_ep']}` | "
+                f"| {policy} | `{row['miss_ep']}/{row['tot_cross_ep']}` | "
                 f"`{row['miss_min']}/{row['tot_cross_min']}` | `{row['fa_ep']}/{row['tot_alert_ep']}` | `{row['duty_pct']:.2f}%` |"
             )
 

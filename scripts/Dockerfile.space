@@ -1,0 +1,15 @@
+FROM python:3.12-slim
+RUN useradd --create-home --uid 1000 user
+WORKDIR /home/user/app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY --chown=user:user app.py ./
+COPY --chown=user:user .streamlit/ .streamlit/
+COPY --chown=user:user app/ app/
+COPY --chown=user:user configs/ configs/
+COPY --chown=user:user data/ data/
+COPY --chown=user:user src/ src/
+USER user
+ENV HOME=/home/user PYTHONDONTWRITEBYTECODE=1
+EXPOSE 7860
+CMD ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=7860", "--server.headless=true"]

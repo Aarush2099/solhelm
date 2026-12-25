@@ -3,7 +3,9 @@
 > **Research Prototype — Not for Operational Grid Control.**
 > Solhelm is an academic research codebase and replay demonstration built on a **synthetic test network** (`case24_ieee_rts`). Power-system counterfactuals assume a resistive uniform `1e-4 S/m` earth (with NERC TPL-007-4 Quebec 1D layered-earth sensitivity reported alongside it; under the Quebec 1D model `DST0429` does not cross danger thresholds on `case24_ieee_rts`). Thermal results are **illustrative delta-only parameter sweeps** for a generic large power transformer (not OEM curves or utility warranties). **Provisional Holdout events (`DST0445`–`DST0447`) remain sealed** with zero content downloaded or read.
 
-Leak-free geomagnetic disturbance (GMD) forecasting, regime-conditional (Mondrian) log-space conformal prediction, causal DC-blocker switching control, and physics-realism sensitivity analyses.
+Geomagnetic disturbance (GMD) forecasting, regime-conditional (Mondrian) log-space conformal prediction, causal DC-blocker switching control, and physics-realism sensitivity analyses.
+
+**Evaluation scope.** The chronological training, calibration and test partitions clear the 72-hour buffer. Historical internal validation folds group by event ID, but some windows in different folds are closer than 72 hours. Treat Tables 1 and 2 as historical diagnostics. See the [split audit and release checklist](docs/RELEASE_READINESS.md).
 
 ---
 
@@ -31,7 +33,9 @@ All 6 figures (300 DPI PNG + vector SVG) live under [`docs/figures/`](docs/figur
 
 ## Headline Results (Strictly Side-by-Side — Never Merged)
 
-Values below are copied verbatim from the auto-generated [`docs/RESULTS_TABLES.md`](docs/RESULTS_TABLES.md) (SHA-256 verified JSON artifacts).
+**Preregistration timing.** The recorded GitHub push preceded the first secondary NCEI download by 82 seconds. The [earliest confirmed Bitcoin timestamp](docs/RELEASE_READINESS.md#publication-order) came 22 minutes 21 seconds after the download, so the receipt alone cannot establish that ordering.
+
+Values below summarize the [master results](docs/RESULTS_TABLES.md) and [secondary evaluation](docs/SECONDARY_EVAL_v1.2.0.md).
 
 | Metric | Locked `v1.1.4` Primary Test (`CDAWeb`) | Pre-Registered `v1.2.0` Secondary (`NCEI DSCOVR`) |
 | --- | ---: | ---: |
@@ -73,20 +77,21 @@ uv venv --python 3.12
 uv pip install -r requirements.txt
 ```
 
-### Reproduce Figures, Tables & Reports (Read-Only)
+### Verify Inputs and Reproduce Figures, Tables & Reports
 
-Requires the local `data/raw/` artifacts referenced in `data/raw/MANIFEST.json` and `data/raw/ncei/MANIFEST_ncei.json` (raw telemetry is git-ignored).
+A public clone includes the reports. Regeneration and data-dependent tests require the private local artifact cache, including model files, calibration scores, derived products and licensed telemetry. See [input requirements](docs/RELEASE_READINESS.md). Verification alone leaves the reports unchanged.
 
 ```powershell
-python scripts/reproduce.py   # or: make reproduce
+python scripts/reproduce.py --verify-only
+python scripts/reproduce.py   # rewrites generated files under docs/
 ```
 
-This verifies SHA-256 hashes of all locked manifest artifacts, regenerates all 6 figures (`docs/figures/`), `docs/RESULTS_TABLES.md`, `docs/tables/*.tex`, `docs/SECONDARY_EVAL_v1.2.0.md`, and `docs/PHYSICS_REALISM.md` (v2).
+The full run checks 95 locked artifacts and four additional report inputs, then regenerates all six figures, the master results, six LaTeX tables, the secondary evaluation and the v2 physics report. The locked models and evaluation artifacts stay unchanged.
 
 ### Run the Test Suite
 
 ```powershell
-pytest -v                     # or: make test
+python -m pytest -v           # or: make test
 ```
 
 ### Launch the Read-Only Storm Replay Dashboard

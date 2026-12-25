@@ -11,7 +11,7 @@ Before making this repository public, a single-pass `git-filter-repo` rewrite wa
 ## Pre-Registration Integrity & OpenTimestamps
 
 - All commit author timestamps were preserved verbatim.
-- `docs/PREREG_v1.2.0.md` is byte-for-byte unchanged (`SHA-256: cb639803b208584c51da4ea4928b54679e85e0c271808f14934a7b6ac0d2c8d8`), so its OpenTimestamps proof (`docs/PREREG_v1.2.0.md.ots`) remains valid independently of git commit hashes.
+- `docs/PREREG_v1.2.0.md` is byte-for-byte unchanged (`SHA-256: cb639803b208584c51da4ea4928b54679e85e0c271808f14934a7b6ac0d2c8d8`). The digest in `docs/PREREG_v1.2.0.md.ots` matches independently of Git commit hashes. The upgraded receipt anchors the digest in Bitcoin blocks 981353 and 981360 after the first NCEI download. See [timestamp status](RELEASE_READINESS.md#publication-order).
 - Locked manifest references to `c8612db7769320b5092c0580b488ff510b5266ef` (in `data/raw/ncei/MANIFEST_ncei.json`, `docs/SECONDARY_EVAL_v1.2.0.md`, and `docs/RESULTS_TABLES.md`) refer to the pre-sanitization commit SHA of `docs(prereg): pre-register Secondary Evaluation v1.2.0`; its sanitized equivalent is `5ee4384`.
 
 ## Old → New Commit SHA Mapping (Key Milestones)

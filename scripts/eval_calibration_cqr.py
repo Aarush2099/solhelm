@@ -8,7 +8,7 @@ import lightgbm as lgb
 import numpy as np, pandas as pd
 warnings.filterwarnings("ignore")
 
-REPO = Path(r"C:\dev\solhelm")
+REPO = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(REPO / "src"))
 from solhelm.config import load_config
 from solhelm.models.features import build_storm_feature_frame, get_feature_columns

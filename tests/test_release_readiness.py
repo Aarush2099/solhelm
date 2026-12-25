@@ -7,13 +7,14 @@ import json
 import re
 from pathlib import Path
 
+import pytest
 import yaml
 
 REPO = Path(__file__).resolve().parent.parent
 RAW = REPO / "data" / "raw"
 README = REPO / "README.md"
 CITATION = REPO / "CITATION.cff"
-HF_BUNDLE = Path(r"C:\dev\solhelm_hf_space")
+HF_BUNDLE = Path(__file__).resolve().parents[2] / "solhelm_hf_space"
 
 LOCKED_SHA_PREFIXES = {
     "test_frozen_eval.json": "e6089a47",
@@ -37,6 +38,34 @@ def test_citation_cff_valid_and_complete() -> None:
     assert len(data["authors"]) >= 1
     assert data["authors"][0]["given-names"] == "Aarush"
     assert data["authors"][0]["family-names"] == "Mahajan"
+
+
+def test_readme_coverage_matches_independent_evaluations():
+    rows = README.read_text(encoding="utf-8").splitlines()
+    for column, filename in enumerate(("test_frozen_eval.json", "test_secondary_v120_eval.json"), 2):
+        result = json.loads((RAW / filename).read_text(encoding="utf-8"))
+        for label, metric in (("Marginal Coverage", "marginal_pct"),
+                              ("`R2` Storm Coverage", "R2_Storm_pct"),
+                              ("Tail Coverage", "tail_ge_2086_pct"),
+                              ("Tail Coverage (ablation", "tail_ge_2086_pct")):
+            policy = "marginal_logcqr_q95" if "ablation" in label else "mondrian_logcqr_q95_PRIMARY"
+            row = next(line for line in rows if line.startswith("| ") and label in line
+                       and ("ablation" in line) == ("ablation" in label))
+            expected = [f"{result[h]['coverage'][policy][metric]:.2f}%" for h in ("h30", "h60")]
+            assert re.findall(r"\d+\.\d+%", row.split("|")[column]) == expected
+
+
+def test_report_tables_keep_columns_aligned():
+    for name in ("RESULTS_TABLES.md", "PHYSICS_REALISM.md", "SECONDARY_EVAL_v1.2.0.md"):
+        columns = None
+        for line in (REPO / "docs" / name).read_text(encoding="utf-8").splitlines():
+            if not line.startswith("|"):
+                columns = None
+                continue
+            width = line.replace(r"\|", "").count("|")
+            if columns is None:
+                columns = width
+            assert width == columns, (name, line)
 
 
 def test_readme_embeds_existing_images_and_required_disclosures() -> None:
@@ -65,13 +94,13 @@ def test_readme_embeds_existing_images_and_required_disclosures() -> None:
 
 def test_hf_space_bundle_contains_zero_raw_supermag_l1_or_holdout() -> None:
     if not HF_BUNDLE.exists():
-        return
+        pytest.skip("Optional sibling Space bundle absent")
     data_dir = HF_BUNDLE / "data"
     assert data_dir.exists(), "Missing data/ in HF Space bundle"
     for p in data_dir.rglob("*"):
         if not p.is_file():
             continue
-        low = p.as_posix().lower()
+        low = p.relative_to(HF_BUNDLE).as_posix().lower()
         for forbidden in (
             "supermag",
             "ott_",
@@ -87,6 +116,14 @@ def test_hf_space_bundle_contains_zero_raw_supermag_l1_or_holdout() -> None:
             ".env",
         ):
             assert forbidden not in low, f"Forbidden raw/holdout file in HF bundle: {p}"
+
+    manifest = data_dir / "raw" / "MANIFEST.json"
+    entries = json.loads(manifest.read_text(encoding="utf-8"))["bundled_artifacts"]
+    actual = {p.relative_to(HF_BUNDLE).as_posix() for p in data_dir.rglob("*")
+              if p.is_file() and p != manifest}
+    assert actual == {item["file_path"] for item in entries}
+    for item in entries:
+        assert _sha256(HF_BUNDLE / item["file_path"]) == item["sha256"]
 
     # Verify trimmed replay CSVs contain ONLY timestamp_utc + y_max_e_vkm
     for sid in ("DST0422", "DST0423", "DST0429"):

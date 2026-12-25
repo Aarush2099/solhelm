@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-REPO = Path(r"C:\dev\solhelm")
+REPO = Path(__file__).resolve().parents[1]
 RAW = REPO / "data" / "raw"
 DEMO = RAW / "demo"
 OUT_MD = REPO / "docs" / "RESULTS_TABLES.md"
@@ -64,12 +64,15 @@ def _write_tex(filename: str, caption: str, label: str, col_spec: str, headers: 
 
 
 def _md_table(headers: list[str], aligns: list[str], rows: list[list[str]]) -> list[str]:
+    def row(cells: list[str]) -> str:
+        return "| " + " | ".join(cell.replace("|", r"\|") for cell in cells) + " |"
+
     out = [
-        "| " + " | ".join(headers) + " |",
+        row(headers),
         "| " + " | ".join(aligns) + " |",
     ]
     for r in rows:
-        out.append("| " + " | ".join(r) + " |")
+        out.append(row(r))
     return out
 
 
@@ -126,6 +129,8 @@ def main() -> None:
 
     md.extend([
         "## Table 1 — Training 5-Fold Group CV (`H=30`, `1998–2002`)",
+        "",
+        "> **Tables 1 and 2.** Historical folds separate event IDs but do not consistently separate padded windows by 72 hours. See the [split audit](RELEASE_READINESS.md).",
         "",
         f"- **Storms / Rows:** `{cv['n_storms']}` storms, `{cv['n_rows']}` rows (`n_high_act>=1.0 = {cv['n_high_act_ge_1.0']}`, `n_tail>=2.086 = {cv['n_tail_ge_2.086']}`), `{cv['n_splits']}` folds.",
         f"- **Raw quantile crossings before monotonic repair:** `{cv['raw_rows_crossed']}` rows (`{cv['raw_pct_rows_crossed']:.2f}%`).",
@@ -315,7 +320,8 @@ def main() -> None:
         s_cov = v120[hk]["coverage"]
         p_cov = v120[f"v114_reference_{hk}"]["coverage"]
         t5_rows.extend([
-            [hlbl, "Valid rows / storms", f"{v120[hk]['n_valid_rows']} / {v120[hk]['n_storms']}", "—"],
+            [hlbl, "Valid rows / storms", f"{v120[hk]['n_valid_rows']} / {v120[hk]['n_storms']}",
+             f"{fe[hk]['n_valid_rows']} / {fe[hk]['n_storms']}"],
             [hlbl, "Tail rows (Y ≥ 2.086) / storms", f"{v120[hk]['n_tail_ge_2086']} / {v120[hk]['n_tail_storms']}", f"{v120[f'v114_reference_{hk}']['n_tail_ge_2086']} / {v120[f'v114_reference_{hk}']['n_tail_storms']}"],
             [hlbl, "Mondrian q95 Marginal %", f"{s_cov['mondrian_logcqr_q95_PRIMARY']['marginal_pct']:.2f}%", f"{p_cov['mondrian_logcqr_q95_PRIMARY']['marginal_pct']:.2f}%"],
             [hlbl, "Mondrian q95 R2 Storm %", f"{s_cov['mondrian_logcqr_q95_PRIMARY']['R2_Storm_pct']:.2f}%", f"{p_cov['mondrian_logcqr_q95_PRIMARY']['R2_Storm_pct']:.2f}%"],

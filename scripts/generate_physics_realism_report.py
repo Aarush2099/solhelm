@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-REPO = Path(r"C:\dev\solhelm")
+REPO = Path(__file__).resolve().parents[1]
 EARTH_JSON = REPO / "data/raw/physics_realism_layered_earth.json"
 THERM_JSON = REPO / "data/raw/physics_realism_thermal.json"
 DIAG_JSON = REPO / "data/raw/dst0432_tail_diagnostic.json"
