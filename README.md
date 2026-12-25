@@ -1,5 +1,7 @@
 # Solhelm
 
+[Cite v1.2.0 on Zenodo](https://doi.org/10.5281/zenodo.25638769) · [GitHub release](https://github.com/Aarush2099/solhelm/releases/tag/v1.2.0)
+
 > **Research Prototype — Not for Operational Grid Control.**
 > Solhelm is an academic research codebase and replay demonstration built on a **synthetic test network** (`case24_ieee_rts`). Power-system counterfactuals assume a resistive uniform `1e-4 S/m` earth (with NERC TPL-007-4 Quebec 1D layered-earth sensitivity reported alongside it; under the Quebec 1D model `DST0429` does not cross danger thresholds on `case24_ieee_rts`). Thermal results are **illustrative delta-only parameter sweeps** for a generic large power transformer (not OEM curves or utility warranties). **Provisional Holdout events (`DST0445`–`DST0447`) remain sealed** with zero content downloaded or read.
 
