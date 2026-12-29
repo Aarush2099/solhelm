@@ -1,5 +1,7 @@
 # Solhelm
 
+[![Open the live Solhelm storm replay dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://solhelm.streamlit.app/)
+
 [Cite v1.2.0 on Zenodo](https://doi.org/10.5281/zenodo.25638769) · [GitHub release](https://github.com/Aarush2099/solhelm/releases/tag/v1.2.0)
 
 > **Research Prototype — Not for Operational Grid Control.**

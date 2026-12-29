@@ -6,7 +6,7 @@ authors:
   - given-names: Aarush
     family-names: Mahajan
 repository-code: https://github.com/Aarush2099/solhelm
-url: https://github.com/Aarush2099/solhelm
+url: https://solhelm.streamlit.app/
 license: MIT
 version: 1.2.0
 doi: "10.5281/zenodo.25638769"
