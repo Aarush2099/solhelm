@@ -31,6 +31,9 @@ def render(d):
     s = d["stress"]
     a = d["provenance"]
     h = b["gannon"]
+    static = [x for x in s["rows"] if x["fleet"]=="T3" and x["target_vkm"]==p["extreme_vkm"]]
+    buses = sorted(d["fleet_case_buses"]["T3"])
+    closed = next(x for x in b["mitigation"] if x["fleet"]=="T3")
     rows = [
         x
         for x in d["scorecard"]
@@ -61,6 +64,8 @@ Each direction counts simultaneous transformer exceedances at both thresholds an
 {b["interpretation"]}
 
 {table(b["mitigation"], ["fleet", "trigger_vkm", "static_peak_a_ph", "delta_static_peak_a_ph", "gannon_peak_a_ph", "delta_gannon_peak_a_ph", "peak_c", "delta_peak_c"])}
+
+**Synthetic-Grid Modeling Artifact (T3 Static Sweep)** Blocking all {len(buses)} HV neutrals at case buses {", ".join(map(str,buses))} removes every modeled transformer GIC path in the {len(d["transformer_case_buses"])}-transformer case24_ieee_rts grid. Static T3 therefore gives approximately {max(x["peak_a_ph"] for x in static):.2f} A/ph and minimum voltage {min(x["v_min_pu"] for x in static):.5f} p.u. through {p["extreme_vkm"]:g} V/km. This reflects the synthetic model, not physical invulnerability. Closed-loop Gannon T3 reached {closed["gannon_peak_a_ph"]:.2f} A/ph while disarmed, when the Mondrian upper forecast was below the {closed["trigger_vkm"]} V/km trigger.
 
 At {h["utc"]} the unblocked HV bus currents in A/ph were {", ".join(f"bus {i} = {h['case_bus_a_ph'][str(i)]:.2f}" for i in sorted(set(d["transformer_case_buses"])))}. Source is {h["source"]}. A common field can imply different local exposures. The topology fleet increases peak current while transformer fleets reduce it in this replay.
 

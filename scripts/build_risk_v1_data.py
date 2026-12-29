@@ -136,9 +136,7 @@ def publish():
                 }
             )
     export_csv("hazard_footprint", footprint)
-    (ROOT / "docs/UNDERWRITING_RISK_v1.md").write_text(
-        render(read(WEB / "underwriting_dossier.json")), encoding="utf8", newline="\n"
-    )
+    write_report()
     register(
         [OUT / f"{k}.json" for k in ["exposure", "scenarios", "evt", "basis_risk"]]
     )
@@ -151,5 +149,17 @@ def publish():
     print("Web bytes", sum(p.stat().st_size for p in WEB.rglob("*") if p.is_file()))
 
 
+def write_report():
+    """Include the Synthetic-Grid Modeling Artifact (T3 Static Sweep) note without rebuilding numeric artifacts."""
+    (ROOT / "docs/UNDERWRITING_RISK_v1.md").write_text(
+        render(read(WEB / "underwriting_dossier.json")), encoding="utf8", newline="\n"
+    )
+
+
 if __name__ == "__main__":
-    build()
+    if sys.argv[1:] == ["--docs-only"]:
+        write_report()
+    elif len(sys.argv) == 1:
+        build()
+    else:
+        raise SystemExit("Usage: build_risk_v1_data.py [--docs-only]")

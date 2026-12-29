@@ -40,6 +40,8 @@ A scalar field trigger misses direction and current redistribution. Static maxim
 | T2 | 3.848 | 102.068184 | -68.010492 | 81.69 | -24.06 | unavailable | unavailable |
 | T3 | 3.848 | 0.0 | -170.078675 | 59.4 | -46.35 | 117.74 | -17.31 |
 
+**Synthetic-Grid Modeling Artifact (T3 Static Sweep)** Blocking all 3 HV neutrals at case buses 11, 12, 24 removes every modeled transformer GIC path in the 5-transformer case24_ieee_rts grid. Static T3 therefore gives approximately 0.00 A/ph and minimum voltage 0.95168 p.u. through 20 V/km. This reflects the synthetic model, not physical invulnerability. Closed-loop Gannon T3 reached 59.40 A/ph while disarmed, when the Mondrian upper forecast was below the 3.848 V/km trigger.
+
 At 2024-05-11T02:06:00Z the unblocked HV bus currents in A/ph were bus 11 = 105.75, bus 12 = 84.74, bus 24 = 22.85. Source is DST0429_peak_substation_gic_long_nh5.csv, do_nothing, absolute neutral / three. A common field can imply different local exposures. The topology fleet increases peak current while transformer fleets reduce it in this replay.
 
 The uniform model gives 7.7764 V/km versus 1.4963 V/km for the converged 256-tap Quebec model. The latter gives an unblocked peak of 20.3 A/ph. Geology changes the trigger input even with the same magnetic disturbance.
