@@ -1,6 +1,8 @@
 # Solhelm
 
-[![Open the live Solhelm storm replay dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://solhelm.streamlit.app/)
+**[Open the Solhelm web platform](https://solhelm-web.pages.dev/)** to explore directional exposure, replay historical storms and compare the two validation cohorts.
+
+[![Open the Python companion dashboard](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://solhelm.streamlit.app/)
 
 [Cite v1.2.0 on Zenodo](https://doi.org/10.5281/zenodo.25638769) · [GitHub release](https://github.com/Aarush2099/solhelm/releases/tag/v1.2.0)
 
