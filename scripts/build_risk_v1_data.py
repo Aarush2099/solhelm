@@ -44,7 +44,7 @@ def export_csv(name, rows):
     )
 
 
-def register(files):
+def register(files, key="phase8a_artifacts"):
     entries = [
         {
             "file_path": p.relative_to(ROOT).as_posix(),
@@ -57,15 +57,13 @@ def register(files):
     raw = MAN.read_bytes()
     nl = b"\r\n" if b"\r\n" in raw else b"\n"
     before = read(MAN)
-    before["phase8a_artifacts"] = entries
-    prefix = (
-        raw.split(b"," + nl + b'  "phase8a_artifacts":')[0]
-        if "phase8a_artifacts" in read(MAN)
-        else raw.rstrip()[:-1].rstrip()
-    )
-    section = (
-        json.dumps({"phase8a_artifacts": entries}, indent=2).encode().replace(b"\n", nl)
-    )
+    if key in before:
+        if before[key] != entries:
+            raise ValueError(f"Refusing to replace {key}")
+        return
+    before[key] = entries
+    prefix = raw.rstrip()[:-1].rstrip()
+    section = json.dumps({key: entries}, indent=2).encode().replace(b"\n", nl)
     updated = prefix + b"," + section[1:] + nl
     if json.loads(updated) != before:
         raise ValueError("Manifest prefix changed")
@@ -157,9 +155,20 @@ def write_report():
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] == ["--docs-only"]:
+    if sys.argv[1:] == ["--simulate-europe"]:
+        from solhelm.risk.eu_transferability import run
+
+        run()
+    elif sys.argv[1:] == ["--phase8c"]:
+        from scripts.generate_insurer_brief import EU, generate
+
+        register([ROOT / EU], "phase8c_artifacts")
+        generate()
+    elif sys.argv[1:] == ["--docs-only"]:
         write_report()
     elif len(sys.argv) == 1:
         build()
     else:
-        raise SystemExit("Usage: build_risk_v1_data.py [--docs-only]")
+        raise SystemExit(
+            "Usage: build_risk_v1_data.py [--docs-only | --simulate-europe | --phase8c]"
+        )

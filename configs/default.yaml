@@ -101,3 +101,10 @@ risk_v1:
   seed: 812
   resamples: 1000
   periods_years: [10, 25, 50, 100]
+
+# EURHOM 1.0 Table 1, pages 5 and 2. Thickness (km), resistivity (ohm m).
+eu_transfer:
+  fft_size: 65536
+  profiles:
+    Shield: {cell: 25, region: Fennoscandian shield, page: 5, layers: [[30, 5000], [null, 20]]}
+    Basin: {cell: 3, region: Pannonian Basin, page: 2, layers: [[3, 5], [57, 1000], [null, 10]]}

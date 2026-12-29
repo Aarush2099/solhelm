@@ -1,0 +1,30 @@
+{
+  "block": {
+    "id": "0000000000000000000185df2732cf34f70d4a450a33853aafac972bc1ef0960",
+    "height": 981353,
+    "version": 1073676288,
+    "timestamp": 1798063026,
+    "tx_count": 4232,
+    "size": 2708693,
+    "weight": 3997835,
+    "merkle_root": "c1d8642c10a719169c029094f2043da48f44da68f2bd08fbc8aba55ad4fa1575",
+    "previousblockhash": "0000000000000000000069e43ad66ec7629c9921ba134011f19559809578c2ea",
+    "mediantime": 1798061256,
+    "nonce": 1639471228,
+    "bits": 386012937,
+    "difficulty": 134676186573113.92
+  },
+  "source": "https://blockstream.info/api/block/0000000000000000000185df2732cf34f70d4a450a33853aafac972bc1ef0960",
+  "nema": {
+    "year": 2015,
+    "months": [
+      12,
+      24
+    ],
+    "url": "https://www.energy.gov/sites/prod/files/2015/09/f26/NEMA_Submision_RFI_Transformer%20Reserve.pdf#page=5",
+    "pdf_sha256": "301e25ad391d65f16a1b19563a71dc4da4ec00907f276e5f5941d7b4b99cac8a"
+  },
+  "doi": "10.5281/zenodo.25638769",
+  "web": "https://solhelm-web.pages.dev/",
+  "companion": "https://solhelm.streamlit.app/"
+}

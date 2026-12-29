@@ -1,3 +1,5 @@
 docs/PREREG_v1.2.0.md text eol=lf
 docs/PREREG_v1.2.0.md.ots binary
 docs/figures/*.svg text eol=lf
+configs/evidence_sources.json text eol=lf
+data/raw/ncei/MANIFEST_ncei.json text eol=crlf

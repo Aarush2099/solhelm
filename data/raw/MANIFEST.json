@@ -8249,5 +8249,12 @@
       "sha256": "7dd33e3913c8fe2edf19e9fcb7e6b5eb3ad03b89ccc3996d93b77ea182ebe39f",
       "bytes": 3885
     }
+  ],
+  "phase8c_artifacts": [
+    {
+      "file_path": "data/raw/risk_v1/eu_conductivity_transferability.json",
+      "sha256": "2d268e008c7ca419ac9188053f2a30dd5d226abfdc3fb6180032f2fb59c7d074",
+      "bytes": 2717
+    }
   ]
 }

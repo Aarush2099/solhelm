@@ -158,6 +158,7 @@ def main() -> int:
     run_step("4a/4 Secondary Report v1.2.0", "scripts/generate_secondary_report.py")
     run_step("4b/4 Physics Realism Report v2", "scripts/generate_physics_realism_report_v2.py")
 
+    subprocess.run([sys.executable, str(REPO / "scripts/generate_insurer_brief.py"), "--check"], cwd=REPO, check=True)
     print("=== Summary ===")
     print(f"SHA-256 verified : {ok}/{total} report inputs (0 errors)")
     print(f"Figures          : {len(list((REPO / 'docs' / 'figures').glob('fig*.png')))} PNG + {len(list((REPO / 'docs' / 'figures').glob('fig*.svg')))} SVG")

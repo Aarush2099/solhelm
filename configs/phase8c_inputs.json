@@ -1,0 +1,10 @@
+{
+  "configs/evidence_sources.json": "245b7e5e1a47e2c7e3cc533af62a6890214bcfc9a76b4e58544ca6674a2814c7",
+  "docs/PREREG_v1.2.0.md.ots": "4e3a8874ecbd3913f609974547701c197646b17349a7330c3965d0532470e9ff",
+  "data/raw/ncei/MANIFEST_ncei.json": "0d9464ea4b3f96c2edcf93f07771dec94d3a27fee94467f783fbb8b78394e5f4",
+  "data/raw/models/frozen_models_manifest.json": "565bc33160578ed082d775b8d6863ecd256cf57aa0f846f515c85e094fa0f668",
+  "dist/web-v1-data/underwriting_dossier.json": "f53ff6a01baad30cf507da419247d8967c4df9b9bce70c561b15dabfabf73f69",
+  "dist/web-v1-data/storm_replays.json": "4abb852f9045860925101f4ec80b67cbbeaaec84de51b9f605424eed4d1bb758",
+  "dist/web-v1-data/exports/oasis_style_exposure.csv": "7ef8c20f9ca1058ae1831cecf5b8083e9da8edc7a04fa9108b2073b17d63f00e",
+  "dist/web-v1-data/exports/oasis_style_hazard_footprint.csv": "803800d670dadb8b395aa7392943f41b92e52bd06a682de5f055ca316229d364"
+}
