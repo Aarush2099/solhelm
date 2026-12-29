@@ -8227,5 +8227,27 @@
         "bytes": 882
       }
     ]
-  }
+  },
+  "phase8a_artifacts": [
+    {
+      "file_path": "data/raw/risk_v1/exposure.json",
+      "sha256": "3dcff06254a82f6de84f9d5fc2797880ea5edff633ab2b97a67ba271660f7b4c",
+      "bytes": 675634
+    },
+    {
+      "file_path": "data/raw/risk_v1/scenarios.json",
+      "sha256": "34f979a9e9274b4430d93c2655c013b73fb0c547f6fb80f3b2931b95b11906a6",
+      "bytes": 54480
+    },
+    {
+      "file_path": "data/raw/risk_v1/evt.json",
+      "sha256": "a25016595422a39770252450276cb7afbf1febf91c4c44f05d0bd80aed8c15ce",
+      "bytes": 1185
+    },
+    {
+      "file_path": "data/raw/risk_v1/basis_risk.json",
+      "sha256": "7dd33e3913c8fe2edf19e9fcb7e6b5eb3ad03b89ccc3996d93b77ea182ebe39f",
+      "bytes": 3885
+    }
+  ]
 }

@@ -84,3 +84,20 @@ l1_gating:
   # docs/STORM_PROTOCOL.md Section 3 (v1.0.3): both conditions required for Wind fallback.
   wind_min_date_utc: "2004-07-01T00:00:00Z"
   wind_min_x_gse_re: 150.0
+
+risk_v1:
+  k_ref: 1.18
+  unit_vkm: 1.0
+  benchmark_vkm: 8.0
+  quebec_stress_vkm: 12.0
+  extreme_vkm: 20.0
+  step_vkm: 0.5
+  azimuth_step_deg: 5
+  current_floor_a: 0.1
+  breadth_a: 25
+  screening_a: 75
+  watch_pu: 0.94
+  dst_threshold_nt: 100
+  seed: 812
+  resamples: 1000
+  periods_years: [10, 25, 50, 100]
