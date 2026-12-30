@@ -159,6 +159,10 @@ if __name__ == "__main__":
         from solhelm.risk.eu_transferability import run
 
         run()
+    elif sys.argv[1:] == ["--phase8d"]:
+        from scripts.generate_insurer_brief import generate
+
+        generate()
     elif sys.argv[1:] == ["--phase8c"]:
         from scripts.generate_insurer_brief import EU, generate
 
@@ -170,5 +174,5 @@ if __name__ == "__main__":
         build()
     else:
         raise SystemExit(
-            "Usage: build_risk_v1_data.py [--docs-only | --simulate-europe | --phase8c]"
+            "Usage: build_risk_v1_data.py [--docs-only | --simulate-europe | --phase8c | --phase8d]"
         )

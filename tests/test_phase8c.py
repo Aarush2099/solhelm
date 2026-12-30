@@ -91,3 +91,29 @@ def test_europe_table():
         assert x["unblocked"]["nc"] == x["scheduled"]["nc"] == 0
         for ref in ("uniform", "quebec"):
             assert -1 <= x[ref]["pearson"] <= 1
+
+
+def test_regional_context():
+    d = read(WEB / "underwriting_dossier.json")
+    r = read(WEB / "regional_benchmarks.json")
+    rows = r["comparison"]
+    assert rows[1][1] == format(d["basis"]["geology"]["uniform_vkm"], ".2f")
+    assert rows[2][2] == format(
+        d["basis"]["geology"]["quebec_full"]["do_nothing_peak_ieff"], ".2f"
+    )
+    for row, x in zip(rows[3:], read(EU)["profiles"], strict=True):
+        assert row[1:] == [
+            format(v, ".2f")
+            for v in (
+                x["peak_vkm"],
+                x["unblocked"]["peak_a_ph"],
+                x["scheduled"]["peak_a_ph"],
+            )
+        ]
+    doc = (ROOT / "docs/EUROPE_TRANSFERABILITY_v1.md").read_text("utf8")
+    for _, _, value, source, url in r["references"]:
+        assert value in doc and source in doc and url in doc
+        assert url.startswith("https://doi.org/") and (
+            "p. " in source or "Table " in source
+        )
+    assert read(WEB / "provenance_metrics.json")["pages"][0][0][2] == rows

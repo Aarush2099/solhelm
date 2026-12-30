@@ -1,11 +1,13 @@
 """Render both research notes and the printable web pages from verified JSON."""
 
+import hashlib
 import json
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "src"), str(ROOT)]
+from solhelm.risk.regional import regional
 from solhelm.risk.exposure import NOTICE
 from solhelm.risk.provenance import metrics, read
 
@@ -40,7 +42,7 @@ def table(rows):
     )
 
 
-def eu_doc(e):
+def eu_doc(e, r):
     parts = [
         "# European geology sensitivity",
         NOTICE,
@@ -82,6 +84,20 @@ def eu_doc(e):
     )
     parts.extend(
         [
+            "## " + r["title"],
+            r["baseline"],
+            table(r["comparison"]),
+            " ".join(r["lines"]),
+            "## Regional century estimates and observed context",
+            r["mapping"],
+            r["evt"],
+            table(
+                [["Region", "Basis", "Evidence", "Primary source"]]
+                + [
+                    [a, b, c, f"[{name}]({url})"]
+                    for a, b, c, name, url in r["references"]
+                ]
+            ),
             "## Reproduction",
             "From the verified local research checkout, run `python scripts/build_risk_v1_data.py --simulate-europe` for the full solve, then `python scripts/build_risk_v1_data.py --phase8c` for the exports. Use `python scripts/reproduce.py` to check locked hashes and regenerate the documents in memory for comparison without repeating the grid solves.",
         ]
@@ -89,7 +105,7 @@ def eu_doc(e):
     return "\n\n".join(parts) + "\n"
 
 
-def pages(d, e, c):
+def pages(d, e, c, r):
     p = d["parameters"]
     a = d["stress"]["worst_deg"]
     z = next(
@@ -129,8 +145,14 @@ def pages(d, e, c):
     return [
         [
             [
-                "Transformer accumulation and interruption risk",
-                f"Could sites drawing on the same spare pool need replacement at once? NEMA reported {n['months'][0]}–{n['months'][1]} months for large transformer production in {n['year']}. Use this historical range to question procurement assumptions. It does not predict outage duration. [NEMA submission]({n['url']})",
+                r["title"],
+                r["baseline"],
+                r["comparison"],
+            ],
+            [r["asset"], "\n".join(r["lines"])],
+            [
+                "Interruption exposure",
+                f"Can affected sites share a spare? NEMA reported {n['months'][0]}–{n['months'][1]} months for large transformer production in {n['year']}. This historical range cannot predict outage duration. [NEMA submission]({n['url']})",
             ],
             [
                 "A scalar trigger misses direction",
@@ -141,8 +163,16 @@ def pages(d, e, c):
                 f"Gannon changes relative to unblocked operation were {delta(k)} versus {delta(t)}. Thermal deltas are illustrative. Static T3 removes every modeled HV neutral path, producing approximately {extreme['peak_a_ph']:.2f} A/ph and {extreme['v_min_pu']:.5f} pu through {extreme['target_vkm']} V/km. This synthetic artifact does not carry over to switching. T3 reached {t['gannon_peak_a_ph']:.2f} A/ph while disarmed.",
             ],
             [
+                "Regional century scenarios",
+                r["mapping"]
+                + " "
+                + " · ".join(
+                    f"[{row[3]}]({row[4]})" for row in r["references"][::2][:2]
+                ),
+            ],
+            [
                 "Catalog extremes",
-                f"{v['events']} eligible storms span {v['years']} calendar years. The {v['levels'][-1]['years']}-year estimate extrapolates beyond that record. Bootstrap intervals condition on a fixed exceedance rate and are distinct from forecast intervals.",
+                f"{v['events']} eligible storms span {v['years']} calendar years. The {v['levels'][-1]['years']}-year estimate extrapolates beyond that record. Global Dst cannot specify a regional field. Bootstrap intervals differ from forecast intervals.",
                 [["Years", "Absolute Dst (nT)", "90% lower", "90% upper"]]
                 + [
                     [
@@ -190,7 +220,16 @@ def outputs():
     c = metrics()
     e = read(EU)
     d = read(WEB / "underwriting_dossier.json")
-    c["pages"] = pages(d, e, c)
+    r = regional(d, e)
+    path = WEB / "regional_benchmarks.json"
+    data = (json.dumps(r, ensure_ascii=False, indent=2) + "\n").encode()
+    c["groups"]["regional"] = [
+        {
+            "file": path.relative_to(ROOT).as_posix(),
+            "sha256": hashlib.sha256(data).hexdigest(),
+        }
+    ]
+    c["pages"] = pages(d, e, c, r)
     md = []
     for page in c["pages"]:
         parts = ["# Solhelm · " + page[0][0], NOTICE]
@@ -202,7 +241,8 @@ def outputs():
                 parts.append(table(row[2]))
         md.append("\n\n".join(parts))
     return {
-        ROOT / "docs/EUROPE_TRANSFERABILITY_v1.md": eu_doc(e).encode(),
+        path: data,
+        ROOT / "docs/EUROPE_TRANSFERABILITY_v1.md": eu_doc(e, r).encode(),
         ROOT / f"docs/INSURER_BRIEF_{c['counts']['secondary']}.md": (
             '\n\n<div style="break-after:page"></div>\n\n'.join(md) + "\n"
         ).encode(),
@@ -218,7 +258,7 @@ def generate(check=False):
         if check:
             if path.read_bytes().replace(b"\r\n", b"\n") != data:
                 raise ValueError(f"Stale {path.name}")
-        else:
+        elif not path.exists() or path.read_bytes() != data:
             path.write_bytes(data)
     print("Phase 8C provenance, transferability and brief verified")
 
